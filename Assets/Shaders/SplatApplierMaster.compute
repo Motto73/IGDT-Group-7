@@ -1,0 +1,34 @@
+#pragma kernel CSMain
+
+RWTexture2D<float4> Result; //Finished damage texture
+RWTexture2D<float4> UVLUT;  //UV lookup map. xyz = position
+
+float4 DataVector; //x,y,z = pos, w = radius
+
+float Hash31(float3 p)
+{
+    return frac(sin(dot(p, float3(12.9898, 78.233, 37.719))) * 43758.5453);
+}
+
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    //Setup
+    uint width, height;
+    Result.GetDimensions(width, height);
+    if (id.x >= width || id.y >= height)
+        return;
+    float4 col = Result[id.xy];
+    
+    float3 pos = DataVector.xyz;
+    float3 px = UVLUT[id.xy].xyz;
+    float dist = distance(pos, px);
+    
+    //Set value
+    if(dist < DataVector.w)
+        col = float4(1.0, 1.0, 1.0, 1.0);
+    
+    //Return
+    Result[id.xy] = col;
+}

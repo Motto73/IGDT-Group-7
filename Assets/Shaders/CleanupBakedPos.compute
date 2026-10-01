@@ -1,0 +1,49 @@
+#pragma kernel CSMain
+
+Texture2D<float4> Positions;
+RWTexture2D<float4> UVLUT;
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    uint width, height;
+    UVLUT.GetDimensions(width, height);
+
+    if (id.x >= width || id.y >= height)
+        return;
+    
+    uint y = height - id.y;
+    
+    float4 col = Positions[uint2(id.x, y)];
+
+    if (col.a < 0.5)
+    {
+        //Customizable? Radius
+        int radius = 2;
+        //Loop over 3x3 neighborhood around the current pixel
+        for (int oy = -radius; oy <= radius; oy++)
+        {
+            int ny = y + oy;
+            if (ny < 0 || ny >= height) continue;
+
+            for (int ox = -radius; ox <= radius; ox++)
+            {
+                int nx = id.x + ox;
+                if (nx < 0 || nx >= width) continue;
+
+                //Skip the center pixel itself
+                if (ox == 0 && oy == 0) continue;
+
+                float4 neighbor = Positions[int2(nx, ny)];
+                if (neighbor.a > 0.0)
+                {
+                    UVLUT[id.xy] = neighbor;
+                    return;
+                }
+            }
+        }
+    }
+
+
+    UVLUT[id.xy] = Positions[float2(id.x, y)];
+}
