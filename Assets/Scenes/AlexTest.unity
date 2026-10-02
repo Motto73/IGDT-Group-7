@@ -597,23 +597,6 @@ MonoBehaviour:
   EnemyCounter: 0
   WaveCounter: 0
   HasGameStarted: 0
-  Waves:
-  - DebugName: First
-    ID: 0
-    IsFinished: 0
-    SpawningFinished: 0
-    IsStarted: 0
-    EnemyCount: 5
-    Enemies: []
-    SpawnPos: {x: 0, y: 0, z: 0}
-  - DebugName: Second
-    ID: 0
-    IsFinished: 0
-    SpawningFinished: 0
-    IsStarted: 0
-    EnemyCount: 10
-    Enemies: []
-    SpawnPos: {x: 0, y: 0, z: 0}
   WaveInterval: 5
 --- !u!4 &447081776
 Transform:
