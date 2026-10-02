@@ -10,6 +10,7 @@ public class PhysicsEnemy : MonoBehaviour
     public float CurrentHealth = 100;
     public PathnodesVisualizer Nodes;
     public bool Finished = false;
+    public bool IsDead;
     private Vector3[] nodes;
     private int currentNode = 0;
 
