@@ -23,15 +23,14 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        AddWave("First", 5);
-        AddWave("Second", 10);
-        AddWave("Third", 15);
+        AddWave("First", 1);
+        AddWave("Second", 40);
+        AddWave("Third", 80);
     }
 
 
     void Update()
     {
-        //Spaghetti ahh script
         if (HasGameStarted)
         {
             if (waveTimer > WaveInterval)
@@ -54,6 +53,17 @@ public class GameManager : MonoBehaviour
     void AddWave(string name, int enemies)
     {
         Waves.Add(new Wave(name, enemies, Path.GetNodes()[0]));
+    }
+
+    public PhysicsEnemy[] GetEnemies()
+    {
+        var enemies = new List<PhysicsEnemy>();
+        foreach(var e in Waves[WaveCounter].Enemies)
+        {
+            if(e != null && !e.IsDead && !e.Finished)
+                enemies.Add(e);
+        }
+        return enemies.ToArray();
     }
 
     [System.Serializable]
@@ -101,7 +111,7 @@ public class GameManager : MonoBehaviour
                 int num = 0;
                 foreach (PhysicsEnemy enemy in Enemies)
                 {
-                    if (!enemy.IsDead && !enemy.Finished)
+                    if (enemy != null && !enemy.IsDead && !enemy.Finished)
                     {
                         num++;
                     }

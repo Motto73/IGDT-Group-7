@@ -1,42 +1,130 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Turret : MonoBehaviour
 {
-
-    public float ProjectileSpeed = 20;
-    public float DirectDamage = 0;
-    public float FireInterval = 1;
-    public GameObject ProjectilePrefab;
-    public Transform FirePosition;
-    public Animator AnimatorRef;
-    public AnimationClip FireClip;
+    [Header("Settings")]
+    [SerializeField] private float EngageRange = 25;
+    [SerializeField] private float ProjectileSpeed = 20;
+    [SerializeField] private float DirectDamage = 10;
+    [SerializeField] private PhysicsEnemy.DotInstance[] Effects;
+    [SerializeField] private float FireInterval = 1;
+    [SerializeField] private Projectile ProjectileTemplate;
+    //TODO separate projectile class
+    [SerializeField] private TurretTargetingType Targeting;
+    [Header("References")]
+    [SerializeField] private Transform FirePosition;
+    [SerializeField] private Animator AnimatorRef;
+    [SerializeField] private AnimationClip FireClip;
 
     private float _timer;
+    private PhysicsEnemy _target;
+    private List<Projectile> _projectiles = new List<Projectile>();
 
-    public void Update()
+    private void FixedUpdate()
     {
-        //If the turret fires faster than animation allows, adjust animation speed
-        if (FireInterval < FireClip.length)
-            AnimatorRef.speed = FireClip.length / FireInterval;
-        else AnimatorRef.speed = 1;
-
-        //Accumulate time, if over interval, fire!
-        _timer += Time.deltaTime;
-        if(_timer >= FireInterval)
+        if (GameManager.Singleton != null)
         {
-            AnimatorRef.SetTrigger("FIRE");
-            _timer = 0;
-            Debug.Log("Fire!");
+            _timer += Time.fixedDeltaTime;
+            PhysicsEnemy target = GetTarget();
+            //Tracking and firing
+            if(target != null)
+            {
+                var pos = target.Physicsbody.position;
+                pos.y = transform.position.y;
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(pos - transform.position, Vector3.up), 5);
+
+                //If the turret fires faster than animation allows, adjust animation speed
+                if (FireInterval < FireClip.length)
+                    AnimatorRef.speed = FireClip.length / FireInterval;
+                else AnimatorRef.speed = 1;
+
+
+                //Accumulate time, if over interval, fire!
+                if (_timer >= FireInterval)
+                {
+                    AnimatorRef.SetTrigger("FIRE");
+                    _timer = 0;
+                    _target = target;
+                }
+            }
+
+            //Update all projectiles
+            for(int i = _projectiles.Count -1; i >= 0; i--)
+            {
+                var p = _projectiles[i];
+                //Remove projectiles that are too far or hit something
+                if(Vector3.Distance(FirePosition.position, p.transform.position) > EngageRange || p.Finished)
+                {
+                    Destroy(p.gameObject);
+                    _projectiles.RemoveAt(i);
+                }
+            }
         }
     }
 
+    //Actual event to fire is triggered from the animation
     public void FireEvent()
     {
-        var p = Instantiate(ProjectilePrefab);
+        if (_target == null && _target.Physicsbody == null) return;
+        var p = Instantiate(ProjectileTemplate);
         p.transform.position = FirePosition.position;
-        p.transform.rotation = FirePosition.rotation;
-        if (p.GetComponentInChildren<Rigidbody>())
-            p.GetComponentInChildren<Rigidbody>().linearVelocity = FirePosition.transform.up * 10;
+        //Take velocity into account (TODO maybe use path progress instead of current velocity, cus it can change?)
+        var distance = Vector3.Distance(_target.Physicsbody.transform.position, FirePosition.position);
+        var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed);
+        p.transform.LookAt(finalpos);
+        p.transform.parent = FirePosition;
+        p.SetStats(ProjectileSpeed, DirectDamage, Effects);
+        p.SetDirection(finalpos - FirePosition.position);
+        _projectiles.Add(p);
     }
 
+    //TODO LINE OF SIGHT
+    private PhysicsEnemy GetTarget()
+    {
+        var enemies = GameManager.Singleton.GetEnemies();
+        PhysicsEnemy target = null;
+        var dist0 = EngageRange;
+        switch (Targeting)
+        {
+            case TurretTargetingType.Closest:
+                dist0 = EngageRange;
+                foreach (var enemy in enemies)
+                {
+                    var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
+                    if (d1 < dist0)
+                    {
+                        target = enemy;
+                        dist0 = d1;
+                    }
+                }
+                break;
+            case TurretTargetingType.Furthest:
+                dist0 = 0f;
+                foreach (var enemy in enemies)
+                {
+                    var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
+                    if (d1 > dist0 && d1 < EngageRange)
+                    {
+                        target = enemy;
+                        dist0 = d1;
+                    }
+                }
+                break;
+        }
+        return target;
+    }
+
+
+    enum TurretTargetingType
+    {
+        Closest,
+        Furthest,
+        Weakest,
+        Strongest,
+        First,
+        Last,
+        Custom
+    }
 }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4111795994684568150}
   - component: {fileID: 2632464544889381632}
   - component: {fileID: 6385280712662451517}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5978150602516147284}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -131,7 +131,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4805058636002369623}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -164,7 +164,7 @@ GameObject:
   - component: {fileID: 186517925133555602}
   - component: {fileID: 4079726356059417340}
   - component: {fileID: 6787484283179505709}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Physicsbody
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -244,7 +244,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4686055330741735942}
   - component: {fileID: 3821789220233479579}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PhysicsEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -282,13 +282,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   MoveSpeed: 1
+  CurrentSpeed: 0
   RotateSpeed: 90
   PullStrength: 20
   MaxHealth: 100
   CurrentHealth: 100
   Nodes: {fileID: 0}
   Finished: 0
+  IsDead: 0
   Target: {fileID: 4805058636002369623}
   Physicsbody: {fileID: 6787484283179505709}
   Visual: {fileID: 5978150602516147284}
   Ball: {fileID: 4079726356059417340}
+  GibPrefab: {fileID: 5919992941612475439, guid: e083b4e44f355c34bb17d45118cc86c9, type: 3}
+  DotEffects: []

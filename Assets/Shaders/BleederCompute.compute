@@ -55,6 +55,7 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     
     float4 temp = col;
     float noise = fbm(px.xz, 3, 0.5, 0, 0, 1, 1, 1, 0.75);
+    noise = (noise - 0.5) * 2;
     
     //Loop through all bleeders
     for (int i = 0; i < BleederCount;i++)
@@ -62,7 +63,7 @@ void CSMain (uint3 id : SV_DispatchThreadID)
         float4 DataVector = Bleeders[i];
         float3 pos = DataVector.xyz;
         float dist = distance(pos, px);
-        dist += noise * 5;
+        dist += noise * 2;
         
         //Less going up, more going down
         if(px.y > pos.y)

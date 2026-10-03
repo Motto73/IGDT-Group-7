@@ -441,10 +441,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
+  EngageRange: 25
   ProjectileSpeed: 20
-  DirectDamage: 0
+  DirectDamage: 10
+  Effects:
+  - Effect: 0
+    Duration: 5
+    Strength: 10
+  - Effect: 1
+    Duration: 1
+    Strength: 0.9
   FireInterval: 1
-  ProjectilePrefab: {fileID: 2942875353669407182, guid: 8d9905ffac10251408247fe9bd9545f2, type: 3}
+  ProjectileTemplate: {fileID: -4584585150716019790, guid: 8d9905ffac10251408247fe9bd9545f2, type: 3}
+  Targeting: 0
   FirePosition: {fileID: 7565014331143929414}
   AnimatorRef: {fileID: 6981952692021025139}
   FireClip: {fileID: 7400000, guid: 805818db3c370724c9cbfd1135d2871e, type: 2}
