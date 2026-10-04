@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
         AddWave("First", 1);
         AddWave("Second", 40);
         AddWave("Third", 80);
+        AddWave("Fourth", 200);
     }
 
 

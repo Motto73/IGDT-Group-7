@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
@@ -23,6 +24,10 @@ public class TerrainSplatTest : MonoBehaviour
     private Material mat;
 
     private List<Bleeder> bleeders = new List<Bleeder>();
+    private List<Vector3> particleHits = new List<Vector3>();
+    private float updateParticlesInterval = 0.1f;
+    private float updateParticlesTimer = 0;
+
 
 
     void Start()
@@ -131,6 +136,28 @@ public class TerrainSplatTest : MonoBehaviour
         BleederCompute.Dispatch(kernel, threadGroupsX, threadGroupsY, 1);
     }
 
+    public void ApplyParticles()
+    {
+        var bl = new Vector4[particleHits.Count];
+        for (int i = 0; i < particleHits.Count; i++)
+        {
+            bl[i] = new Vector4(particleHits[i].x, particleHits[i].y, particleHits[i].z, .2f);
+        }
+
+        int kernel = BleederCompute.FindKernel("CSMain");
+
+        BleederCompute.SetTexture(kernel, "Result", rt_Damage);
+        BleederCompute.SetTexture(kernel, "UVLUT", rt_LUT);
+
+        BleederCompute.SetVectorArray("Bleeders", bl);
+        BleederCompute.SetInt("BleederCount", bl.Length);
+
+        int threadGroupsX = Mathf.CeilToInt(rt_Damage.width / 8.0f);
+        int threadGroupsY = Mathf.CeilToInt(rt_Damage.height / 8.0f);
+
+        BleederCompute.Dispatch(kernel, threadGroupsX, threadGroupsY, 1);
+    }
+
     public void AddBleeder(Vector3 pos, float start, float end, float time)
     {
         bleeders.Add(new Bleeder(pos, start, end, time));
@@ -145,6 +172,33 @@ public class TerrainSplatTest : MonoBehaviour
         {
             if (bleeders[i].Finished)
                 bleeders.RemoveAt(i);
+        }
+        //Update particles
+        updateParticlesTimer += Time.deltaTime;
+        if(updateParticlesTimer > updateParticlesInterval)
+        {
+            updateParticlesTimer = 0;
+            if(particleHits.Count > 0)
+            {
+                ApplyParticles();
+                particleHits.Clear();
+            }
+        }
+    }
+
+
+    List<ParticleCollisionEvent> collisionEvents = new List<ParticleCollisionEvent>();
+    private void OnParticleCollision(GameObject other)
+    {
+        int numCollisionEvents = other.GetComponent<ParticleSystem>().GetCollisionEvents(gameObject, collisionEvents);
+
+        int i = 0;
+
+        while (i < numCollisionEvents)
+        {
+            Vector3 pos = collisionEvents[i].intersection;
+            particleHits.Add(pos);
+            i++;
         }
     }
 
@@ -191,7 +245,7 @@ public class TerrainSplatTest : MonoBehaviour
 
         public float GetSize()
         {
-            return Mathf.Lerp(StartSize, EndSize, Mathf.Clamp01(Timer / Duration));
+            return Math.Clamp(Mathf.Lerp(StartSize, EndSize, Mathf.Clamp01(Timer / Duration)), 0, 20);
         }
     }
     public enum SplatType
