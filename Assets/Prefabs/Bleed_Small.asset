@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa10dba99046914697edecc77d45b46, type: 3}
+  m_Name: Bleed_Small
+  m_EditorClassIdentifier: Assembly-CSharp::Debuff
+  Name: Bleed_Small
+  Duration: 5
+  DamagePerSecond: 5
+  SlowPercentage: 0
+  IsLethal: 1
+  StackingBehavior: 1
+  VisualEffect: 0
