@@ -3,7 +3,8 @@
 RWTexture2D<float4> Result; //Finished damage texture
 RWTexture2D<float4> UVLUT;  //UV lookup map. xyz = position
 
-float4 Bleeders[16];
+const int MaxBleeders = 32;
+float4 Bleeders[32];
 int BleederCount;
 
            
@@ -36,6 +37,36 @@ float fbm(float2 p, float _octaves, float _lacunarity, float _gain, float _value
     return pow(_value * 0.5 + 0.5, _power);
 }
 
+float4 gradient(float dist, float data, float4 og, uint3 id)
+{
+    
+    float4 red_dark = float4(165.0 / 255.0, 48.0 / 255.0, 48.0 / 255.0, 1.0);
+    float4 red_light = float4(207.0 / 255.0, 87.0 / 255.0, 60.0 / 255.0, 1.0);
+    float4 red_vdark = float4(117.0 / 255.0, 36.0 / 255.0, 56.0 / 255.0, 1.0);
+    
+    float4 temp = og;
+    
+    float inner = data * 0.25;
+    float innerDither = data * 0.5;
+    float outer = data * 0.75;
+    float outerDither = data * 1;
+    float onepx = 1 / 1024;
+    
+    if (dist < data * 0.1)
+    {
+        if (id.x % 2 == id.y % 2)
+            temp = red_light;
+        else
+            temp = red_dark;
+    }
+    else if (dist < data + onepx * 4)
+    {
+        temp = red_vdark;
+    }
+    
+    return temp;
+}
+
 
 [numthreads(8,8,1)]
 void CSMain (uint3 id : SV_DispatchThreadID)
@@ -49,16 +80,13 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     
     float3 px = UVLUT[id.xy].xyz;
     
-    float4 red_dark = float4(165.0 / 255.0, 48.0 / 255.0, 48.0 / 255.0, 1.0);
-    float4 red_light = float4(207.0 / 255.0, 87.0 / 255.0, 60.0 / 255.0, 1.0);
-    float4 red_vdark = float4(117.0 / 255.0, 36.0 / 255.0, 56.0 / 255.0, 1.0);
-    
     float4 temp = col;
     float noise = fbm(px.xz, 3, 0.5, 0, 0, 1, 1, 1, 0.75);
     noise = (noise - 0.5) * 2;
     
     //Loop through all bleeders
-    for (int i = 0; i < BleederCount;i++)
+    int maxNum = max(BleederCount, MaxBleeders);
+    for (int i = 0; i < maxNum;i++)
     {
         float4 DataVector = Bleeders[i];
         float3 pos = DataVector.xyz;
@@ -69,24 +97,7 @@ void CSMain (uint3 id : SV_DispatchThreadID)
         if(px.y > pos.y)
             dist += (px.y - pos.y) * 3;
         
-        if (dist < DataVector.w * 1.1)
-        {
-            if (id.x % 2 == id.y % 2)
-                temp = red_dark;
-            else
-                temp = col;
-        }
-        if (dist < DataVector.w)
-            temp = red_dark;
-        if (dist < DataVector.w * 0.8)
-        {
-            if (id.x % 2 == id.y % 2)
-                temp = red_light;
-            else
-                temp = red_dark;
-        }
-        if (dist < DataVector.w * 0.5)
-            temp = red_light;
+        temp = gradient(dist, DataVector.w, col, id);
     
         //Take max
         col.r = max(col.r, temp.r);

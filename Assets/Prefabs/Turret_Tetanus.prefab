@@ -450,7 +450,7 @@ MonoBehaviour:
     Strength: 10
   - Effect: 1
     Duration: 1
-    Strength: 0.9
+    Strength: 0.1
   FireInterval: 1
   ProjectileTemplate: {fileID: -4584585150716019790, guid: 8d9905ffac10251408247fe9bd9545f2, type: 3}
   Targeting: 0

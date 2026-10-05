@@ -11,7 +11,6 @@ public class Turret : MonoBehaviour
     [SerializeField] private PhysicsEnemy.DotInstance[] Effects;
     [SerializeField] private float FireInterval = 1;
     [SerializeField] private Projectile ProjectileTemplate;
-    //TODO separate projectile class
     [SerializeField] private TurretTargetingType Targeting;
     [Header("References")]
     [SerializeField] private Transform FirePosition;
@@ -74,13 +73,13 @@ public class Turret : MonoBehaviour
         var distance = Vector3.Distance(_target.Physicsbody.transform.position, FirePosition.position);
         var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed);
         p.transform.LookAt(finalpos);
-        p.transform.parent = FirePosition;
+        p.transform.parent = GameManager.Singleton.transform;
         p.SetStats(ProjectileSpeed, DirectDamage, Effects);
         p.SetDirection(finalpos - FirePosition.position);
         _projectiles.Add(p);
     }
 
-    //TODO LINE OF SIGHT
+
     private PhysicsEnemy GetTarget()
     {
         var enemies = GameManager.Singleton.GetEnemies();
@@ -95,8 +94,11 @@ public class Turret : MonoBehaviour
                     var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
                     if (d1 < dist0)
                     {
-                        target = enemy;
-                        dist0 = d1;
+                        if (HasLineOfSight(enemy))
+                        {
+                            target = enemy;
+                            dist0 = d1;
+                        }
                     }
                 }
                 break;
@@ -107,13 +109,90 @@ public class Turret : MonoBehaviour
                     var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
                     if (d1 > dist0 && d1 < EngageRange)
                     {
-                        target = enemy;
-                        dist0 = d1;
+                        if (HasLineOfSight(enemy))
+                        {
+                            target = enemy;
+                            dist0 = d1;
+                        }
+                    }
+                }
+                break;
+            case TurretTargetingType.Weakest:
+                float hp0 = 10000f;
+                foreach (var enemy in enemies)
+                {
+                    var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
+                    if (d1 < EngageRange)
+                    {
+                        if (enemy.CurrentHealth < hp0 && HasLineOfSight(enemy))
+                        {
+                            target = enemy;
+                            hp0 = enemy.CurrentHealth;
+                        }
+                    }
+                }
+                break;
+            case TurretTargetingType.Strongest:
+                float hp1 = 0;
+                foreach (var enemy in enemies)
+                {
+                    var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
+                    if (d1 < EngageRange)
+                    {
+                        if (enemy.CurrentHealth > hp1 && HasLineOfSight(enemy))
+                        {
+                            target = enemy;
+                            hp0 = enemy.CurrentHealth;
+                        }
+                    }
+                }
+                break;
+            case TurretTargetingType.First:
+                float p0 = 0;
+                foreach (var enemy in enemies)
+                {
+                    var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
+                    if (d1 < EngageRange)
+                    {
+                        var progress = enemy.GetProgress();
+                        if (progress > p0 && HasLineOfSight(enemy))
+                        {
+                            target = enemy;
+                            p0 = progress;
+                        }
+                    }
+                }
+                break;
+            case TurretTargetingType.Last:
+                float p1 = 10000;
+                foreach (var enemy in enemies)
+                {
+                    var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
+                    if (d1 < EngageRange)
+                    {
+                        var progress = enemy.GetProgress();
+                        if (progress < p1 && HasLineOfSight(enemy))
+                        {
+                            target = enemy;
+                            p1 = progress;
+                        }
                     }
                 }
                 break;
         }
         return target;
+    }
+
+    bool HasLineOfSight(PhysicsEnemy enemy)
+    {
+        var dir = enemy.Physicsbody.transform.position - FirePosition.transform.position;
+        if(Physics.Raycast(FirePosition.position, dir, out RaycastHit hit,  dir.magnitude + 1))
+        {
+            var pe = hit.collider.gameObject.GetComponentInParent<PhysicsEnemy>();
+            if (pe && pe == enemy)
+                return true;
+        }
+        return false;
     }
 
 
