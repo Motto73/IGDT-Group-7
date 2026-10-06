@@ -100,7 +100,7 @@ public class PhysicsEnemy : MonoBehaviour
                 var vec = nodes[currentNode + 1] - Target.position;
                 vec.Normalize();
                 Target.position += vec * move;
-                Visual.rotation = Quaternion.RotateTowards(Visual.rotation, Quaternion.LookRotation(vec, Vector3.up), 90 * Time.deltaTime);
+                Visual.rotation = Quaternion.RotateTowards(Visual.rotation, Quaternion.LookRotation(vec, Vector3.up), RotateSpeed * Time.deltaTime);
                 stuckTimer = 0;
             }
             //Target too far from physicsbody! Stall until body reaches
