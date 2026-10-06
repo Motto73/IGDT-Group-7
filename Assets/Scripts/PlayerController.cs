@@ -1,0 +1,238 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody), typeof(CapsuleCollider))]
+public class PlayerController : MonoBehaviour
+{
+    [SerializeField] InputActionReference moveAction;
+    [SerializeField] InputActionReference jumpAction;
+
+    [Header("Movement")]
+    [SerializeField] float sensitivity = 0.2f;
+    [SerializeField] float moveSpeed = 6f;
+    [SerializeField] float acceleration = 30f;
+    [SerializeField] float jumpForce = 7f;
+    [SerializeField] float maxSlopeAngle = 50f;
+
+    [Header("Gravity")]
+    [SerializeField] float gravity = 20f;
+
+    [Header("Ground Probe")]
+    [SerializeField] float groundProbeDistance = 0.15f;
+    [SerializeField] LayerMask groundMask = ~0;
+
+    Rigidbody rb;
+    CapsuleCollider capsule;
+    Camera cam;
+
+    Vector2 moveInput;
+    bool jumpPressed;
+
+    bool grounded;
+    Vector3 groundNormal = Vector3.up;
+
+    float capsuleRadius;
+    float capsuleHalfHeight;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+        capsule = GetComponent<CapsuleCollider>();
+
+        rb.freezeRotation = true;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.useGravity = false;
+
+        cam = GetComponentInChildren<Camera>();
+
+        capsuleRadius = capsule.radius;
+        capsuleHalfHeight = capsule.height * 0.5f;
+    }
+
+    void OnEnable()
+    {
+        moveAction.action.Enable();
+        jumpAction.action.Enable();
+
+        jumpAction.action.performed += OnJump;
+
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    void OnDisable()
+    {
+        jumpAction.action.performed -= OnJump;
+
+        moveAction.action.Disable();
+        jumpAction.action.Disable();
+
+        Cursor.lockState = CursorLockMode.Confined;
+    }
+
+    void OnJump(InputAction.CallbackContext context)
+    {
+        jumpPressed = true;
+    }
+
+    void Update()
+    {
+        moveInput = moveAction.action.ReadValue<Vector2>();
+        HandleCamera();
+    }
+
+    void FixedUpdate()
+    {
+        ProbeGround();
+        Move();
+        ApplyGravity();
+
+        if (jumpPressed && grounded)
+        {
+            Vector3 velocity = rb.linearVelocity;
+
+            // Don't let existing downward velocity weaken the jump.
+            if (velocity.y < 0f)
+                velocity.y = 0f;
+
+            rb.linearVelocity = velocity;
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
+
+            grounded = false;
+        }
+
+        jumpPressed = false;
+    }
+
+    float cameraPitch;
+    void HandleCamera()
+    {
+        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+
+        // Horizontal look
+        transform.Rotate(Vector3.up, mouseDelta.x * sensitivity);
+
+        // Vertical look
+        cameraPitch -= mouseDelta.y * sensitivity;
+        cameraPitch = Mathf.Clamp(cameraPitch, -90f, 90f);
+
+        cam.transform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
+    }
+
+    void ProbeGround()
+    {
+        Vector3 center = transform.TransformPoint(capsule.center);
+
+        // Put the probe just above the bottom of the capsule.
+        Vector3 origin = center + Vector3.down * (capsuleHalfHeight - capsuleRadius);
+
+        float radius = capsuleRadius * 0.95f;
+
+        if (Physics.SphereCast(
+            origin,
+            radius,
+            Vector3.down,
+            out RaycastHit hit,
+            groundProbeDistance + 0.05f,
+            groundMask,
+            QueryTriggerInteraction.Ignore))
+        {
+            float slopeAngle = Vector3.Angle(hit.normal, Vector3.up);
+
+            if (slopeAngle <= maxSlopeAngle)
+            {
+                grounded = true;
+                groundNormal = hit.normal;
+                return;
+            }
+        }
+
+        grounded = false;
+        groundNormal = Vector3.up;
+    }
+
+    void Move()
+    {
+        Vector3 wishDir =
+            transform.forward * moveInput.y +
+            transform.right * moveInput.x;
+
+        if (wishDir.sqrMagnitude > 1f)
+            wishDir.Normalize();
+
+        // Only follow the surface if it's actually walkable.
+        if (grounded)
+        {
+            wishDir = Vector3.ProjectOnPlane(wishDir, groundNormal);
+
+            if (wishDir.sqrMagnitude > 0.001f)
+                wishDir.Normalize();
+        }
+
+        Vector3 velocity = rb.linearVelocity;
+
+        // Only accelerate horizontal movement.
+        Vector3 horizontalVelocity = new Vector3(
+            velocity.x,
+            0f,
+            velocity.z
+        );
+
+        Vector3 targetVelocity = wishDir * moveSpeed;
+
+        Vector3 velocityChange =
+            targetVelocity - horizontalVelocity;
+
+        velocityChange = Vector3.ClampMagnitude(
+            velocityChange,
+            acceleration * Time.fixedDeltaTime
+        );
+
+        rb.AddForce(velocityChange, ForceMode.VelocityChange);
+    }
+
+    void ApplyGravity()
+    {
+        if (!grounded)
+        {
+            rb.AddForce(
+                Vector3.down * gravity,
+                ForceMode.Acceleration
+            );
+        }
+        else if (rb.linearVelocity.y < 0f)
+        {
+            // Prevent the player from accumulating downward velocity
+            // while standing on a surface.
+            Vector3 velocity = rb.linearVelocity;
+            velocity.y = 0f;
+            rb.linearVelocity = velocity;
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        if (capsule == null)
+            capsule = GetComponent<CapsuleCollider>();
+
+        if (capsule == null)
+            return;
+
+        Vector3 center = transform.TransformPoint(capsule.center);
+        float halfHeight = capsule.height * 0.5f;
+        float radius = capsule.radius * 0.95f;
+
+        Vector3 origin =
+            center + Vector3.down * (halfHeight - capsule.radius);
+
+        Gizmos.color = grounded ? Color.green : Color.red;
+        Gizmos.DrawWireSphere(origin, radius);
+        Gizmos.DrawWireSphere(
+            origin + Vector3.down * groundProbeDistance,
+            radius
+        );
+        Gizmos.DrawLine(
+            origin + Vector3.down * radius,
+            origin + Vector3.down * (groundProbeDistance + radius)
+        );
+    }
+}

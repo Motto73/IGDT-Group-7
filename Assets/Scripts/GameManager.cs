@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Singleton;
 
     [SerializeField] private PathnodesVisualizer Path;
+    [SerializeField] private Cake cake;
     [SerializeField] private PhysicsEnemy PEnemy;
     [SerializeField] private int EnemyCounter = 0;
 
@@ -61,6 +62,11 @@ public class GameManager : MonoBehaviour
     public void AddCash(int amount)
     {
         CurrentCash += amount;
+    }
+
+    public void ReachedEnd(PhysicsEnemy enemy)
+    {
+        cake.DealDamage(enemy.CurrentHealth);
     }
 
     public PhysicsEnemy[] GetEnemies()

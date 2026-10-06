@@ -133,6 +133,8 @@ public class PhysicsEnemy : MonoBehaviour
     {
         Finished = true;
         Debug.Log($"Enemy {name} reached end!");
+        GameManager.Singleton.ReachedEnd(this);
+        //TODO Diabetus
         Kill();
     }
 
