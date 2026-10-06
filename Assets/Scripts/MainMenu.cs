@@ -5,18 +5,21 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private Button btnPlay;
-    [SerializeField] private Button btnSettings;
-    [SerializeField] private Button btnQuit;
     void Start()
     {
-        //btnPlay.onClick = Play;
+        Cursor.lockState = CursorLockMode.Confined;
     }
 
     public void Play()
     {
         Debug.Log("Play pressed");
         SceneManager.LoadScene(1, LoadSceneMode.Single);
+    }
+    public void BackToMenu()
+    {
+        Debug.Log("Menu pressed");
+        SceneManager.LoadScene(0, LoadSceneMode.Single);
+        Time.timeScale = 1;
     }
 
     public void Settings()

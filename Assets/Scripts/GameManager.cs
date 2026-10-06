@@ -12,8 +12,10 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private int WaveCounter = 0;
     [SerializeField] private bool HasGameStarted = false;
+    [SerializeField] private bool HasGameEnded = false;
     private List<Wave> Waves = new List<Wave>();
     [SerializeField] private int CurrentCash = 0;
+    [SerializeField] private GameObject EndScreen;
     [Header("Settings")]
     [SerializeField] private float WaveInterval = 5;
     private float waveTimer = 0;
@@ -35,7 +37,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (HasGameStarted)
+        if (HasGameStarted && !HasGameEnded)
         {
             if (waveTimer > WaveInterval)
             {
@@ -67,6 +69,15 @@ public class GameManager : MonoBehaviour
     public void ReachedEnd(PhysicsEnemy enemy)
     {
         cake.DealDamage(enemy.CurrentHealth);
+        if (cake.HP <= 0)
+            EndGame();
+    }
+
+    void EndGame()
+    {
+        HasGameEnded = true;
+        Instantiate(EndScreen);
+        Time.timeScale = 0.01f;
     }
 
     public PhysicsEnemy[] GetEnemies()

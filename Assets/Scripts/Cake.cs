@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Cake : MonoBehaviour
 {
-    [SerializeField] private float HP = 1000;
+    [SerializeField] public float HP = 1000;
     private float maxHP;
     private Vector3 scale;
 
