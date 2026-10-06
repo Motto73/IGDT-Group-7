@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bfb792bd66ba7154ea5db8352ed24c17, type: 2}
+  - {fileID: 2100000, guid: 5d9a46c7db6f6764f8c2533bf80f34ff, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -287,6 +287,7 @@ MonoBehaviour:
   PullStrength: 20
   MaxHealth: 100
   CurrentHealth: 100
+  DropsCash: 10
   Nodes: {fileID: 0}
   Finished: 0
   IsDead: 0

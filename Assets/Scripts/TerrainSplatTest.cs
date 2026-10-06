@@ -252,7 +252,6 @@ public class TerrainSplatTest : MonoBehaviour
     {
         Blood,
         Explosion,
-        Bullet,
-        Meat
+        Bullet
     }
 }

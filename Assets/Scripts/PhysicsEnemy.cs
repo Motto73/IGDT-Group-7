@@ -5,29 +5,34 @@ using UnityEditor;
 
 public class PhysicsEnemy : MonoBehaviour
 {
-    public float MoveSpeed = 1;
-    public float CurrentSpeed;
-    public float RotateSpeed = 90;
-    public float PullStrength = 10;
+    [SerializeField] private float MoveSpeed = 1;
+    [SerializeField] private float CurrentSpeed;
+    [SerializeField] private float RotateSpeed = 90;
+    [SerializeField] private float PullStrength = 10;
     public float MaxHealth = 100;
     public float CurrentHealth = 100;
+    [SerializeField] private int DropsCash = 10;
     public PathnodesVisualizer Nodes;
     public bool Finished = false;
     public bool IsDead;
     private Vector3[] nodes;
     private int currentNode = 0;
 
-    public Transform Target;
+    [SerializeField] private Transform Target;
     public Rigidbody Physicsbody;
-    public Transform Visual;
-    public SphereCollider Ball;
-    public Gib GibPrefab;
+    [SerializeField] private Transform Visual;
+    [SerializeField] private SphereCollider Ball;
+    [SerializeField] private Gib GibPrefab;
 
     private float stuckTimer;
     private float stuckMaxTime = 3;
     private int stuckFails = 0;
 
     [SerializeField] private List<DotInstance> DotEffects = new List<DotInstance>();
+    private Material mat;
+    private float dmgFlash = 0;
+    private float dmgPoison = 0;
+    private float dmgBleed = 0;
 
 
     void Start()
@@ -38,10 +43,14 @@ public class PhysicsEnemy : MonoBehaviour
 
         //Look at second node
         Visual.LookAt(nodes[1]);
+
+        //Store a ref to material for later
+        mat = Visual.GetComponentInChildren<Renderer>()?.material;
     }
 
     private void FixedUpdate()
     {
+        //Every physics tick, add force to the ball to move towards target
         if(Target != null && Physicsbody != null)
         {
             Physicsbody.AddForce((Target.position - Physicsbody.position).normalized * PullStrength);
@@ -51,6 +60,9 @@ public class PhysicsEnemy : MonoBehaviour
     void Update()
     {
         if (Finished || IsDead) return;
+
+        //Update damage flash and debuff overlays
+        ApplyVisuals();
 
         //Update the visual body
         Visual.position = Physicsbody.position;
@@ -124,6 +136,24 @@ public class PhysicsEnemy : MonoBehaviour
         Kill();
     }
 
+    void ApplyVisuals()
+    {
+        bool hasPoison = false, hasBleed = false;
+        foreach (var dot in DotEffects)
+        {
+            if (dot.Effect == DOTEffect.Poison)
+                hasPoison = true;
+            if (dot.Effect == DOTEffect.Bleed)
+                hasBleed = true;
+        }
+        dmgFlash = Mathf.Clamp01(dmgFlash - Time.deltaTime * 3);
+        dmgPoison = Mathf.Clamp01(dmgPoison + Time.deltaTime * 3 * (hasPoison ? 1 : -1));
+        dmgBleed = Mathf.Clamp01(dmgBleed + Time.deltaTime * 3 * (hasBleed ? 1 : -1));
+        mat?.SetFloat("_DamageFlash", dmgFlash);
+        mat?.SetFloat("_Poison", dmgPoison);
+        mat?.SetFloat("_Bleed", dmgBleed);
+    }
+
     void Bleed(bool large = false)
     {
         var ray = new Ray(Physicsbody.position + Vector3.up * 0.1f, Vector3.down);
@@ -169,12 +199,26 @@ public class PhysicsEnemy : MonoBehaviour
             Instantiate(GibPrefab).transform.position = Physicsbody.transform.position;
             IsDead = true;
             Destroy(gameObject);
+            GameManager.Singleton.AddCash(DropsCash);
+        }
+    }
+
+    public void DealDamage(float damage)
+    {
+        dmgFlash = 0.8f;
+        CurrentHealth -= damage;
+        if(CurrentHealth <= 0)
+        {
+            Kill();
         }
     }
 
     public float GetProgress()
     {
-        return currentNode + (Vector3.Distance(Physicsbody.position, nodes[currentNode - 1]) / Vector3.Distance(nodes[currentNode], nodes[currentNode - 1]));
+        int min = Mathf.Clamp(currentNode - 1, 0, nodes.Length - 1);
+        if (currentNode > 0)
+            return currentNode;
+        return currentNode + (Vector3.Distance(Physicsbody.position, nodes[min]) / Vector3.Distance(nodes[currentNode], nodes[min]));
     }
 
     [System.Serializable]

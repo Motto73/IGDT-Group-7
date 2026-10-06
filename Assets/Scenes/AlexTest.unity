@@ -217,6 +217,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: PierceCount
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.4
@@ -654,6 +658,7 @@ MonoBehaviour:
   EnemyCounter: 0
   WaveCounter: 0
   HasGameStarted: 1
+  CurrentCash: 0
   WaveInterval: 1
 --- !u!4 &447081776
 Transform:
@@ -799,6 +804,7 @@ MonoBehaviour:
   Computes:
   - {fileID: 7200000, guid: c97a892c54f6406469f77e081323f15b, type: 3}
   - {fileID: 7200000, guid: 462cc120af7a8944ca84e594b3faacb1, type: 3}
+  - {fileID: 7200000, guid: 4da9b257dc99c664dac8e5191135701e, type: 3}
   rt_Positions: {fileID: 0}
   rt_Damage: {fileID: 0}
   rt_LUT: {fileID: 0}

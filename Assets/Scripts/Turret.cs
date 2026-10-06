@@ -8,6 +8,7 @@ public class Turret : MonoBehaviour
     [SerializeField] private float EngageRange = 25;
     [SerializeField] private float ProjectileSpeed = 20;
     [SerializeField] private float DirectDamage = 10;
+    [SerializeField, Tooltip("-1 for infinite pierce!")] private int PierceCount = 0;
     [SerializeField] private PhysicsEnemy.DotInstance[] Effects;
     [SerializeField] private float FireInterval = 1;
     [SerializeField] private Projectile ProjectileTemplate;
@@ -74,7 +75,7 @@ public class Turret : MonoBehaviour
         var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed);
         p.transform.LookAt(finalpos);
         p.transform.parent = GameManager.Singleton.transform;
-        p.SetStats(ProjectileSpeed, DirectDamage, Effects);
+        p.SetStats(ProjectileSpeed, DirectDamage,PierceCount, Effects);
         p.SetDirection(finalpos - FirePosition.position);
         _projectiles.Add(p);
     }

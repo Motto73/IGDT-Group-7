@@ -5,16 +5,18 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Singleton;
 
-    public PathnodesVisualizer Path;
-    public PhysicsEnemy PEnemy;
-    public int EnemyCounter = 0;
+    [SerializeField] private PathnodesVisualizer Path;
+    [SerializeField] private PhysicsEnemy PEnemy;
+    [SerializeField] private int EnemyCounter = 0;
 
-    public int WaveCounter = 0;
-    public bool HasGameStarted = false;
+    [SerializeField] private int WaveCounter = 0;
+    [SerializeField] private bool HasGameStarted = false;
     private List<Wave> Waves = new List<Wave>();
+    [SerializeField] private int CurrentCash = 0;
     [Header("Settings")]
-    public float WaveInterval = 5;
+    [SerializeField] private float WaveInterval = 5;
     private float waveTimer = 0;
+
 
     void Awake()
     {
@@ -54,6 +56,11 @@ public class GameManager : MonoBehaviour
     void AddWave(string name, int enemies)
     {
         Waves.Add(new Wave(name, enemies, Path.GetNodes()[0]));
+    }
+
+    public void AddCash(int amount)
+    {
+        CurrentCash += amount;
     }
 
     public PhysicsEnemy[] GetEnemies()
