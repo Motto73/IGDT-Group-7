@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b78471db96142e44db2cd1563d111f3e
+guid: 441e6ade30aba29478a908e0fe84195b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1397965809391004997
-    second: Sawblade2D_128x128_v5_0
+      213: -2204189568565790631
+    second: Sawblade_2D_baked_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sawblade2D_128x128_v5_0
+      name: Sawblade_2D_baked_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bb29b1bc08d699ce0800000000000000
-      internalID: -1397965809391004997
+      spriteID: 958b30404452961e0800000000000000
+      internalID: -2204189568565790631
       vertices: []
       indices: 
       edges: []
