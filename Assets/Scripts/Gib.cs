@@ -15,5 +15,6 @@ public class Gib : MonoBehaviour
                 rb.AddForce((rb.transform.position - transform.position).normalized * explosionForce);
             gib.Init(gibDecayTime + Random.Range(-1, 1));
         }
+        Destroy(gameObject, gibDecayTime + 1);
     }
 }

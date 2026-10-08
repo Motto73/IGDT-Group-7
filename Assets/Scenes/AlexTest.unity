@@ -329,14 +329,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
-      propertyPath: EngageRange
-      value: 13.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
-      propertyPath: PierceCount
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.29
