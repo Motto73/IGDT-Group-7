@@ -64,9 +64,15 @@ public class Turret : MonoBehaviour
         }
     }
 
+    bool fired = false;
     //Actual event to fire is triggered from the animation
     public void FireEvent()
     {
+        if (!fired)
+        {
+            Debug.Log($"{gameObject.name} fired for the first time!");
+            fired = true;
+        }
         if (_target == null && _target.Physicsbody == null) return;
         var p = Instantiate(ProjectileTemplate);
         p.transform.position = FirePosition.position;
@@ -194,6 +200,12 @@ public class Turret : MonoBehaviour
                 return true;
         }
         return false;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(FirePosition.position, EngageRange);
     }
 
 

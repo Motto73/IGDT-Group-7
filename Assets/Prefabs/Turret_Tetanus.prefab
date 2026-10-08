@@ -441,9 +441,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  EngageRange: 25
+  EngageRange: 13.7
   ProjectileSpeed: 20
   DirectDamage: 10
+  PierceCount: 2
   Effects:
   - Effect: 0
     Duration: 5

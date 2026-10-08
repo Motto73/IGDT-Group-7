@@ -1269,6 +1269,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8950916290740136911}
   - component: {fileID: 2659614681793315811}
+  - component: {fileID: 1356480328369551641}
   m_Layer: 0
   m_Name: Turret_Sawblade
   m_TagString: Untagged
@@ -1317,6 +1318,32 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1356480328369551641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8602446916026725845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turret
+  EngageRange: 12.8
+  ProjectileSpeed: 20
+  DirectDamage: 20
+  PierceCount: -1
+  Effects:
+  - Effect: 2
+    Duration: 2
+    Strength: 20
+  FireInterval: 1
+  ProjectileTemplate: {fileID: -4758628688100540347, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+  Targeting: 0
+  FirePosition: {fileID: 4576705265877288823}
+  AnimatorRef: {fileID: 2659614681793315811}
+  FireClip: {fileID: 7400000, guid: 2297f863e2b92e84b9106331dfc9bd66, type: 2}
 --- !u!1 &8623052769204583468
 GameObject:
   m_ObjectHideFlags: 0
@@ -1427,6 +1454,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6263107256048565995, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7008981795324882724, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
