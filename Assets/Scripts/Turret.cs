@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections.Generic;
 
+[RequireComponent(typeof(AudioSource))]
 public class Turret : MonoBehaviour
 {
     [Header("Settings")]
@@ -17,10 +18,18 @@ public class Turret : MonoBehaviour
     [SerializeField] private Transform FirePosition;
     [SerializeField] private Animator AnimatorRef;
     [SerializeField] private AnimationClip FireClip;
+    [SerializeField] private AudioClip FireAudio;
+    [SerializeField] private AudioClip IdleAudio;
 
     private float _timer;
     private PhysicsEnemy _target;
     private List<Projectile> _projectiles = new List<Projectile>();
+    private AudioSource aScource;
+
+    private void Awake()
+    {
+        aScource = GetComponent<AudioSource>();
+    }
 
     private void FixedUpdate()
     {
@@ -44,6 +53,11 @@ public class Turret : MonoBehaviour
                 //Accumulate time, if over interval, fire!
                 if (_timer >= FireInterval)
                 {
+                    if(FireAudio)
+                    {
+                        aScource.clip = FireAudio;
+                        aScource.Play();
+                    }
                     AnimatorRef.SetTrigger("FIRE");
                     _timer = 0;
                     _target = target;
