@@ -1,5 +1,99 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &137397524953776579
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2883033532350465513}
+  m_Layer: 0
+  m_Name: FirePosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2883033532350465513
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137397524953776579}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3498051157141122620}
+  m_Father: {fileID: 8898359535013424584}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6303961390614434
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2883033532350465513}
+    m_Modifications:
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7008981795324882724, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+      propertyPath: m_Name
+      value: Sawblade_Projectile
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+--- !u!4 &3498051157141122620 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3503228304768887198, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
+  m_PrefabInstance: {fileID: 6303961390614434}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9004925084566161955
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10,15 +104,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.06315294
+      value: 1.144
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.049738187
+      value: 0.049738295
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.834
+      value: -1.6429029
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -58,7 +152,10 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: cf7f43eb5962dd84d9141cfcab9d3b2d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2883033532350465513}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       insertIndex: -1
@@ -197,8 +294,13 @@ MonoBehaviour:
   FireInterval: 1
   ProjectileTemplate: {fileID: -4758628688100540347, guid: 5f9d6741b87650149beff2cad82e2cfd, type: 3}
   Targeting: 0
-  FirePosition: {fileID: 0}
+  FirePosition: {fileID: 2883033532350465513}
   AnimatorRef: {fileID: 3286921903881762738}
   FireClip: {fileID: 7400000, guid: f964b09981e484f4baf1eedb34a2b7ec, type: 2}
   FireAudio: {fileID: 8300000, guid: 50b0193eb7e7dbc429efff0f10902214, type: 3}
   IdleAudio: {fileID: 0}
+--- !u!4 &8898359535013424584 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
+  m_PrefabInstance: {fileID: 9004925084566161955}
+  m_PrefabAsset: {fileID: 0}
