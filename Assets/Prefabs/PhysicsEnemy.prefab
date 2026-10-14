@@ -296,4 +296,5 @@ MonoBehaviour:
   Visual: {fileID: 5978150602516147284}
   Ball: {fileID: 4079726356059417340}
   GibPrefab: {fileID: 5919992941612475439, guid: e083b4e44f355c34bb17d45118cc86c9, type: 3}
+  OnHitPrefab: {fileID: 7329514110162307145, guid: 9bf54ba262945d142bfd7b172c3b787a, type: 3}
   DotEffects: []

@@ -23,6 +23,7 @@ public class PhysicsEnemy : MonoBehaviour
     [SerializeField] private Transform Visual;
     [SerializeField] private SphereCollider Ball;
     [SerializeField] private Gib GibPrefab;
+    [SerializeField] private GameObject OnHitPrefab;
 
     private float stuckTimer;
     private float stuckMaxTime = 3;
@@ -203,6 +204,18 @@ public class PhysicsEnemy : MonoBehaviour
             Destroy(gameObject);
             GameManager.Singleton.AddCash(DropsCash);
         }
+    }
+
+
+    public void DealDamage(float damage, Vector3 pos, Vector3 normal)
+    {
+        if (OnHitPrefab)
+        {
+            var oh = Instantiate(OnHitPrefab);
+            oh.transform.position = pos;
+            oh.transform.rotation = Quaternion.LookRotation(normal, Vector3.up);
+        }
+        DealDamage(damage);
     }
 
     public void DealDamage(float damage)

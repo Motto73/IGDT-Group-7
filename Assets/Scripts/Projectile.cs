@@ -25,7 +25,7 @@ public class Projectile : MonoBehaviour
             if (enemy && !pierced.Contains(enemy))
             {
                 pierced.Add(enemy);
-                enemy.DealDamage(Damage);
+                enemy.DealDamage(Damage, hit.point, hit.normal);
                 enemy.AddDots(Effects);
 
                 if (Pierce >= 0)
