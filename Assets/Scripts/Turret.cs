@@ -6,10 +6,10 @@ using System.Collections.Generic;
 public class Turret : MonoBehaviour
 {
     [Header("Settings")]
-    [SerializeField] private float EngageRange = 25;
-    [SerializeField] private float ProjectileSpeed = 20;
-    [SerializeField] private float DirectDamage = 10;
-    [SerializeField, Tooltip("-1 for infinite pierce!")] private int PierceCount = 0;
+    [SerializeField] private UpgradeableStat EngageRange = new UpgradeableStat(25, 5, 3);
+    [SerializeField] private UpgradeableStat ProjectileSpeed = new UpgradeableStat(20, 5, 3);
+    [SerializeField] private UpgradeableStat DirectDamage = new UpgradeableStat(10, 10, 3);
+    [SerializeField, Tooltip("-1 for infinite pierce!")] private UpgradeableStat PierceCount = new UpgradeableStat(0, 1, 2);
     [SerializeField] private PhysicsEnemy.DotInstance[] Effects;
     [SerializeField] private float FireInterval = 1;
     [SerializeField] private Projectile ProjectileTemplate;
@@ -69,7 +69,7 @@ public class Turret : MonoBehaviour
             {
                 var p = _projectiles[i];
                 //Remove projectiles that are too far or hit something
-                if(Vector3.Distance(FirePosition.position, p.transform.position) > EngageRange || p.Finished)
+                if(Vector3.Distance(FirePosition.position, p.transform.position) > EngageRange.GetValue() || p.Finished)
                 {
                     Destroy(p.gameObject);
                     _projectiles.RemoveAt(i);
@@ -92,10 +92,10 @@ public class Turret : MonoBehaviour
         p.transform.position = FirePosition.position;
         //Take velocity into account (TODO maybe use path progress instead of current velocity, cus it can change?)
         var distance = Vector3.Distance(_target.Physicsbody.transform.position, FirePosition.position);
-        var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed);
+        var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed.GetValue());
         p.transform.LookAt(finalpos);
         p.transform.parent = GameManager.Singleton.transform;
-        p.SetStats(ProjectileSpeed, DirectDamage,PierceCount, Effects);
+        p.SetStats(ProjectileSpeed.GetValue(), DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects);
         p.SetDirection(finalpos - FirePosition.position);
         _projectiles.Add(p);
     }
@@ -105,11 +105,11 @@ public class Turret : MonoBehaviour
     {
         var enemies = GameManager.Singleton.GetEnemies();
         PhysicsEnemy target = null;
-        var dist0 = EngageRange;
+        var dist0 = EngageRange.GetValue();
         switch (Targeting)
         {
             case TurretTargetingType.Closest:
-                dist0 = EngageRange;
+                dist0 = EngageRange.GetValue();
                 foreach (var enemy in enemies)
                 {
                     var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
@@ -128,7 +128,7 @@ public class Turret : MonoBehaviour
                 foreach (var enemy in enemies)
                 {
                     var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
-                    if (d1 > dist0 && d1 < EngageRange)
+                    if (d1 > dist0 && d1 < EngageRange.GetValue())
                     {
                         if (HasLineOfSight(enemy))
                         {
@@ -143,7 +143,7 @@ public class Turret : MonoBehaviour
                 foreach (var enemy in enemies)
                 {
                     var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
-                    if (d1 < EngageRange)
+                    if (d1 < EngageRange.GetValue())
                     {
                         if (enemy.CurrentHealth < hp0 && HasLineOfSight(enemy))
                         {
@@ -158,7 +158,7 @@ public class Turret : MonoBehaviour
                 foreach (var enemy in enemies)
                 {
                     var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
-                    if (d1 < EngageRange)
+                    if (d1 < EngageRange.GetValue())
                     {
                         if (enemy.CurrentHealth > hp1 && HasLineOfSight(enemy))
                         {
@@ -173,7 +173,7 @@ public class Turret : MonoBehaviour
                 foreach (var enemy in enemies)
                 {
                     var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
-                    if (d1 < EngageRange)
+                    if (d1 < EngageRange.GetValue())
                     {
                         var progress = enemy.GetProgress();
                         if (progress > p0 && HasLineOfSight(enemy))
@@ -189,7 +189,7 @@ public class Turret : MonoBehaviour
                 foreach (var enemy in enemies)
                 {
                     var d1 = Vector3.Distance(enemy.Physicsbody.position, FirePosition.position);
-                    if (d1 < EngageRange)
+                    if (d1 < EngageRange.GetValue())
                     {
                         var progress = enemy.GetProgress();
                         if (progress < p1 && HasLineOfSight(enemy))
@@ -219,7 +219,7 @@ public class Turret : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.blue;
-        Gizmos.DrawWireSphere(FirePosition.position, EngageRange);
+        Gizmos.DrawWireSphere(FirePosition.position, EngageRange.GetValue());
     }
 
 
