@@ -962,6 +962,8 @@ MonoBehaviour:
   InventorySize: 10
   GUI: {fileID: 6639847126412638187, guid: cd5ea102298b4cd47baec157d7d8944f, type: 3}
   GUIHolder: {fileID: 965896517}
+  selectedSlot: 1
+  test: {fileID: 644377614}
 --- !u!1 &479065933
 GameObject:
   m_ObjectHideFlags: 0
@@ -1399,6 +1401,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &644377614 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+  m_PrefabInstance: {fileID: 264173621}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turret
 --- !u!1 &671921907
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,6 +9,8 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private int InventorySize = 10;
     [SerializeField] private SlotGUI GUI;
     [SerializeField] private RectTransform GUIHolder;
+    [SerializeField] private int selectedSlot = 1;
+    [SerializeField] private Turret test;
 
     private void Awake()
     {
@@ -22,10 +24,69 @@ public class PlayerInventory : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current.pKey.wasPressedThisFrame)
-        {
+        SelectSlot();
+    }
 
+    private void SelectSlot()
+    {
+        var ogSlot = selectedSlot;
+        int wantSlot = -2;
+        if (Keyboard.current.digit1Key.wasPressedThisFrame) wantSlot = 1;
+        if (Keyboard.current.digit2Key.wasPressedThisFrame) wantSlot = 2;
+        if (Keyboard.current.digit3Key.wasPressedThisFrame) wantSlot = 3;
+        if (Keyboard.current.digit4Key.wasPressedThisFrame) wantSlot = 4;
+        if (Keyboard.current.digit5Key.wasPressedThisFrame) wantSlot = 5;
+        if (Keyboard.current.digit6Key.wasPressedThisFrame) wantSlot = 6;
+        if (Keyboard.current.digit7Key.wasPressedThisFrame) wantSlot = 7;
+        if (Keyboard.current.digit8Key.wasPressedThisFrame) wantSlot = 8;
+        if (Keyboard.current.digit9Key.wasPressedThisFrame) wantSlot = 9;
+        if (Keyboard.current.digit0Key.wasPressedThisFrame) wantSlot = 0;
+        if(wantSlot > -2)
+        {
+            //-1 = none selected
+            if (wantSlot == selectedSlot)
+                selectedSlot = -1;
+            else selectedSlot = wantSlot;
         }
+        if(ogSlot != selectedSlot)
+        {
+            //Slots changed, update the guis
+            for(int i = 0; i< InventorySize; i++)
+            {
+                if (i != selectedSlot)
+                    Slots[i].SlotGUI.SetScale(1);
+                else 
+                    Slots[i].SlotGUI.SetScale(1.1f);
+            }
+        }
+    }
+
+    //Some tests to see if set active is enough to "store" the turrets in inventory (yeah seems like it)
+    [ContextMenu("TEST")]
+    public void testtest()
+    {
+        AddTurret(test);
+    }
+    [ContextMenu("TEST2")]
+    public void testtest2()
+    {
+        if (selectedSlot != -1 && !Slots[selectedSlot].IsEmpty() && Slots[selectedSlot].Item.ItemType == InventoryItemType.Turret)
+        {
+            Slots[selectedSlot].RemoveTurret(Vector3.zero);
+        }
+    }
+
+    public bool AddTurret(Turret t)
+    {
+        for(int i = 0; i< InventorySize; i++)
+        {
+            if (Slots[i].IsEmpty())
+            {
+                Slots[i].AddTurret(t);
+                return true;
+            }
+        }
+        return false;
     }
 
     [System.Serializable]
@@ -34,22 +95,69 @@ public class PlayerInventory : MonoBehaviour
         public InventoryItem Item;
         public SlotGUI SlotGUI;
 
+        public int SlotIndex;
+
         public InventorySlot(SlotGUI gui, RectTransform holder, int num, int total, float padding)
         {
             SlotGUI =  Instantiate(gui);
             SlotGUI.transform.SetParent(holder);
             SlotGUI.SetPosition(num, total, padding);
             SlotGUI.SetStuff(num, "empty");
+            Item = new InventoryItem();
+            Item.ItemType = InventoryItemType.Nothing;
+            SlotIndex = num;
+        }
+
+        public bool IsEmpty()
+        {
+            return Item != null && Item.ItemType == InventoryItemType.Nothing;
+        }
+
+        public void AddWeapon(object w)
+        {
+            Debug.LogError("Weapons not implemented yet");
+        }
+
+        public void AddTurret(Turret t)
+        {
+            Item = new InventoryItem();
+            Item.Content = t.gameObject;
+            Item.ItemType = InventoryItemType.Turret;
+            //For now, just disable the turret
+            t.gameObject.SetActive(false);
+            SlotGUI.SetStuff(SlotIndex, t.name);
+        }
+
+        public void RemoveTurret(Vector3 pos)
+        {
+            if(Item != null && Item.ItemType == InventoryItemType.Turret)
+            {
+                Item.Content.transform.position = pos;
+                Item.Content.SetActive(true);
+                SlotGUI.SetStuff(SlotIndex, "");
+                Item.Reset();
+            }
+            else
+            {
+                Debug.LogError("Trying to place a null turret! OR a non-turret");
+            }
         }
     }
     public class InventoryItem
     {
         public InventoryItemType ItemType;
         public GameObject Content;
+
+        public void Reset()
+        {
+            ItemType = InventoryItemType.Nothing;
+            Content = null;
+        }
     }
     
     public enum InventoryItemType
     {
+        Nothing,
         Turret,
         Consumable,
         Weapon
