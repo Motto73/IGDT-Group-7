@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Currently unused.
+/// </summary>
 [CreateAssetMenu(fileName = "Debuff", menuName = "Scriptable Objects/Debuff")]
 public class Debuff : ScriptableObject
 {

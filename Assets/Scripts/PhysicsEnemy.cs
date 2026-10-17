@@ -3,6 +3,9 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEditor;
 
+/// <summary>
+/// The base class for physics-controlled enemies. Can be inherited and overridden for custom behavior.
+/// </summary>
 public class PhysicsEnemy : MonoBehaviour
 {
     [SerializeField] private float MoveSpeed = 1;

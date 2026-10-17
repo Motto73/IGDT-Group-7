@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+/// <summary>
+/// Heavily WIP Main menu handler script
+/// </summary>
 public class MainMenu : MonoBehaviour
 {
     void Start()

@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// HEavily WIP cake
+/// </summary>
 public class Cake : MonoBehaviour
 {
     [SerializeField] public float HP = 1000;

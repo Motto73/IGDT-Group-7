@@ -2,6 +2,10 @@ using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections.Generic;
 
+
+/// <summary>
+/// Base class for turrets. Contains settings for projectiles, tracking, upgrades
+/// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class Turret : MonoBehaviour
 {
@@ -95,8 +99,13 @@ public class Turret : MonoBehaviour
         var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed.GetValue());
         p.transform.LookAt(finalpos);
         p.transform.parent = GameManager.Singleton.transform;
-        p.SetStats(ProjectileSpeed.GetValue(), DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects);
+        p.SetStats(ProjectileSpeed.GetValue(), DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects, _target, this);
         p.SetDirection(finalpos - FirePosition.position);
+        _projectiles.Add(p);
+    }
+
+    public void AddProjectile(Projectile p)
+    {
         _projectiles.Add(p);
     }
 
@@ -200,8 +209,17 @@ public class Turret : MonoBehaviour
                     }
                 }
                 break;
+            case TurretTargetingType.Custom:
+                target = GetCustomEnemy();
+                break;
         }
         return target;
+    }
+
+    public virtual PhysicsEnemy GetCustomEnemy()
+    {
+        Debug.LogError("Base turret has no custom targeting. Inherit and override custom targeting method");
+        return null;
     }
 
     bool HasLineOfSight(PhysicsEnemy enemy)

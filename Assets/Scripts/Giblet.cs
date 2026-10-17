@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// A giblet is a physicsobject that can stain terrain and deletes itself after a while.
+/// </summary>
 public class Giblet : MonoBehaviour
 {
     private float _timer;

@@ -560,7 +560,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 814545173359442572}
-  - component: {fileID: -4584585150716019790}
+  - component: {fileID: 8177316065346051409}
   m_Layer: 0
   m_Name: Chicken_Projectile
   m_TagString: Untagged
@@ -584,7 +584,7 @@ Transform:
   - {fileID: 3199542862779874386}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-4584585150716019790
+--- !u!114 &8177316065346051409
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -593,10 +593,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 7663273620373873436}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2200eb81ced2db740890a07830e0d289, type: 3}
+  m_Script: {fileID: 11500000, guid: c252d97703482e34b80bdbc0ca1e5551, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  Speed: 0
+  Velocity: {x: 0, y: 0, z: 0}
+  Damage: 0
+  Pierce: 0
+  Effects: []
   Finished: 0
+  pierced: []
+  OriginalTarget: {fileID: 0}
+  Owner: {fileID: 0}
+  FlyHeight: 10
+  FlyRadius: 1
+  LifeTime: 12
+  SecondaryFireInterval: 2
+  SecondaryProjectile: {fileID: -6191297486291740356, guid: b2db8dac0ce71b44cab0f5d6f342c050, type: 3}
 --- !u!1 &7897817681711853218
 GameObject:
   m_ObjectHideFlags: 0

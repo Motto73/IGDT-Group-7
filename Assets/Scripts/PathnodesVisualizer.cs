@@ -1,6 +1,9 @@
 using UnityEditor;
 using UnityEngine;
 
+/// <summary>
+/// A simple script to group up nodes and visualize them in editor
+/// </summary>
 [ExecuteAlways]
 public class PathnodesVisualizer : MonoBehaviour
 {

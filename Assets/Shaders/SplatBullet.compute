@@ -65,7 +65,7 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     
     float noise = fbm(px.xz, 2, 0.5, 0, 0, 1, 1, 1, 1.5);
     noise = (noise - 0.5) * 2;
-    dist += noise * 0.5;
+    dist += noise * 0.15;
     
     
     if (dist < DataVector.w * 1.1)

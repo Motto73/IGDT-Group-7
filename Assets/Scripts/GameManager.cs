@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// GameManager ties all separate systems together. Use GameManager.Singleton for access
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     public static GameManager Singleton;

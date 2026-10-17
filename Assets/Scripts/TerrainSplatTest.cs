@@ -7,6 +7,9 @@ using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 using static UnityEngine.GraphicsBuffer;
 
+/// <summary>
+/// TerrainSplatTest handles terrain blood/explosion/etc splats. Uses attached computeshaders for super efficient splatting.
+/// </summary>
 [RequireComponent(typeof(MeshRenderer))]
 public class TerrainSplatTest : MonoBehaviour
 {

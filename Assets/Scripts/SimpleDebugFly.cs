@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Debug cam, not to be used in the actual game
+/// </summary>
 public class SimpleDebugFly : MonoBehaviour
 {
     [SerializeField] private float Sens = 1.0f;
