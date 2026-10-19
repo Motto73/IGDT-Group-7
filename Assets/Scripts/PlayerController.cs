@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float groundProbeDistance = 0.15f;
     [SerializeField] LayerMask groundMask = ~0;
 
+    public bool IsDisabled = false;
+
     Rigidbody rb;
     CapsuleCollider capsule;
     Camera cam;
@@ -76,12 +78,16 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (IsDisabled) return;
+
         moveInput = moveAction.action.ReadValue<Vector2>();
         HandleCamera();
     }
 
     void FixedUpdate()
     {
+        if (IsDisabled) return;
+
         ProbeGround();
         Move();
         ApplyGravity();
@@ -188,6 +194,18 @@ public class PlayerController : MonoBehaviour
         );
 
         rb.AddForce(velocityChange, ForceMode.VelocityChange);
+    }
+
+    public void Disable()
+    {
+        rb.isKinematic = true;
+        IsDisabled = true;
+    }
+
+    public void Enable()
+    {
+        rb.isKinematic = false;
+        IsDisabled = false;
     }
 
     void ApplyGravity()
