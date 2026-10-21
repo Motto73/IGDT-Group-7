@@ -6,7 +6,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Base class for turrets. Contains settings for projectiles, tracking, upgrades
 /// </summary>
-[RequireComponent(typeof(AudioSource))]
+//[RequireComponent(typeof(AudioSource))]
 public class Turret : MonoBehaviour
 {
     [Header("Settings")]

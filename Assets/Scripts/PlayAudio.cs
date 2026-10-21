@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(AudioSource))]
+
 [ExecuteInEditMode]
 public class PlayAudio : MonoBehaviour
 {
@@ -10,22 +10,25 @@ public class PlayAudio : MonoBehaviour
     
     private Animator animator;
     
-    public AudioSource idleSource;
-    public AudioSource fireSource;
-    public AudioClip fireAudio;
-    public AudioClip idleAudio;
+    private AudioSource idleSource;
+    private AudioSource fireSource;
+    private AudioClip fireAudio;
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         animator = GetComponent<Animator>();
-        
+
+        idleSource = transform.Find("IdleSound").gameObject.GetComponent<AudioSource>();
+
+        fireSource = transform.Find("FireSound").gameObject.GetComponent<AudioSource>();
+        fireAudio = fireSource.clip;
     }
 
     private void PlayTurretFireSound()
     {
-        if (PlayFireSound)
+        if (PlayFireSound && fireAudio)
         {
             fireSource.PlayOneShot(fireAudio, fireVolume);
             PlayFireSound = false;
