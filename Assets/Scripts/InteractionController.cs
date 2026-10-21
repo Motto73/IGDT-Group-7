@@ -13,6 +13,8 @@ public class InteractionController : MonoBehaviour
     
     public TextMeshProUGUI menuText;
     private TextMeshProUGUI popupText;
+    public TMP_Dropdown turretOptions;
+    public Button placeTurretButton;
 
     private GameObject menuObject;
     public GameObject turretMenu;
@@ -20,8 +22,8 @@ public class InteractionController : MonoBehaviour
     public GameObject interactionPopup;
     private GameObject mainCam;
 
-    public TMP_Dropdown turretOptions;
-    public Button placeTurretButton;
+    private PlayerController playerController;
+    
     public List<GameObject> turretList;
 
     public static bool menuOpen;
@@ -39,6 +41,10 @@ public class InteractionController : MonoBehaviour
         interactButton.action.Enable();
     }
 
+    private void Awake()
+    {
+        playerController = GetComponent<PlayerController>();
+    }
     void Start()
     {
         popupText = interactionPopup.GetComponentInChildren<TextMeshProUGUI>();
@@ -62,10 +68,12 @@ public class InteractionController : MonoBehaviour
     }
     public void UpdateUI()
     {
+
         if (popupShown)
         {
             UpdateInteractionPopup(false);
         }
+
         if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out RaycastHit hit, interactionRange) && !menuOpen)
         {
 
@@ -120,6 +128,12 @@ public class InteractionController : MonoBehaviour
         if (Keyboard.current.tabKey.wasPressedThisFrame && menuOpen)
         {
             HideMenu();
+            playerController.Enable();
+        }
+        
+        if (menuOpen)
+        {
+            playerController.Disable();
         }
 
     }
