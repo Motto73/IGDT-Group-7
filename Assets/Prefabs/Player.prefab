@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5936777351890832047}
   - component: {fileID: 7042171348721241927}
   - component: {fileID: 1767207650669681843}
+  - component: {fileID: 6188732728662130059}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -110,6 +111,30 @@ CapsuleCollider:
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &6188732728662130059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7888451208449454446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f77d5ded103f49468c4080ada57db20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  interactionRange: 3
+  interactButton: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  menuText: {fileID: 0}
+  turretMenu: {fileID: 0}
+  shopMenu: {fileID: 0}
+  interactionPopup: {fileID: 0}
+  turretOptions: {fileID: 0}
+  placeTurretButton: {fileID: 0}
+  turretList:
+  - {fileID: 8085793626902181746, guid: eb271e42cb20801449442e8eb170307b, type: 3}
+  - {fileID: 3013050084307166105, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+  selectedTurret: 
 --- !u!1 &8143945244135272157
 GameObject:
   m_ObjectHideFlags: 0

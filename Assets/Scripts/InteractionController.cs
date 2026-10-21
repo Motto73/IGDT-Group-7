@@ -18,6 +18,7 @@ public class InteractionController : MonoBehaviour
     public GameObject turretMenu;
     public GameObject shopMenu;
     public GameObject interactionPopup;
+    private GameObject mainCam;
 
     public TMP_Dropdown turretOptions;
     public Button placeTurretButton;
@@ -41,7 +42,7 @@ public class InteractionController : MonoBehaviour
     void Start()
     {
         popupText = interactionPopup.GetComponentInChildren<TextMeshProUGUI>();
-        
+        mainCam = GetComponentInChildren<Camera>().gameObject;
 
         groundMask = LayerMask.GetMask("Ground");
         selectedTurretInt = turretOptions.value;
@@ -65,10 +66,10 @@ public class InteractionController : MonoBehaviour
         {
             UpdateInteractionPopup(false);
         }
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactionRange) && !menuOpen)
+        if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out RaycastHit hit, interactionRange) && !menuOpen)
         {
 
-            //Debug.DrawRay(transform.position, transform.forward * hit.distance, Color.yellow, 2);
+            //Debug.DrawRay(mainCam.transform.position, transform.forward * hit.distance, Color.yellow, 2);
 
             //Check if object is interactable
             if (hit.collider.gameObject.TryGetComponent<Interactable>(out Interactable interactableScript))
@@ -167,9 +168,9 @@ public class InteractionController : MonoBehaviour
     private Vector3 GetPositionInFront(LayerMask groundMask)
     {
         RaycastHit hit;
-        if (Physics.Raycast(transform.position, transform.forward, out hit, interactionRange + 2, groundMask))
+        if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out hit, interactionRange + 2, groundMask))
         {
-            Debug.DrawRay(transform.position, transform.forward * hit.distance, Color.blue, 2);
+            Debug.DrawRay(mainCam.transform.position, transform.forward * hit.distance, Color.blue, 2);
         }
         return hit.point;
     }
