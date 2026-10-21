@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float WaveInterval = 5;
     private float waveTimer = 0;
+    public PlayerController LocalPlayer;
 
 
     void Awake()
@@ -67,6 +68,11 @@ public class GameManager : MonoBehaviour
     public void AddCash(int amount)
     {
         CurrentCash += amount;
+    }
+
+    public int GetCash()
+    {
+        return CurrentCash;
     }
 
     public void ReachedEnd(PhysicsEnemy enemy)

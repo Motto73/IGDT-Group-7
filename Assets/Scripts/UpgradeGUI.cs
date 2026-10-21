@@ -52,6 +52,30 @@ public class UpgradeGUI : MonoBehaviour
         uguis.Add(ug);
     }
 
+    private void OnEnable()
+    {
+        OpenGUI();
+    }
+
+    private void OnDisable()
+    {
+        CloseGUI();
+    }
+
+    public void OpenGUI()
+    {
+
+        Cursor.lockState = CursorLockMode.None;
+        GameManager.Singleton.LocalPlayer.Disable();
+    }
+
+    public void CloseGUI()
+    {
+
+        Cursor.lockState = CursorLockMode.Locked;
+        GameManager.Singleton.LocalPlayer.Enable();
+    }
+
     [ContextMenu("TEST")]
     void TEST()
     {

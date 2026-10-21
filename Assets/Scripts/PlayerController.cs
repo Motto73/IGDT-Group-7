@@ -61,6 +61,11 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
+    private void Start()
+    {
+        GameManager.Singleton.LocalPlayer = this;
+    }
+
     void OnDisable()
     {
         jumpAction.action.performed -= OnJump;

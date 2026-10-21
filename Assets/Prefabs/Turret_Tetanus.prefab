@@ -219,7 +219,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 1399217181045725049, guid: e7232b00c23c55e49ba97bbc7d5358a8, type: 3}
+  - {fileID: 2100000, guid: 97d3a4bc7100cfa418dff0489961d795, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -442,26 +442,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
+  TurretName: Tetanus Shot
+  TurretSprite: {fileID: 267134421044816216, guid: 2242f11da3be096478afb984906d3ec6, type: 3}
   EngageRange:
     BaseValue: 25
     AddPerUpgrade: 5
     Upgrades: 0
     MaxUpgrades: 3
-  ProjectileSpeed:
-    BaseValue: 20
-    AddPerUpgrade: 5
-    Upgrades: 0
-    MaxUpgrades: 3
+    UpgradePrice: 200
+    PriceIncrease: 100
+  ProjectileSpeed: 20
   DirectDamage:
     BaseValue: 10
     AddPerUpgrade: 10
     Upgrades: 0
     MaxUpgrades: 3
+    UpgradePrice: 200
+    PriceIncrease: 100
+  FireRate:
+    BaseValue: 1
+    AddPerUpgrade: 0.5
+    Upgrades: 0
+    MaxUpgrades: 3
+    UpgradePrice: 200
+    PriceIncrease: 100
   PierceCount:
     BaseValue: 0
     AddPerUpgrade: 1
     Upgrades: 0
     MaxUpgrades: 2
+    UpgradePrice: 200
+    PriceIncrease: 100
   Effects:
   - Effect: 0
     Duration: 5
@@ -469,7 +480,6 @@ MonoBehaviour:
   - Effect: 1
     Duration: 5
     Strength: 0.1
-  FireInterval: 1
   ProjectileTemplate: {fileID: -4584585150716019790, guid: 8d9905ffac10251408247fe9bd9545f2, type: 3}
   Targeting: 0
   FirePosition: {fileID: 7565014331143929414}

@@ -18,7 +18,8 @@ public class SlotGUI : MonoBehaviour
 
     public void SetStuff(int num, string name)
     {
-        Number.text = num.ToString();
+        Number.text = (num + 1).ToString();
+        if (num == 9) Number.text = "" + 0;
         ItemText.text = name;
     }
 
@@ -27,7 +28,7 @@ public class SlotGUI : MonoBehaviour
         var w = rt.rect.width;
         var n = num;
         //if (num == 0) n = total; 
-        rt.position = new Vector3(n * w + n * padding, 0, 0);
+        rt.position = new Vector3((n + 1) * w + n * padding, 0, 0);
     }
 
     public void SetScale(float num)

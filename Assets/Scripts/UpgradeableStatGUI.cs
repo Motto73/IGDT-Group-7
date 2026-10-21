@@ -10,12 +10,13 @@ public class UpgradeableStatGUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI priceDisplay;
     [SerializeField] private Button exampleButton;
     private List<Button> buttons = new List<Button>();
+    private UpgradeableStat theStat;
 
     public void LoadStats(UpgradeableStat stat, string name)
     {
+        theStat = stat;
+        UpdateTexts();
         nameDisplay.text = name;
-        statDisplay.text = stat.GetValue().ToString();
-        priceDisplay.text = "$" + stat.GetCurrentPrice().ToString();
         //Delete old buttons 
         for(int i = buttons.Count - 1; i >= 0;  i--)
         {
@@ -29,6 +30,43 @@ public class UpgradeableStatGUI : MonoBehaviour
             b.GetComponent<RectTransform>().position = exampleButton.transform.position + new Vector3(25 * -i, 0, 0);
             b.gameObject.SetActive(true);
             buttons.Add(b);
+            var ID = stat.MaxUpgrades - i;
+            b.gameObject.name = ID.ToString();
+            if (ID <= stat.Upgrades)
+                b.interactable = false;
+            else b.interactable = true;
+            b.onClick.AddListener(UpgradePressed);
+        }
+    }
+
+    public void UpgradePressed()
+    {
+        if(theStat.CanUpgrade() && GameManager.Singleton.GetCash() >= theStat.GetCurrentPrice())
+        {
+            GameManager.Singleton.AddCash(-(int)theStat.GetCurrentPrice());
+            theStat.Upgrade();
+            SetButtons();
+            Debug.Log("Upgraded!");
+            UpdateTexts();
+        } Debug.Log($"Can't upgrade! Cash:{GameManager.Singleton.GetCash()}, Price:{(int)theStat.GetCurrentPrice()}, CanUpgrade:{theStat.CanUpgrade()}");
+    }
+
+    private void UpdateTexts()
+    {
+        statDisplay.text = theStat.GetValue().ToString();
+        if (theStat.CanUpgrade())
+            priceDisplay.text = "$" + theStat.GetCurrentPrice().ToString();
+        else priceDisplay.text = "MAX";
+    }
+
+    private void SetButtons()
+    {
+        for(int i =0; i<buttons.Count; i++)
+        {
+            var ID = theStat.MaxUpgrades - i;
+            if (ID <= theStat.Upgrades)
+                buttons[i].interactable = false;
+            else buttons[i].interactable = true;
         }
     }
 }

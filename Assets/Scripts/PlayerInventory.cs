@@ -31,16 +31,16 @@ public class PlayerInventory : MonoBehaviour
     {
         var ogSlot = selectedSlot;
         int wantSlot = -2;
-        if (Keyboard.current.digit1Key.wasPressedThisFrame) wantSlot = 1;
-        if (Keyboard.current.digit2Key.wasPressedThisFrame) wantSlot = 2;
-        if (Keyboard.current.digit3Key.wasPressedThisFrame) wantSlot = 3;
-        if (Keyboard.current.digit4Key.wasPressedThisFrame) wantSlot = 4;
-        if (Keyboard.current.digit5Key.wasPressedThisFrame) wantSlot = 5;
-        if (Keyboard.current.digit6Key.wasPressedThisFrame) wantSlot = 6;
-        if (Keyboard.current.digit7Key.wasPressedThisFrame) wantSlot = 7;
-        if (Keyboard.current.digit8Key.wasPressedThisFrame) wantSlot = 8;
-        if (Keyboard.current.digit9Key.wasPressedThisFrame) wantSlot = 9;
-        if (Keyboard.current.digit0Key.wasPressedThisFrame) wantSlot = 0;
+        if (Keyboard.current.digit1Key.wasPressedThisFrame) wantSlot = 0;
+        if (Keyboard.current.digit2Key.wasPressedThisFrame) wantSlot = 1;
+        if (Keyboard.current.digit3Key.wasPressedThisFrame) wantSlot = 2;
+        if (Keyboard.current.digit4Key.wasPressedThisFrame) wantSlot = 3;
+        if (Keyboard.current.digit5Key.wasPressedThisFrame) wantSlot = 4;
+        if (Keyboard.current.digit6Key.wasPressedThisFrame) wantSlot = 5;
+        if (Keyboard.current.digit7Key.wasPressedThisFrame) wantSlot = 6;
+        if (Keyboard.current.digit8Key.wasPressedThisFrame) wantSlot = 7;
+        if (Keyboard.current.digit9Key.wasPressedThisFrame) wantSlot = 8;
+        if (Keyboard.current.digit0Key.wasPressedThisFrame) wantSlot = 9;
         if(wantSlot > -2)
         {
             //-1 = none selected

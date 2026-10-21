@@ -34,4 +34,9 @@ public class UpgradeableStat
     {
         return UpgradePrice + Upgrades * PriceIncrease;
     }
+
+    public void Upgrade()
+    {
+        Upgrades++;
+    }
 }

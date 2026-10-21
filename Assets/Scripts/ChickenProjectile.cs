@@ -30,6 +30,7 @@ public class ChickenProjectile : Projectile
         //Move over it
         var towards = targetpos - transform.position;
         transform.position += towards.normalized * Math.Min(towards.magnitude, Speed * Time.fixedDeltaTime);
+        transform.rotation = Quaternion.LookRotation(Velocity.normalized, Vector3.up);
 
         if (_timer > LifeTime)
             Finished = true;
