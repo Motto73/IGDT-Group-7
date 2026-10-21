@@ -13,14 +13,17 @@ public class InteractionController : MonoBehaviour
     
     public TextMeshProUGUI menuText;
     private TextMeshProUGUI popupText;
+    public TMP_Dropdown turretOptions;
+    public Button placeTurretButton;
 
     private GameObject menuObject;
     public GameObject turretMenu;
     public GameObject shopMenu;
     public GameObject interactionPopup;
+    private GameObject mainCam;
 
-    public TMP_Dropdown turretOptions;
-    public Button placeTurretButton;
+    private PlayerController playerController;
+    
     public List<GameObject> turretList;
 
     public static bool menuOpen;
@@ -38,10 +41,14 @@ public class InteractionController : MonoBehaviour
         interactButton.action.Enable();
     }
 
+    private void Awake()
+    {
+        playerController = GetComponent<PlayerController>();
+    }
     void Start()
     {
         popupText = interactionPopup.GetComponentInChildren<TextMeshProUGUI>();
-        
+        mainCam = GetComponentInChildren<Camera>().gameObject;
 
         groundMask = LayerMask.GetMask("Ground");
         selectedTurretInt = turretOptions.value;
@@ -61,14 +68,16 @@ public class InteractionController : MonoBehaviour
     }
     public void UpdateUI()
     {
+
         if (popupShown)
         {
             UpdateInteractionPopup(false);
         }
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, interactionRange) && !menuOpen)
+
+        if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out RaycastHit hit, interactionRange) && !menuOpen)
         {
 
-            //Debug.DrawRay(transform.position, transform.forward * hit.distance, Color.yellow, 2);
+            //Debug.DrawRay(mainCam.transform.position, transform.forward * hit.distance, Color.yellow, 2);
 
             //Check if object is interactable
             if (hit.collider.gameObject.TryGetComponent<Interactable>(out Interactable interactableScript))
@@ -119,6 +128,12 @@ public class InteractionController : MonoBehaviour
         if (Keyboard.current.tabKey.wasPressedThisFrame && menuOpen)
         {
             HideMenu();
+            playerController.Enable();
+        }
+        
+        if (menuOpen)
+        {
+            playerController.Disable();
         }
 
     }
@@ -167,9 +182,9 @@ public class InteractionController : MonoBehaviour
     private Vector3 GetPositionInFront(LayerMask groundMask)
     {
         RaycastHit hit;
-        if (Physics.Raycast(transform.position, transform.forward, out hit, interactionRange + 2, groundMask))
+        if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out hit, interactionRange + 2, groundMask))
         {
-            Debug.DrawRay(transform.position, transform.forward * hit.distance, Color.blue, 2);
+            Debug.DrawRay(mainCam.transform.position, transform.forward * hit.distance, Color.blue, 2);
         }
         return hit.point;
     }

@@ -6,7 +6,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Base class for turrets. Contains settings for projectiles, tracking, upgrades
 /// </summary>
-[RequireComponent(typeof(AudioSource))]
+//[RequireComponent(typeof(AudioSource))]
 public class Turret : MonoBehaviour
 {
     [Header("Settings")]
@@ -62,8 +62,9 @@ public class Turret : MonoBehaviour
                 {
                     if(FireAudio)
                     {
-                        aScource.clip = FireAudio;
-                        aScource.Play();
+                        //aScource.clip = FireAudio;
+                        //aScource.Play();
+                        aScource.PlayOneShot(FireAudio, 1.0f);
                     }
                     AnimatorRef.SetTrigger("FIRE");
                     _timer = 0;
