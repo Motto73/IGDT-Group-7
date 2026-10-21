@@ -1,0 +1,60 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
+
+public class UpgradeGUI : MonoBehaviour
+{
+    [SerializeField] private TextMeshProUGUI turretTitle;
+    [SerializeField] private Image turretIcon;
+    [SerializeField] private TextMeshProUGUI superUpgradeExplanation;
+    [SerializeField] private Button superUpgradeButton;
+    private TextMeshProUGUI superUpgradeButtonText;
+    [SerializeField] private Button pickupButton;
+    [SerializeField] private Button sellButton;
+    [SerializeField] private RectTransform statPanel;
+    [SerializeField] private UpgradeableStatGUI upgradeableStatGUI;
+    [SerializeField] private Turret TESTTURRET;
+    private TextMeshProUGUI sellButtonText;
+    private List<UpgradeableStatGUI> uguis = new List<UpgradeableStatGUI>();
+
+    private void Awake()
+    {
+        superUpgradeButtonText = superUpgradeButton.GetComponentInChildren<TextMeshProUGUI>();
+        sellButtonText = sellButton.GetComponentInChildren<TextMeshProUGUI>();
+    }
+
+    public void LoadTurret(Turret t)
+    {
+        //Remove old uguis
+        for(int i = uguis.Count -1; i >= 0; i--)
+        {
+            Destroy(uguis[i]);
+        }
+        uguis.Clear();
+        //Create new ones
+        AddUSGUI(t.DirectDamage, "Damage", -1.5f);
+        AddUSGUI(t.FireRate, "Fire Rate", -0.5f); 
+        AddUSGUI(t.EngageRange, "Range", 0.5f);
+        AddUSGUI(t.PierceCount, "Pierce", 1.5f);
+        //Set other texts
+        turretTitle.text = t.TurretName;
+        turretIcon.sprite = t.TurretSprite;
+        sellButtonText.text = "SELL: " + t.GetSellValue();
+    }
+
+
+    void AddUSGUI(UpgradeableStat stat, string name, float yoffset)
+    {
+        var ug = Instantiate(upgradeableStatGUI, statPanel);
+        ug.LoadStats(stat, name);
+        ug.transform.position = statPanel.position + new Vector3(0, 50 *  yoffset, 0);
+        uguis.Add(ug);
+    }
+
+    [ContextMenu("TEST")]
+    void TEST()
+    {
+        LoadTurret(TESTTURRET);
+    }
+}

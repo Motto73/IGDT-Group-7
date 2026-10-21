@@ -7,13 +7,17 @@ public class UpgradeableStat
     public float AddPerUpgrade;
     public int Upgrades;
     public int MaxUpgrades;
+    public float UpgradePrice;
+    public float PriceIncrease;
 
-    public UpgradeableStat(float b, float add, int max)
+    public UpgradeableStat(float b, float add, int max, float upgradePrice, float priceIncrease)
     {
         BaseValue = b;
         AddPerUpgrade = add;
         Upgrades = 0;
         MaxUpgrades = max;
+        UpgradePrice = upgradePrice;
+        PriceIncrease = priceIncrease;
     }
 
     public bool CanUpgrade()
@@ -24,5 +28,10 @@ public class UpgradeableStat
     public float GetValue()
     {
         return BaseValue + AddPerUpgrade * Upgrades;
+    }
+
+    public float GetCurrentPrice()
+    {
+        return UpgradePrice + Upgrades * PriceIncrease;
     }
 }

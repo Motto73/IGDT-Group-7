@@ -329,6 +329,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: TurretName
+      value: Tetanus Shot
+      objectReference: {fileID: 0}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: TurretSprite
+      value: 
+      objectReference: {fileID: 267134421044816216, guid: 2242f11da3be096478afb984906d3ec6, type: 3}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: FireRate.UpgradePrice
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: FireRate.PriceIncrease
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: EngageRange.UpgradePrice
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: PierceCount.UpgradePrice
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: DirectDamage.UpgradePrice
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: EngageRange.PriceIncrease
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: PierceCount.PriceIncrease
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: DirectDamage.PriceIncrease
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.12

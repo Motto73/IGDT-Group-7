@@ -10,12 +10,14 @@ using System.Collections.Generic;
 public class Turret : MonoBehaviour
 {
     [Header("Settings")]
-    [SerializeField] private UpgradeableStat EngageRange = new UpgradeableStat(25, 5, 3);
-    [SerializeField] private UpgradeableStat ProjectileSpeed = new UpgradeableStat(20, 5, 3);
-    [SerializeField] private UpgradeableStat DirectDamage = new UpgradeableStat(10, 10, 3);
-    [SerializeField, Tooltip("-1 for infinite pierce!")] private UpgradeableStat PierceCount = new UpgradeableStat(0, 1, 2);
+    public string TurretName = "Default";
+    public Sprite TurretSprite;
+    [SerializeField] public UpgradeableStat EngageRange = new UpgradeableStat(25, 5, 3, 200, 100);
+    [SerializeField] public float ProjectileSpeed = 20;
+    [SerializeField] public UpgradeableStat DirectDamage = new UpgradeableStat(10, 10, 3, 200, 100);
+    [SerializeField] public UpgradeableStat FireRate = new UpgradeableStat(1, .5f, 3, 200, 100);
+    [SerializeField, Tooltip("-1 for infinite pierce!")] public UpgradeableStat PierceCount = new UpgradeableStat(0, 1, 2, 200, 100);
     [SerializeField] private PhysicsEnemy.DotInstance[] Effects;
-    [SerializeField] private float FireInterval = 1;
     [SerializeField] private Projectile ProjectileTemplate;
     [SerializeField] private TurretTargetingType Targeting;
     [Header("References")]
@@ -49,6 +51,7 @@ public class Turret : MonoBehaviour
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(pos - transform.position, Vector3.up), 5);
 
                 //If the turret fires faster than animation allows, adjust animation speed
+                var FireInterval = 1f / FireRate.GetValue();
                 if (FireInterval < FireClip.length)
                     AnimatorRef.speed = FireClip.length / FireInterval;
                 else AnimatorRef.speed = 1;
@@ -96,10 +99,10 @@ public class Turret : MonoBehaviour
         p.transform.position = FirePosition.position;
         //Take velocity into account (TODO maybe use path progress instead of current velocity, cus it can change?)
         var distance = Vector3.Distance(_target.Physicsbody.transform.position, FirePosition.position);
-        var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed.GetValue());
+        var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed);
         p.transform.LookAt(finalpos);
         p.transform.parent = GameManager.Singleton.transform;
-        p.SetStats(ProjectileSpeed.GetValue(), DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects, _target, this);
+        p.SetStats(ProjectileSpeed, DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects, _target, this);
         p.SetDirection(finalpos - FirePosition.position);
         _projectiles.Add(p);
     }
@@ -214,6 +217,11 @@ public class Turret : MonoBehaviour
                 break;
         }
         return target;
+    }
+
+    public float GetSellValue()
+    {
+        return 200;
     }
 
     public virtual PhysicsEnemy GetCustomEnemy()
