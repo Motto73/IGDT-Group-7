@@ -62,8 +62,9 @@ public class Turret : MonoBehaviour
                 {
                     if(FireAudio)
                     {
-                        aScource.clip = FireAudio;
-                        aScource.Play();
+                        //aScource.clip = FireAudio;
+                        //aScource.Play();
+                        aScource.PlayOneShot(FireAudio, 1.0f);
                     }
                     AnimatorRef.SetTrigger("FIRE");
                     _timer = 0;
