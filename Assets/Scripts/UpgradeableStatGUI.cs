@@ -20,7 +20,7 @@ public class UpgradeableStatGUI : MonoBehaviour
         //Delete old buttons 
         for(int i = buttons.Count - 1; i >= 0;  i--)
         {
-            Destroy(buttons[i]);
+            Destroy(buttons[i].gameObject);
         }
         buttons.Clear();
         //Create new ones

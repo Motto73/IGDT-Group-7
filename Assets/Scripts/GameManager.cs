@@ -23,11 +23,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float WaveInterval = 5;
     private float waveTimer = 0;
     public PlayerController LocalPlayer;
+    public PlayerInventory Inventory;
 
 
     void Awake()
     {
         Singleton = this;
+        Inventory = GetComponent<PlayerInventory>();
     }
 
     private void Start()

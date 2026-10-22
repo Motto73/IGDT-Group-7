@@ -89,6 +89,18 @@ public class PlayerInventory : MonoBehaviour
         return false;
     }
 
+    public bool HasRoom()
+    {
+        for (int i = 0; i < InventorySize; i++)
+        {
+            if (Slots[i].IsEmpty())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     [System.Serializable]
     public class InventorySlot
     {
@@ -125,7 +137,7 @@ public class PlayerInventory : MonoBehaviour
             Item.ItemType = InventoryItemType.Turret;
             //For now, just disable the turret
             t.gameObject.SetActive(false);
-            SlotGUI.SetStuff(SlotIndex, t.name);
+            SlotGUI.SetStuff(SlotIndex, t.TurretName);
         }
 
         public void RemoveTurret(Vector3 pos)

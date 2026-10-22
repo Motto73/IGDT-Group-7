@@ -8,6 +8,7 @@ public class UpgradeGUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI turretTitle;
     [SerializeField] private Image turretIcon;
     [SerializeField] private TextMeshProUGUI superUpgradeExplanation;
+    [SerializeField] private Button exitButton;
     [SerializeField] private Button superUpgradeButton;
     private TextMeshProUGUI superUpgradeButtonText;
     [SerializeField] private Button pickupButton;
@@ -22,6 +23,7 @@ public class UpgradeGUI : MonoBehaviour
     {
         superUpgradeButtonText = superUpgradeButton.GetComponentInChildren<TextMeshProUGUI>();
         sellButtonText = sellButton.GetComponentInChildren<TextMeshProUGUI>();
+        exitButton.onClick.AddListener(Exit);
     }
 
     public void LoadTurret(Turret t)
@@ -74,6 +76,11 @@ public class UpgradeGUI : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         GameManager.Singleton.LocalPlayer.Enable();
+    }
+
+    void Exit()
+    {
+        gameObject.SetActive(false);
     }
 
     [ContextMenu("TEST")]

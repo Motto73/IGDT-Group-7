@@ -904,6 +904,7 @@ GameObject:
   - component: {fileID: 6490215903422990967}
   - component: {fileID: 8710559185233346015}
   - component: {fileID: 8906517860656541240}
+  - component: {fileID: 8731174819888119}
   m_Layer: 0
   m_Name: Turret_Chickencoop
   m_TagString: Untagged
@@ -1038,35 +1039,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
+  TurretName: Chicken Coop
+  TurretSprite: {fileID: 0}
   EngageRange:
     BaseValue: 25
     AddPerUpgrade: 5
     Upgrades: 0
     MaxUpgrades: 3
-  ProjectileSpeed:
-    BaseValue: 20
-    AddPerUpgrade: 5
-    Upgrades: 0
-    MaxUpgrades: 3
+    UpgradePrice: 200
+    PriceIncrease: 100
+  ProjectileSpeed: 20
   DirectDamage:
     BaseValue: 10
     AddPerUpgrade: 10
     Upgrades: 0
     MaxUpgrades: 3
+    UpgradePrice: 200
+    PriceIncrease: 100
+  FireRate:
+    BaseValue: 1
+    AddPerUpgrade: 0.5
+    Upgrades: 0
+    MaxUpgrades: 3
+    UpgradePrice: 200
+    PriceIncrease: 100
   PierceCount:
     BaseValue: 0
     AddPerUpgrade: 1
     Upgrades: 0
     MaxUpgrades: 2
+    UpgradePrice: 200
+    PriceIncrease: 100
   Effects: []
-  FireInterval: 1
   ProjectileTemplate: {fileID: 8177316065346051409, guid: fda31b70d2b2f264a8476691156f399c, type: 3}
   Targeting: 0
   FirePosition: {fileID: 8522634677924369304}
   AnimatorRef: {fileID: 8906517860656541240}
   FireClip: {fileID: 7400000, guid: c088676a3ad12664481c65ee4b681bd0, type: 2}
-  FireAudio: {fileID: 0}
-  IdleAudio: {fileID: 0}
 --- !u!95 &8906517860656541240
 Animator:
   serializedVersion: 7
@@ -1089,6 +1098,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8731174819888119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7048512650941496212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d97502d097e018148956261c648e9ea6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
+  PlayFireSound: 0
 --- !u!1 &7074606849410715343
 GameObject:
   m_ObjectHideFlags: 0
