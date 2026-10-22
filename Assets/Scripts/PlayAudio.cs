@@ -7,6 +7,7 @@ public class PlayAudio : MonoBehaviour
     public static float fireVolume = 1.0f;
     //public static float idleVolume = 0.5f;
     [SerializeField] private bool PlayFireSound = false;
+    [SerializeField] private bool playTestSounds = false;
     
     private Animator animator;
     
@@ -28,8 +29,9 @@ public class PlayAudio : MonoBehaviour
 
     private void PlayTurretFireSound()
     {
-        if (PlayFireSound && fireAudio)
+        if (PlayFireSound && fireAudio && fireSource)
         {
+            Debug.Log($"Playing test sound for {gameObject.name} at {fireSource.gameObject.transform.position}");
             fireSource.PlayOneShot(fireAudio, fireVolume);
             PlayFireSound = false;
         }
@@ -37,13 +39,23 @@ public class PlayAudio : MonoBehaviour
     
     public void PlayFireAudio()
     {
-        fireSource.PlayOneShot(fireAudio, fireVolume);
+        if (fireSource != null && fireAudio != null)
+        {
+            fireSource.PlayOneShot(fireAudio, fireVolume);
+        }
+        else
+        {
+            Debug.LogWarning($"Turret fire sound object not found in children of {gameObject.name}");
+        }
     }
     
     
     // Update is called once per frame
     void Update()
     {
-        PlayTurretFireSound();
+        if (playTestSounds)
+        {
+            PlayTurretFireSound();
+        }
     }
 }
