@@ -6,7 +6,8 @@ using System.Collections.Generic;
 /// <summary>
 /// Base class for turrets. Contains settings for projectiles, tracking, upgrades
 /// </summary>
-//[RequireComponent(typeof(AudioSource))]
+///
+[RequireComponent(typeof(PlayAudio))]
 public class Turret : MonoBehaviour
 {
     [Header("Settings")]
@@ -24,17 +25,15 @@ public class Turret : MonoBehaviour
     [SerializeField] private Transform FirePosition;
     [SerializeField] private Animator AnimatorRef;
     [SerializeField] private AnimationClip FireClip;
-    [SerializeField] private AudioClip FireAudio;
-    [SerializeField] private AudioClip IdleAudio;
 
     private float _timer;
     private PhysicsEnemy _target;
     private List<Projectile> _projectiles = new List<Projectile>();
-    private AudioSource aScource;
+    private PlayAudio ascource;
 
     private void Awake()
     {
-        aScource = GetComponent<AudioSource>();
+        ascource = GetComponent<PlayAudio>();
     }
 
     private void FixedUpdate()
@@ -60,15 +59,10 @@ public class Turret : MonoBehaviour
                 //Accumulate time, if over interval, fire!
                 if (_timer >= FireInterval)
                 {
-                    if(FireAudio)
-                    {
-                        //aScource.clip = FireAudio;
-                        //aScource.Play();
-                        aScource.PlayOneShot(FireAudio, 1.0f);
-                    }
                     AnimatorRef.SetTrigger("FIRE");
                     _timer = 0;
                     _target = target;
+                    ascource.PlayFireAudio();
                 }
             }
 

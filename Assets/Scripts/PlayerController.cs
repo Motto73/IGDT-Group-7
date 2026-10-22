@@ -42,7 +42,7 @@ public class PlayerController : MonoBehaviour
         capsule = GetComponent<CapsuleCollider>();
 
         rb.freezeRotation = true;
-        rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.interpolation = RigidbodyInterpolation.None;
         rb.useGravity = false;
 
         cam = GetComponentInChildren<Camera>();
