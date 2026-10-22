@@ -114,7 +114,7 @@ public class PlayerInventory : MonoBehaviour
             SlotGUI =  Instantiate(gui);
             SlotGUI.transform.SetParent(holder);
             SlotGUI.SetPosition(num, total, padding);
-            SlotGUI.SetStuff(num, "empty");
+            SlotGUI.SetStuff(num, "");
             Item = new InventoryItem();
             Item.ItemType = InventoryItemType.Nothing;
             SlotIndex = num;

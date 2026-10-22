@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PhysicsEnemy PEnemy;
     [SerializeField] private int EnemyCounter = 0;
 
-    [SerializeField] private int WaveCounter = 0;
+    [SerializeField] public int WaveCounter = 0;
     [SerializeField] private bool HasGameStarted = false;
     [SerializeField] private bool HasGameEnded = false;
     private List<Wave> Waves = new List<Wave>();
@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     private float waveTimer = 0;
     public PlayerController LocalPlayer;
     public PlayerInventory Inventory;
+    public BasicHud HUD;
 
 
     void Awake()
@@ -102,6 +103,11 @@ public class GameManager : MonoBehaviour
         return enemies.ToArray();
     }
 
+    public Wave GetWave()
+    {
+        return Waves[WaveCounter];
+    }
+
     [System.Serializable]
     public class Wave
     {
@@ -158,6 +164,8 @@ public class GameManager : MonoBehaviour
                     IsFinished = true;
                 }
             }
+            //Update huds
+            Singleton.HUD.UpdateAll();
         }
 
         public void Start()

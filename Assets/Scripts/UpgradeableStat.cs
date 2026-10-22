@@ -10,6 +10,10 @@ public class UpgradeableStat
     public float UpgradePrice;
     public float PriceIncrease;
 
+    //A higher quality turret has stars on some stats. 1 star = green, 2 = blue, 3 = purple, 5 = yellow. 
+    //Total turret quality comes from total star count
+    public int Stars = 0;
+
     public UpgradeableStat(float b, float add, int max, float upgradePrice, float priceIncrease)
     {
         BaseValue = b;
@@ -27,12 +31,17 @@ public class UpgradeableStat
 
     public float GetValue()
     {
-        return BaseValue + AddPerUpgrade * Upgrades;
+        return BaseValue + AddPerUpgrade * GetTotalUpgrades();
     }
 
     public float GetCurrentPrice()
     {
-        return UpgradePrice + Upgrades * PriceIncrease;
+        return UpgradePrice + GetTotalUpgrades() * PriceIncrease;
+    }
+
+    public int GetTotalUpgrades()
+    {
+        return Upgrades + Stars;
     }
 
     public void Upgrade()
