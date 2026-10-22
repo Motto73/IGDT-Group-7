@@ -95,7 +95,7 @@ public class InteractionController : MonoBehaviour
                     if (hit.collider.gameObject.TryGetComponent<Turret>(out Turret turretScript))
                     {
                         menuObject = turretMenu;
-                        ShowMenu(interactableScript.objectType);
+                        ShowMenu(interactableScript.objectType, turretScript);
                     }
                 }
             }
@@ -106,15 +106,15 @@ public class InteractionController : MonoBehaviour
             //}
         }
         //If popup is not shown and turret menu is not open, activate the shop menu
-        if (!popupShown && !menuOpen && !turretPlacementMode)
-        {
-            UpdateInteractionPopup(true, "Press (E) to open shop");
-            if (interactButton.action.IsPressed())
-            {
-                menuObject = shopMenu;
-                ShowMenu("Shop");
-            }
-        }
+        //if (!popupShown && !menuOpen && !turretPlacementMode)
+        //{
+        //    //UpdateInteractionPopup(true, "Press (E) to open shop");
+        //    //if (interactButton.action.IsPressed())
+        //    //{
+        //    //    menuObject = shopMenu;
+        //    //    ShowMenu("Shop");
+        //    //}
+        //}
         //Places turret in turret placement mode if left click is pressed
         if (turretPlacementMode)
         {
@@ -151,19 +151,20 @@ public class InteractionController : MonoBehaviour
         interactionPopup.SetActive(show);
         popupShown = show;
     }
-    public void ShowMenu(string title)
+    public void ShowMenu(string title, Turret turret)
     {
         UpdateInteractionPopup(false);
         menuText.text = title;
         menuObject.SetActive(true);
-        Cursor.lockState = CursorLockMode.None;
+        menuObject.GetComponent<UpgradeGUI>().LoadTurret(turret);
+        //Cursor.lockState = CursorLockMode.None;
         menuOpen = true;
     }
     public void HideMenu()
     {
         menuObject.SetActive(false);
         menuOpen = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.lockState = CursorLockMode.Locked;
     }
     /// <summary>
     /// Sets the selected turret value of dropdown menu
