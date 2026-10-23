@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     private List<Wave> Waves = new List<Wave>();
     [SerializeField] private int CurrentCash = 0;
     [SerializeField] private GameObject EndScreen;
+    [SerializeField] private GameObject WinScreen;
     [Header("Settings")]
     [SerializeField] private float WaveInterval = 5;
     private float waveTimer = 0;
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
         AddWave("Second", 40);
         AddWave("Third", 80);
         AddWave("Fourth", 200);
+        AddWave("Fifrth", 1000);
     }
 
 
@@ -55,6 +57,11 @@ public class GameManager : MonoBehaviour
                     {
                         WaveCounter++;
                         waveTimer = 0;
+                        if(WaveCounter == Waves.Count)
+                        {
+                            WinGame();
+                            Debug.Log("Game won!");
+                        }
                     }
                 }
                 else Waves[WaveCounter].Start();
@@ -92,6 +99,12 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0.01f;
     }
 
+    void WinGame()
+    {
+        HasGameEnded = true;
+        Instantiate(WinScreen);
+    }
+
     public PhysicsEnemy[] GetEnemies()
     {
         var enemies = new List<PhysicsEnemy>();
@@ -121,7 +134,7 @@ public class GameManager : MonoBehaviour
         public List<PhysicsEnemy> Enemies = new List<PhysicsEnemy>();
         public Vector3 SpawnPos;
 
-        private int counter = 0;
+        public int counter = 0;
         private float timer = 0;
         private float spawnInterval = 0.5f;
 

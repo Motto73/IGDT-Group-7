@@ -8,6 +8,7 @@ public class BasicHud : MonoBehaviour
     [SerializeField] private TextMeshProUGUI cashDisplay;
     [SerializeField] private TextMeshProUGUI enemyDisplay;
     [SerializeField] private TextMeshProUGUI waveDisplay;
+    [SerializeField] private TextMeshProUGUI aliveDisplay;
 
     private void Start()
     {
@@ -27,7 +28,8 @@ public class BasicHud : MonoBehaviour
 
     public void UpdateEnemies()
     {
-        enemyDisplay.text = $"Enemies: {GameManager.Singleton.GetEnemies().Length}/{GameManager.Singleton.GetWave().EnemyCount}";
+        aliveDisplay.text = $"Alive: {GameManager.Singleton.GetEnemies().Length}";
+        enemyDisplay.text = $"Enemies: {GameManager.Singleton.GetWave().counter}/{GameManager.Singleton.GetWave().EnemyCount}";
     }
 
     public void UpdateAll()

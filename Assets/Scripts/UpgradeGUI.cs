@@ -18,12 +18,14 @@ public class UpgradeGUI : MonoBehaviour
     [SerializeField] private Turret TESTTURRET;
     private TextMeshProUGUI sellButtonText;
     private List<UpgradeableStatGUI> uguis = new List<UpgradeableStatGUI>();
+    private Turret targetTurret;
 
     private void Awake()
     {
         superUpgradeButtonText = superUpgradeButton.GetComponentInChildren<TextMeshProUGUI>();
         sellButtonText = sellButton.GetComponentInChildren<TextMeshProUGUI>();
         exitButton.onClick.AddListener(Exit);
+        pickupButton.onClick.AddListener(Pickup);
     }
 
     public void LoadTurret(Turret t)
@@ -31,7 +33,7 @@ public class UpgradeGUI : MonoBehaviour
         //Remove old uguis
         for(int i = uguis.Count -1; i >= 0; i--)
         {
-            Destroy(uguis[i]);
+            Destroy(uguis[i].gameObject);
         }
         uguis.Clear();
         //Create new ones
@@ -43,6 +45,7 @@ public class UpgradeGUI : MonoBehaviour
         turretTitle.text = t.TurretName;
         turretIcon.sprite = t.TurretSprite;
         sellButtonText.text = "SELL: " + t.GetSellValue();
+        targetTurret = t;
     }
 
 
@@ -76,6 +79,15 @@ public class UpgradeGUI : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         GameManager.Singleton.LocalPlayer.Enable();
+    }
+
+    void Pickup()
+    {
+        if (GameManager.Singleton.Inventory.HasRoom() && targetTurret != null)
+        {
+            GameManager.Singleton.Inventory.AddTurret(targetTurret);
+            gameObject.SetActive(false);
+        }
     }
 
     void Exit()
