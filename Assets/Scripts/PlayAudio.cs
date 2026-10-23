@@ -6,8 +6,8 @@ public class PlayAudio : MonoBehaviour
 {
     public static float fireVolume = 1.0f;
     //public static float idleVolume = 0.5f;
-    [SerializeField] private bool PlayFireSound = false;
-    [SerializeField] private bool playTestSounds = false;
+    [SerializeField] bool PlayFireSound = false;
+    [SerializeField] bool playTestSounds = false;
     
     private Animator animator;
     

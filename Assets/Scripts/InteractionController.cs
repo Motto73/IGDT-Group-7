@@ -9,12 +9,12 @@ using static System.Net.Mime.MediaTypeNames;
 public class InteractionController : MonoBehaviour
 {
     public float interactionRange = 10;
-    public InputActionReference interactButton;
+    private InputAction interactButton;
     
-    public TextMeshProUGUI menuText;
+    //private TextMeshProUGUI menuText;
     private TextMeshProUGUI popupText;
-    public TMP_Dropdown turretOptions;
-    public Button placeTurretButton;
+    //private TMP_Dropdown turretOptions;
+    //private Button placeTurretButton;
 
     //private GameObject menuObject;
     public GameObject turretMenu;
@@ -24,49 +24,55 @@ public class InteractionController : MonoBehaviour
 
     private PlayerController playerController;
     
-    public List<GameObject> turretList;
+    //public List<GameObject> turretList;
 
     public static bool menuOpen = false;
-
-    /// <summary>
-    /// Keyboard.current.tabKey.wasPressedThisFrame && menuOpen
-    /// </summary>
-    
-    
     private bool isLookingAtTurret = false;
     private bool LookingAtInteractable = false;
     public static bool popupShown = false;
-    public static bool turretPlacementMode = false;
-
     private string interactText = "Interact (E)";
 
-    public string selectedTurret;
-    private int selectedTurretInt;
+
+    public static bool turretPlacementMode = false;
+
+
+    //public string selectedTurret;
+    //private int selectedTurretInt;
     private LayerMask groundMask;
 
 
     private void OnEnable()
     {
-        interactButton.action.Enable();
+        interactButton.Enable();
     }
-
+    private void OnDisable()
+    {
+        interactButton.Disable();
+    }
     private void Awake()
     {
-        playerController = GetComponent<PlayerController>();
-        mainCam = GetComponentInChildren<Camera>().gameObject;
+        
 
 
     }
     void Start()
     {
+        interactButton = InputSystem.actions.FindAction("Interact");
+
+        playerController = GetComponent<PlayerController>();
+
         popupText = interactionPopup.GetComponentInChildren<TextMeshProUGUI>();
 
+        mainCam = GetComponentInChildren<Camera>().gameObject;
+
         groundMask = LayerMask.GetMask("Ground");
-        selectedTurretInt = turretOptions.value;
-        turretOptions.onValueChanged.AddListener(SetSelectedValue);
         
-        //Enter turret placement mode when this button is clicked
-        placeTurretButton.onClick.AddListener(PrepareForTurretPlacement);
+        
+        //selectedTurretInt = turretOptions.value;
+        //turretOptions.onValueChanged.AddListener(SetSelectedValue);
+        
+        ////Enter turret placement mode when this button is clicked
+        //placeTurretButton.onClick.AddListener(PrepareForTurretPlacement);
 
 
     }
@@ -105,7 +111,7 @@ public class InteractionController : MonoBehaviour
                     {
                         isLookingAtTurret = true;
                         //Detect if interaction key is pressed and then show turret menu
-                        if (interactButton.action.IsPressed())
+                        if (interactButton.IsPressed())
                         {
                             Debug.Log(hit.collider.gameObject.name + " was interacted with");
                             //menuObject = turretMenu;
@@ -136,17 +142,17 @@ public class InteractionController : MonoBehaviour
             //UpdatePopup();
             
         }
-        //   <<<Test shop menu code that is not in use>>>
-        //
-        //If popup is not shown and turret menu is not open, activate the shop menu
+           //<<< Test shop menu code that is not in use >>>
+
+        ////If popup is not shown and turret menu is not open, activate the shop menu
         //if (!popupShown && !menuOpen && !turretPlacementMode)
         //{
-        //    //UpdateInteractionPopup(true, "Press (E) to open shop");
-        //    //if (interactButton.action.IsPressed())
-        //    //{
-        //    //    menuObject = shopMenu;
-        //    //    ShowMenu("Shop");
-        //    //}
+        //    UpdateInteractionPopup(true, "Press (E) to open shop");
+        //    if (interactButton.action.IsPressed())
+        //    {
+        //        menuObject = shopMenu;
+        //        ShowMenu("Shop");
+        //    }
         //}
 
 
@@ -224,16 +230,18 @@ public class InteractionController : MonoBehaviour
     /// Sets the selected turret value of dropdown menu
     /// </summary>
     /// <param name="index"></param>
-    public void SetSelectedValue(int index)
-    {
-        selectedTurret = turretOptions.options[index].text;
-        selectedTurretInt = turretOptions.value;
-    }
+    //public void SetSelectedValue(int index)
+    //{
+    //    selectedTurret = turretOptions.options[index].text;
+    //    selectedTurretInt = turretOptions.value;
+    //}
     
     /// <summary>
     /// Returns the position to place the turret in
     /// </summary>
     /// <returns></returns>
+    /// 
+
     private Vector3 GetPositionInFront(LayerMask groundMask)
     {
         RaycastHit hit;
@@ -251,13 +259,13 @@ public class InteractionController : MonoBehaviour
     }
     
     
-    public void PlaceTurret(Turret turret)
-    {
-        {
-            Instantiate(turret.gameObject, GetPositionInFront(groundMask), turretList[selectedTurretInt].transform.rotation);
-            turretPlacementMode = false;
-        }
-    }
+    //public void PlaceTurret(Turret turret)
+    //{
+    //    {
+    //        Instantiate(turret.gameObject, GetPositionInFront(groundMask), turretList[selectedTurretInt].transform.rotation);
+    //        turretPlacementMode = false;
+    //    }
+    //}
 
 
 }
