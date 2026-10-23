@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class Interactable : MonoBehaviour
 {
     private PhysicsEnemy physicsEnemyScript;
-    public string objectType;
+    private string objectType;
     
     private Turret turretScript;
 

@@ -88,10 +88,16 @@ public class InteractionController : MonoBehaviour
     }
     public void UpdateMenu()
     {
+        
         if (popupShown)
         {
             UpdateInteractionPopup(false);
         }
+        if (Keyboard.current.hKey.IsPressed() && !menuOpen)
+        {
+            ShowMenu(shopMenu);
+        }
+        
 
         if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out RaycastHit hit, interactionRange) && !menuOpen && !turretPlacementMode)
         {
@@ -158,20 +164,21 @@ public class InteractionController : MonoBehaviour
 
         //Places turret in turret placement mode if left click is pressed
 
-        if (turretPlacementMode)
-        {
-            isLookingAtTurret = false;
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                //Place turret code here
-            }
+        //if (turretPlacementMode)
+        //{
+        //    isLookingAtTurret = false;
+        //    if (Mouse.current.leftButton.wasPressedThisFrame)
+        //    {
+        //        //Place turret code here
+        //    }
+        //}
 
 
-        }
         //Closes a menu
         if (Keyboard.current.tabKey.wasPressedThisFrame && menuOpen)
         {
             HideMenu(turretMenu);
+            HideMenu(shopMenu);
         }
     }
 
@@ -212,10 +219,14 @@ public class InteractionController : MonoBehaviour
     public void ShowMenu(GameObject menuObject, Turret turret)
     {
         UpdateInteractionPopup(false);
-        //menuText.text = title;
         menuObject.SetActive(true);
         menuObject.GetComponent<UpgradeGUI>().LoadTurret(turret);
-        //Cursor.lockState = CursorLockMode.None;
+        menuOpen = true;
+    }
+    public void ShowMenu(GameObject shopMenu)
+    {
+        UpdateInteractionPopup(false);
+        shopMenu.SetActive(true);
         menuOpen = true;
     }
 
