@@ -263,10 +263,21 @@ public class PlayerController : MonoBehaviour
     /// Determines whether the player is currently moving based on the rigidbody's linear velocity.
     /// </summary>
     /// <returns>true if the player's linear velocity is not zero; otherwise, false.</returns>
-    public bool IsPlayerMoving()
+    public async Awaitable<bool> IsPlayerMoving()
     {
         bool moving = false;
-        if (rb.linearVelocity != Vector3.zero)
+
+        float tolerance = 0.001f;
+        Vector2 absVelocity = new Vector3(Mathf.Abs(rb.linearVelocity.x), Mathf.Abs(rb.linearVelocity.z));
+        absVelocity = Vector2.Normalize(absVelocity);
+
+        bool notMoving = absVelocity.x < tolerance || absVelocity.y < tolerance;
+
+        if (notMoving)
+        {
+            return moving;
+        }
+        else if (grounded)
         {
             moving = true;
         }
