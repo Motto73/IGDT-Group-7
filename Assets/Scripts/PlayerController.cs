@@ -258,4 +258,18 @@ public class PlayerController : MonoBehaviour
             origin + Vector3.down * (groundProbeDistance + radius)
         );
     }
+    
+    /// <summary>
+    /// Determines whether the player is currently moving based on the rigidbody's linear velocity.
+    /// </summary>
+    /// <returns>true if the player's linear velocity is not zero; otherwise, false.</returns>
+    public bool IsPlayerMoving()
+    {
+        bool moving = false;
+        if (rb.linearVelocity != Vector3.zero)
+        {
+            moving = true;
+        }
+        return moving;
+    }
 }
