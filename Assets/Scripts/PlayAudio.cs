@@ -1,13 +1,15 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 
-[ExecuteInEditMode]
+//[ExecuteInEditMode]
 public class PlayAudio : MonoBehaviour
 {
+
     public static float fireVolume = 1.0f;
     //public static float idleVolume = 0.5f;
-    [SerializeField] bool PlayFireSound = false;
-    [SerializeField] bool playTestSounds = false;
+    //[SerializeField] bool PlayFireSound = false;
+    //[SerializeField] bool playTestSounds = false;
     
     private Animator animator;
     
@@ -29,11 +31,11 @@ public class PlayAudio : MonoBehaviour
 
     private void PlayTurretFireSound()
     {
-        if (PlayFireSound && fireAudio && fireSource)
+        if (fireAudio && fireSource && Keyboard.current.pKey.wasPressedThisFrame)
         {
             Debug.Log($"Playing test sound for {gameObject.name} at {fireSource.gameObject.transform.position}");
             fireSource.PlayOneShot(fireAudio, fireVolume);
-            PlayFireSound = false;
+            
         }
     }
     
@@ -45,7 +47,7 @@ public class PlayAudio : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"Turret fire sound object not found in children of {gameObject.name}");
+            //Debug.LogWarning($"Turret fire sound object not found in children of {gameObject.name}");
         }
     }
     
@@ -53,9 +55,7 @@ public class PlayAudio : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (playTestSounds)
-        {
-            PlayTurretFireSound();
-        }
+        PlayTurretFireSound();
+        
     }
 }

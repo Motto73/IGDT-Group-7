@@ -3425,6 +3425,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Turret_Chickencoop
       objectReference: {fileID: 0}
+    - target: {fileID: 7048512650941496212, guid: ab495be180bd24d4e851342e27b61f0d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
