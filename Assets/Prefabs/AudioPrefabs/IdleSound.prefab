@@ -41,22 +41,22 @@ AudioSource:
   m_GameObject: {fileID: 204013077148395713}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 5711409216368189982, guid: e031bc138ed871e43bae6d047726291d, type: 2}
+  OutputAudioMixerGroup: {fileID: 2290170512040790998, guid: e031bc138ed871e43bae6d047726291d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 100
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 0.6
+  MaxDistance: 10
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 2
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -64,23 +64,41 @@ AudioSource:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
+      time: 0.049166873
+      value: 0.997036
+      inSlope: -3.8521366
+      outSlope: -3.8521366
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0.15326871
     - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
+      time: 0.26325074
+      value: 0.41111755
+      inSlope: -0.98273855
+      outSlope: -0.98273855
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0.23492335
+      outWeight: 0.44960687
+    - serializedVersion: 3
+      time: 0.58479005
+      value: 0.12557983
+      inSlope: -0.4509703
+      outSlope: -0.4509703
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.41166046
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.9658203
+      value: 0
+      inSlope: -0.20007975
+      outSlope: -0.20007975
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4

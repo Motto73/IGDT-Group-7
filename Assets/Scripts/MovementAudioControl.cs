@@ -28,7 +28,7 @@ public class MovementAudioControl : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        playerController = GetComponent<PlayerController>();
+        playerController = transform.parent.GetComponent<PlayerController>();
     }
     private void Start()
     {

@@ -1,11 +1,16 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 
 //[ExecuteInEditMode]
 public class PlayAudio : MonoBehaviour
 {
+    public float fireAudioSpeed = 1.0f;
 
+    [Tooltip("Play sounds delay seconds from now")] 
+    public float delay = 0;
     public static float fireVolume = 1.0f;
     //public static float idleVolume = 0.5f;
     //[SerializeField] bool PlayFireSound = false;
@@ -19,7 +24,7 @@ public class PlayAudio : MonoBehaviour
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    void Start()
     {
         animator = GetComponent<Animator>();
 
@@ -27,6 +32,8 @@ public class PlayAudio : MonoBehaviour
 
         fireSource = transform.Find("FireSound").gameObject.GetComponent<AudioSource>();
         fireAudio = fireSource.clip;
+        fireSource.pitch = fireAudioSpeed;
+        
     }
 
     private void PlayTurretFireSound()
@@ -38,12 +45,28 @@ public class PlayAudio : MonoBehaviour
             
         }
     }
-    
+    private IEnumerator PlaySoundAfterDelay()
+    {
+        yield return new WaitForSeconds(delay);
+
+        fireSource.PlayOneShot(fireAudio);
+    }
+
     public void PlayFireAudio()
     {
-        if (fireSource != null && fireAudio != null)
+        
+        if (fireSource == null || fireAudio == null)
         {
-            fireSource.PlayOneShot(fireAudio, fireVolume);
+            return;
+        }
+        if (delay > 0)
+        {
+            StartCoroutine(PlaySoundAfterDelay());
+            return;
+        } 
+        if (delay <= 0)
+        {
+            fireSource.PlayOneShot(fireAudio);
         }
         else
         {
