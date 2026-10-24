@@ -116,11 +116,14 @@ public class InteractionController : MonoBehaviour
                     if (turretScript != null)
                     {
                         isLookingAtTurret = true;
+
                         //Detect if interaction key is pressed and then show turret menu
                         if (interactButton.IsPressed())
                         {
                             Debug.Log(hit.collider.gameObject.name + " was interacted with");
                             //menuObject = turretMenu;
+                            SoundManager.soundName = "interact";
+                            SoundManager.playSound = true;
                             ShowMenu(turretMenu, turretScript);
                         }
                     }
@@ -218,6 +221,7 @@ public class InteractionController : MonoBehaviour
 
     public void ShowMenu(GameObject menuObject, Turret turret)
     {
+        Cursor.lockState = CursorLockMode.None;
         UpdateInteractionPopup(false);
         menuObject.SetActive(true);
         menuObject.GetComponent<UpgradeGUI>().LoadTurret(turret);
@@ -225,6 +229,7 @@ public class InteractionController : MonoBehaviour
     }
     public void ShowMenu(GameObject shopMenu)
     {
+        Cursor.lockState = CursorLockMode.None;
         UpdateInteractionPopup(false);
         shopMenu.SetActive(true);
         menuOpen = true;
@@ -232,6 +237,7 @@ public class InteractionController : MonoBehaviour
 
     public void HideMenu(GameObject menuObject)
     {
+        Cursor.lockState = CursorLockMode.Locked;
         menuObject.SetActive(false);
         menuOpen = false;
         //Cursor.lockState = CursorLockMode.Locked;

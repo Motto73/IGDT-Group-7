@@ -1,43 +1,97 @@
+using Mono.Cecil.Cil;
+using NUnit.Framework;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [ExecuteInEditMode]
 public class SoundManager : MonoBehaviour
 {
-    AudioSource audioSource;
+    enum State
+    {
+        Playing,
+        Waiting,
+        Empty
+    }
+    State state;
+    private AudioSource audioSource;
     [SerializeField] private AudioClip coinSound;
     [SerializeField] private AudioClip buttonSound;
+    [SerializeField] private AudioClip interactSound;
 
-    public bool coin = false;
-    public bool button = false;
+    /// <summary>
+    /// Set to 'true' to play sound
+    /// </summary>
+    public static bool playSound = false;
+
+    /// <summary>
+    /// Use "coin", "button", or "interact" to play those sounds
+    /// </summary>
+    public static string soundName = "";
+    
+    
+
+    //private bool testSounds = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
         audioSource.spatialBlend = 0;
-    }
+        
 
-    void PlayCoinSound()
-    {
-        audioSource.PlayOneShot(coinSound);
     }
-    void PlayButtonSound()
+   
+
+    /// <summary>
+    /// Use "coin", "button", or "interact" to play those sounds
+    /// </summary>
+    /// <param name="sound"></param>
+    /// <returns></returns>
+    private void PlaySound(string sound)
     {
-        audioSource.PlayOneShot(buttonSound);
+        sound = sound.ToLower();
+
+        if (audioSource.isPlaying)
+        {
+            state = State.Waiting;
+        }
+        
+        switch (sound)
+        {
+            case "coin":
+                state = State.Playing;
+                audioSource.PlayOneShot(coinSound);
+                playSound = false;
+                break;
+            case "button":
+                state = State.Playing;
+                audioSource.PlayOneShot(buttonSound);
+                playSound = false;
+                break;
+            case "interact":
+                state = State.Playing;
+                audioSource.PlayOneShot(interactSound);
+                playSound = false;
+                break;
+            default:
+                break;
+        }
+        if (!audioSource.isPlaying && state != State.Waiting)
+        {
+            state = State.Empty;
+        }
     }
 
     // Update is called once per frame
-    void Update()
+    async Awaitable Update()
     {
-        if (coin)
+        if (playSound && !String.IsNullOrEmpty(soundName))
         {
-            PlayCoinSound();
-            coin = false;
-        }
-        if (button)
-        {
-            PlayButtonSound();
-            button = false;
+            PlaySound(soundName);
         }
     }
 }

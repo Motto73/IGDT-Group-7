@@ -208,10 +208,15 @@ public class GameManager : MonoBehaviour
     //SOUNDS
     public void PlayButtonSound()
     {
+        Debug.Log("Button sound");
+        SoundManager.soundName = "button";
+        SoundManager.playSound = true;
         
     }
     public void PlayMoneyGetSound()
     {
-
+        Debug.Log("Coin sound");
+        SoundManager.soundName = "coin";
+        SoundManager.playSound = true;
     }
 }

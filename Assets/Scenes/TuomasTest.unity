@@ -454,6 +454,64 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 168586275}
   m_CullTransparentMesh: 1
+--- !u!1 &253362060
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 253362062}
+  - component: {fileID: 253362061}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &253362061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253362060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ed3a9bd40f0a03458ed8c914d61cf1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  Path: {fileID: 0}
+  cake: {fileID: 0}
+  PEnemy: {fileID: 0}
+  EnemyCounter: 0
+  WaveCounter: 0
+  HasGameStarted: 0
+  HasGameEnded: 0
+  CurrentCash: 10000
+  EndScreen: {fileID: 0}
+  WinScreen: {fileID: 0}
+  WaveInterval: 5
+  LocalPlayer: {fileID: 0}
+  Inventory: {fileID: 0}
+  HUD: {fileID: 0}
+--- !u!4 &253362062
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253362060}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &315739877
 GameObject:
   m_ObjectHideFlags: 0
@@ -1156,6 +1214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   coinSound: {fileID: 8300000, guid: 34f659874e321af48be9888e71e1484b, type: 3}
   buttonSound: {fileID: 8300000, guid: 111912fb0348eab48842a915a899f188, type: 3}
+  interactSound: {fileID: 8300000, guid: cfb4574844e98554fbc645a8e22681e7, type: 3}
 --- !u!4 &637373149
 Transform:
   m_ObjectHideFlags: 0
@@ -3981,3 +4040,4 @@ SceneRoots:
   - {fileID: 108905930}
   - {fileID: 2060434101}
   - {fileID: 637373149}
+  - {fileID: 253362062}

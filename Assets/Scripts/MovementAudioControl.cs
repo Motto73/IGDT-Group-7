@@ -1,11 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Audio;
 using UnityEngine;
-using UnityEngine.Audio;
-
-using UnityEngine.PlayerLoop;
-
 using UnityEngine.Audio;
 
 public class MovementAudioControl : MonoBehaviour
