@@ -14,6 +14,7 @@ public class PlayerInventory : MonoBehaviour
 
     private void Awake()
     {
+        selectedSlot = -1;
         Slots = new InventorySlot[InventorySize];
         for(int i = 0; i < InventorySize; i++)
         {
@@ -25,6 +26,25 @@ public class PlayerInventory : MonoBehaviour
     private void Update()
     {
         SelectSlot();
+        TurretPlacement();
+    }
+
+    private void TurretPlacement()
+    {
+        if(selectedSlot != -1)
+        {
+            var slot = Slots[selectedSlot];
+            if(slot != null && !slot.IsEmpty() && slot.Item != null && slot.Item.ItemType == InventoryItemType.Turret)
+            {
+                if (Mouse.current.leftButton.wasPressedThisFrame && !GameManager.Singleton.LocalPlayer.IsDisabled)
+                {
+                    if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit, 10, LayerMask.GetMask("TurretPlacement")))
+                    {
+                        slot.RemoveTurret(hit.point);
+                    }
+                }
+            }
+        }
     }
 
     private void SelectSlot()
