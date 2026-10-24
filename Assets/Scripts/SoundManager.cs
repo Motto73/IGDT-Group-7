@@ -21,6 +21,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip coinSound;
     [SerializeField] private AudioClip buttonSound;
     [SerializeField] private AudioClip interactSound;
+    [SerializeField] private AudioClip exitSound;
 
     /// <summary>
     /// Set to 'true' to play sound
@@ -75,6 +76,11 @@ public class SoundManager : MonoBehaviour
             case "interact":
                 state = State.Playing;
                 audioSource.PlayOneShot(interactSound);
+                playSound = false;
+                break;
+            case "exit":
+                state = State.Playing;
+                audioSource.PlayOneShot(exitSound);
                 playSound = false;
                 break;
             default:

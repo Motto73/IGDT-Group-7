@@ -237,6 +237,8 @@ public class InteractionController : MonoBehaviour
 
     public void HideMenu(GameObject menuObject)
     {
+        SoundManager.soundName = "exit";
+        SoundManager.playSound = true;
         Cursor.lockState = CursorLockMode.Locked;
         menuObject.SetActive(false);
         menuOpen = false;
