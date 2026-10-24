@@ -48,6 +48,7 @@ public class UpgradeableStatGUI : MonoBehaviour
             SetButtons();
             Debug.Log("Upgraded!");
             UpdateTexts();
+            GameManager.Singleton.PlayButtonSound();
         } Debug.Log($"Can't upgrade! Cash:{GameManager.Singleton.GetCash()}, Price:{(int)theStat.GetCurrentPrice()}, CanUpgrade:{theStat.CanUpgrade()}");
     }
 

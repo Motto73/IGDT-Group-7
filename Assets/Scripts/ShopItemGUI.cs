@@ -39,6 +39,7 @@ public class ShopItemGUI : MonoBehaviour
                 var t = Instantiate(turret);
                 t.gameObject.SetActive(false);
                 GameManager.Singleton.Inventory.AddTurret(t);
+                GameManager.Singleton.PlayButtonSound();
             }
         }
     }

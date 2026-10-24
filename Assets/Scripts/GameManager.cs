@@ -78,6 +78,8 @@ public class GameManager : MonoBehaviour
     public void AddCash(int amount)
     {
         CurrentCash += amount;
+        if (amount > 0)
+            PlayMoneyGetSound();
     }
 
     public int GetCash()
@@ -201,5 +203,15 @@ public class GameManager : MonoBehaviour
             if (counter >= EnemyCount)
                 SpawningFinished = true;
         }
+    }
+
+    //SOUNDS
+    public void PlayButtonSound()
+    {
+        
+    }
+    public void PlayMoneyGetSound()
+    {
+
     }
 }

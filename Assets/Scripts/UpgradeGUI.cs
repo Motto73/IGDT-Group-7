@@ -87,12 +87,14 @@ public class UpgradeGUI : MonoBehaviour
         {
             GameManager.Singleton.Inventory.AddTurret(targetTurret);
             gameObject.SetActive(false);
+            GameManager.Singleton.PlayButtonSound();
         }
     }
 
     void Exit()
     {
         gameObject.SetActive(false);
+        GameManager.Singleton.PlayButtonSound();
     }
 
     [ContextMenu("TEST")]
