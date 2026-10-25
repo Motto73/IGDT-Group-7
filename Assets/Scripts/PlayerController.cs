@@ -7,6 +7,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] InputActionReference moveAction;
     [SerializeField] InputActionReference jumpAction;
 
+    [Header("Refs")]
+    [SerializeField] private Transform pivot;
+
     [Header("Movement")]
     [SerializeField] float sensitivity = 0.2f;
     [SerializeField] float moveSpeed = 6f;
@@ -42,7 +45,7 @@ public class PlayerController : MonoBehaviour
         capsule = GetComponent<CapsuleCollider>();
 
         rb.freezeRotation = true;
-        rb.interpolation = RigidbodyInterpolation.None;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.useGravity = false;
 
         cam = GetComponentInChildren<Camera>();
@@ -115,14 +118,15 @@ public class PlayerController : MonoBehaviour
     }
 
     float cameraPitch;
+
     void HandleCamera()
     {
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
-        // Horizontal look
-        transform.Rotate(Vector3.up, mouseDelta.x * sensitivity);
+        // Horizontal look: rotate the pivot, not the Rigidbody.
+        pivot.Rotate(Vector3.up, mouseDelta.x * sensitivity, Space.Self);
 
-        // Vertical look
+        // Vertical look: rotate the camera locally.
         cameraPitch -= mouseDelta.y * sensitivity;
         cameraPitch = Mathf.Clamp(cameraPitch, -90f, 90f);
 
@@ -164,8 +168,8 @@ public class PlayerController : MonoBehaviour
     void Move()
     {
         Vector3 wishDir =
-            transform.forward * moveInput.y +
-            transform.right * moveInput.x;
+            pivot.forward * moveInput.y +
+            pivot.right * moveInput.x;
 
         if (wishDir.sqrMagnitude > 1f)
             wishDir.Normalize();

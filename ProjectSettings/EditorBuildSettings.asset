@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 8f122b0d37515d148ba27aa68d13fffb
   - enabled: 1
-    path: Assets/Scenes/AlexTest.unity
-    guid: aeb7d9c594a12c94781aacbf8cfea066
+    path: Assets/Scenes/Game.unity
+    guid: baf6b859ad7ad094f9cb861cf35699d9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -33,7 +33,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4163636058103809569}
+  - {fileID: 6511287840717837501}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &5936777351890832047
@@ -77,13 +77,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  pivot: {fileID: 6511287840717837501}
   sensitivity: 0.15
   moveSpeed: 8
   acceleration: 60
   jumpForce: 10
   maxSlopeAngle: 50
   gravity: 25
-  groundProbeDistance: 0.15
+  groundProbeDistance: 0.25
   groundMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -124,17 +125,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   interactionRange: 3
-  interactButton: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  menuText: {fileID: 0}
   turretMenu: {fileID: 0}
   shopMenu: {fileID: 0}
   interactionPopup: {fileID: 0}
-  turretOptions: {fileID: 0}
-  placeTurretButton: {fileID: 0}
-  turretList:
-  - {fileID: 8085793626902181746, guid: eb271e42cb20801449442e8eb170307b, type: 3}
-  - {fileID: 3013050084307166105, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
-  selectedTurret: 
 --- !u!1 &8143945244135272157
 GameObject:
   m_ObjectHideFlags: 0
@@ -167,7 +160,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 796884179604754527}
+  m_Father: {fileID: 6511287840717837501}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &57882098552469876
 Camera:
@@ -272,3 +265,35 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &8783064457659361004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6511287840717837501}
+  m_Layer: 0
+  m_Name: Pivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6511287840717837501
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8783064457659361004}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4163636058103809569}
+  m_Father: {fileID: 796884179604754527}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
