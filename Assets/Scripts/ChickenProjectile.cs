@@ -47,7 +47,7 @@ public class ChickenProjectile : Projectile
         var p = Instantiate(SecondaryProjectile);
         p.transform.position = transform.position;
         p.transform.parent = GameManager.Singleton.transform;
-        p.SetStats(Speed, Damage, Pierce, Effects, OriginalTarget, Owner);
+        p.SetStats(Speed, Damage, Pierce, Effects, OriginalTarget, Owner, Vector3.zero);
         p.SetDirection(Vector3.down);
         Owner.AddProjectile(p);
     }

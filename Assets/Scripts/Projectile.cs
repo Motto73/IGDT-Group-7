@@ -14,6 +14,8 @@ public class Projectile : MonoBehaviour
     [HideInInspector] public bool Finished;
     [HideInInspector] public List<PhysicsEnemy> pierced = new List<PhysicsEnemy>();
     [HideInInspector] public PhysicsEnemy OriginalTarget;
+    [HideInInspector] public Vector3 OriginalTargetPosition;
+    [HideInInspector] public Vector3 SpawnPosition;
     [HideInInspector] public Turret Owner;
 
 
@@ -71,13 +73,17 @@ public class Projectile : MonoBehaviour
     {
 
     }
+    public virtual void OnSpawnExtra()
+    {
+
+    }
 
     public void SetDirection(Vector3 direction)
     {
         Velocity = direction.normalized * Speed;
     }
 
-    public void SetStats(float speed, float damage, int pierce, PhysicsEnemy.DotInstance[] effects, PhysicsEnemy enemy, Turret owner)
+    public void SetStats(float speed, float damage, int pierce, PhysicsEnemy.DotInstance[] effects, PhysicsEnemy enemy, Turret owner, Vector3 ogPos)
     {
         Speed = speed;
         Damage = damage;
@@ -86,5 +92,8 @@ public class Projectile : MonoBehaviour
         Pierce = pierce;
         OriginalTarget = enemy;
         Owner = owner;
+        OriginalTargetPosition = ogPos;
+        SpawnPosition = transform.position;
+        OnSpawnExtra();
     }
 }

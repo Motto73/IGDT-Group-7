@@ -31,11 +31,13 @@ public class PlayerInventory : MonoBehaviour
 
     private void TurretPlacement()
     {
+        bool show = false;
         if(selectedSlot != -1)
         {
             var slot = Slots[selectedSlot];
             if(slot != null && !slot.IsEmpty() && slot.Item != null && slot.Item.ItemType == InventoryItemType.Turret)
             {
+                show = true;
                 if (Mouse.current.leftButton.wasPressedThisFrame && !GameManager.Singleton.LocalPlayer.IsDisabled)
                 {
                     if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit, 10, LayerMask.GetMask("TurretPlacement")))
@@ -45,6 +47,8 @@ public class PlayerInventory : MonoBehaviour
                 }
             }
         }
+        if (GameManager.Singleton.ShowPlacements != show)
+            GameManager.Singleton.ShowTurretPlacements(show);
     }
 
     private void SelectSlot()

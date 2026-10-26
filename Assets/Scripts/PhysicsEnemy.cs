@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEditor;
+using System.Linq;
 
 /// <summary>
 /// The base class for physics-controlled enemies. Can be inherited and overridden for custom behavior.
@@ -9,6 +10,7 @@ using UnityEditor;
 public class PhysicsEnemy : MonoBehaviour
 {
     [SerializeField] private float MoveSpeed = 1;
+    [SerializeField] private float AnimMultiplierSpeed = 1;
     [SerializeField] private float CurrentSpeed;
     [SerializeField] private float RotateSpeed = 90;
     [SerializeField] private float PullStrength = 10;
@@ -38,6 +40,8 @@ public class PhysicsEnemy : MonoBehaviour
     private float dmgPoison = 0;
     private float dmgBleed = 0;
 
+    private Animator animator;
+
 
     void Start()
     {
@@ -50,6 +54,8 @@ public class PhysicsEnemy : MonoBehaviour
 
         //Store a ref to material for later
         mat = Visual.GetComponentInChildren<Renderer>()?.material;
+
+        animator = GetComponentInChildren<Animator>();
     }
 
     private void FixedUpdate()
@@ -128,6 +134,12 @@ public class PhysicsEnemy : MonoBehaviour
                         Target.position = Physicsbody.position;
                     }
                 }
+            }
+
+            //Also, animation
+            if (animator)
+            {
+                animator.SetFloat("WalkSpeed", Physicsbody.linearVelocity.magnitude * AnimMultiplierSpeed);
             }
         }
         else Finish();

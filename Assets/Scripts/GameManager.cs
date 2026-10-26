@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -20,6 +21,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int CurrentCash = 0;
     [SerializeField] private GameObject EndScreen;
     [SerializeField] private GameObject WinScreen;
+    [SerializeField] private TextMeshProUGUI waveAnnouncer;
+    [SerializeField] private List<GameObject> TurretPlacements = new List<GameObject>();
+    public bool ShowPlacements;
     [Header("Settings")]
     [SerializeField] private float WaveInterval = 5;
     private float waveTimer = 0;
@@ -41,6 +45,7 @@ public class GameManager : MonoBehaviour
         AddWave("Third", 80);
         AddWave("Fourth", 200);
         AddWave("Fifrth", 1000);
+        ShowTurretPlacements(false);
     }
 
 
@@ -50,6 +55,7 @@ public class GameManager : MonoBehaviour
         {
             if (waveTimer > WaveInterval)
             {
+                waveAnnouncer.gameObject.SetActive(false);
                 if (Waves[WaveCounter].IsStarted)
                 {
                     Waves[WaveCounter].Update(Time.deltaTime);
@@ -57,7 +63,7 @@ public class GameManager : MonoBehaviour
                     {
                         WaveCounter++;
                         waveTimer = 0;
-                        if(WaveCounter == Waves.Count)
+                        if (WaveCounter == Waves.Count)
                         {
                             WinGame();
                             Debug.Log("Game won!");
@@ -66,7 +72,12 @@ public class GameManager : MonoBehaviour
                 }
                 else Waves[WaveCounter].Start();
             }
-            else waveTimer += Time.deltaTime;
+            else
+            {
+                waveAnnouncer.gameObject.SetActive(true);
+                waveAnnouncer.text = $"Next wave in {(int)(WaveInterval - waveTimer)} seconds...";
+                waveTimer += Time.deltaTime;
+            }
         }
     }
 
@@ -107,6 +118,13 @@ public class GameManager : MonoBehaviour
         Instantiate(WinScreen);
     }
 
+    public void ShowTurretPlacements(bool show)
+    {
+        foreach (var p in TurretPlacements)
+            p.SetActive(show);
+        ShowPlacements = show;
+    }
+
     public PhysicsEnemy[] GetEnemies()
     {
         var enemies = new List<PhysicsEnemy>();
@@ -116,6 +134,11 @@ public class GameManager : MonoBehaviour
                 enemies.Add(e);
         }
         return enemies.ToArray();
+    }
+
+    public Vector3[] GetNodes()
+    {
+        return Path.GetNodes();
     }
 
     public Wave GetWave()

@@ -18,25 +18,25 @@ public class Turret : MonoBehaviour
     [SerializeField] public UpgradeableStat DirectDamage = new UpgradeableStat(10, 10, 3, 200, 100);
     [SerializeField] public UpgradeableStat FireRate = new UpgradeableStat(1, .5f, 3, 200, 100);
     [SerializeField, Tooltip("-1 for infinite pierce!")] public UpgradeableStat PierceCount = new UpgradeableStat(0, 1, 2, 200, 100);
-    [SerializeField] private PhysicsEnemy.DotInstance[] Effects;
-    [SerializeField] private Projectile ProjectileTemplate;
+    [SerializeField] internal PhysicsEnemy.DotInstance[] Effects;
+    [SerializeField] internal Projectile ProjectileTemplate;
     [SerializeField] private TurretTargetingType Targeting;
     [Header("References")]
-    [SerializeField] private Transform FirePosition;
-    [SerializeField] private Animator AnimatorRef;
-    [SerializeField] private AnimationClip FireClip;
+    [SerializeField] internal Transform FirePosition;
+    [SerializeField] internal Animator AnimatorRef;
+    [SerializeField] internal AnimationClip FireClip;
 
-    private float _timer;
+    [HideInInspector] internal float _timer;
     private PhysicsEnemy _target;
-    private List<Projectile> _projectiles = new List<Projectile>();
-    private PlayAudio ascource;
+    [HideInInspector] internal List<Projectile> _projectiles = new List<Projectile>();
+    [HideInInspector] internal PlayAudio ascource;
 
     private void Awake()
     {
         ascource = GetComponent<PlayAudio>();
     }
 
-    private void FixedUpdate()
+    public virtual void FixedUpdate()
     {
         if (GameManager.Singleton != null)
         {
@@ -80,9 +80,9 @@ public class Turret : MonoBehaviour
         }
     }
 
-    bool fired = false;
+    [HideInInspector] public bool fired = false;
     //Actual event to fire is triggered from the animation
-    public void FireEvent()
+    public virtual void FireEvent()
     {
         if (!fired)
         {
@@ -97,7 +97,7 @@ public class Turret : MonoBehaviour
         var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed);
         p.transform.LookAt(finalpos);
         p.transform.parent = GameManager.Singleton.transform;
-        p.SetStats(ProjectileSpeed, DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects, _target, this);
+        p.SetStats(ProjectileSpeed, DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects, _target, this, _target.Physicsbody.transform.position);
         p.SetDirection(finalpos - FirePosition.position);
         _projectiles.Add(p);
     }

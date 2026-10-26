@@ -955,7 +955,7 @@ MonoBehaviour:
     UpgradePrice: 200
     PriceIncrease: 100
     Stars: 0
-  ProjectileSpeed: 20
+  ProjectileSpeed: 10
   DirectDamage:
     BaseValue: 10
     AddPerUpgrade: 10
@@ -965,8 +965,8 @@ MonoBehaviour:
     PriceIncrease: 100
     Stars: 0
   FireRate:
-    BaseValue: 1
-    AddPerUpgrade: 0.5
+    BaseValue: 0.3
+    AddPerUpgrade: 0.3
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
@@ -1021,6 +1021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
   fireAudioSpeed: 0.9
+  delay: 0
 --- !u!114 &8585889491267918518
 MonoBehaviour:
   m_ObjectHideFlags: 0

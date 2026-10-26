@@ -236,31 +236,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.082781
+      value: -73.94999
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00000017656916
+      value: -3.1923442
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.937309
+      value: -107.96001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.62423974
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7812329
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -268,7 +268,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 102.747
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -358,10 +358,10 @@ MonoBehaviour:
     PriceIncrease: 100
     Stars: 0
   PierceCount:
-    BaseValue: 0
+    BaseValue: -1
     AddPerUpgrade: 1
     Upgrades: 0
-    MaxUpgrades: 2
+    MaxUpgrades: 0
     UpgradePrice: 200
     PriceIncrease: 100
     Stars: 0
@@ -374,6 +374,7 @@ MonoBehaviour:
   FirePosition: {fileID: 2883033532350465513}
   AnimatorRef: {fileID: 3286921903881762738}
   FireClip: {fileID: 7400000, guid: f964b09981e484f4baf1eedb34a2b7ec, type: 2}
+  fired: 0
 --- !u!65 &6081372412452094139
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -407,7 +408,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e67e3b2b864ce114480bfd9255fb0ed0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  objectType: 
 --- !u!114 &8270019217906893972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -420,8 +420,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d97502d097e018148956261c648e9ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
-  PlayFireSound: 0
-  playTestSounds: 1
+  fireAudioSpeed: 1
+  delay: 0
 --- !u!4 &8898359535013424584 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
