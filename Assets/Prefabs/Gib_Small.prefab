@@ -809,6 +809,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 1395714352155584673, guid: 813204eea1934294486cfd88bfcca128, type: 3}
+      propertyPath: m_TagString
+      value: Bloody
+      objectReference: {fileID: 0}
     - target: {fileID: 9151072378398285528, guid: 813204eea1934294486cfd88bfcca128, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

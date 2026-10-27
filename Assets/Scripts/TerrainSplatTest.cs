@@ -201,6 +201,8 @@ public class TerrainSplatTest : MonoBehaviour
     List<ParticleCollisionEvent> collisionEvents = new List<ParticleCollisionEvent>();
     private void OnParticleCollision(GameObject other)
     {
+        if (other.tag != "Bloody") return;
+
         int numCollisionEvents = other.GetComponent<ParticleSystem>().GetCollisionEvents(gameObject, collisionEvents);
 
         int i = 0;

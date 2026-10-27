@@ -1,0 +1,60 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Gun : MonoBehaviour
+{
+    [SerializeField] private float FireRate = 2f;
+    [SerializeField] private float Damage = 10f;
+    [SerializeField] private float BulletThickness = 0.05f;
+    [SerializeField] private Transform muzzle;
+    [SerializeField] private GameObject mzlFlash;
+    [SerializeField] private GameObject hitSurface;
+    [SerializeField] private GameObject bulletCube;
+
+    private float _timer;
+
+    private void Update()
+    {
+        _timer += Time.deltaTime;
+        if(_timer > 1 / FireRate)
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                _timer = 0;
+                var m = Instantiate(mzlFlash);
+                m.transform.SetParent(GameManager.Singleton.transform);
+                m.transform.position = muzzle.transform.position;
+                m.transform.rotation = Camera.main.transform.rotation;
+
+                var hp = Camera.main.transform.position + Camera.main.transform.forward * 1000;
+
+                if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward,out RaycastHit hit, 1000))
+                {
+                    hp = hit.point;
+                    var enemy = hit.collider.GetComponentInParent<PhysicsEnemy>();
+                    //Hit enemy, deal damage and effects
+                    if (enemy)
+                    {
+                        enemy.DealDamage(Damage, hit.point, hit.normal);
+                    }
+                    else
+                    {
+                        var splat = hit.collider.GetComponent<TerrainSplatTest>();
+                        //Hit terrain, draw a bullet splat
+                        if (splat)
+                            splat.ApplySplat(TerrainSplatTest.SplatType.Bullet, hit.point, 0.1f);
+                        var h = Instantiate(hitSurface);
+                        h.transform.SetParent(GameManager.Singleton.transform);
+                        h.transform.position = hit.point;
+                        h.transform.LookAt(h.transform.position + hit.normal);
+                    }
+                }
+                var bc = Instantiate(bulletCube, GameManager.Singleton.transform);
+                bc.transform.position = muzzle.transform.position + (hp - muzzle.transform.position) * 0.5f;
+                bc.transform.LookAt(hp);
+                bc.transform.localScale = new Vector3(BulletThickness, BulletThickness, (hp - muzzle.transform.position).magnitude);
+                Destroy(bc, 1f / 30f);
+            }
+        }
+    }
+}
