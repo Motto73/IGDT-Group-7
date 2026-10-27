@@ -50,6 +50,8 @@ public class MovementAudioControl : MonoBehaviour
 
     void PlayMovementSound()
     {
+        stepAudioSource.pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
+        stepAudioSource.volume = Random.Range(stepVolume - volumeRange, stepVolume + volumeRange);
         if (playerController.IsPlayerMoving(tolerance) == true && (stepAudioSource.isPlaying == true || playing == true))
         {
             return;
@@ -69,10 +71,12 @@ public class MovementAudioControl : MonoBehaviour
 
         else if (playerController.IsPlayerMoving(tolerance) && (stepAudioSource.isPlaying == false || playing == false))
         {
-            stepAudioSource.pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
-            stepAudioSource.volume = Random.Range(stepVolume - volumeRange, stepVolume + volumeRange);
+
             //stepAudioSource.volume = stepVolume;
-            stepAudioSource.Play();
+            if(playerController.Grounded)
+            {
+                stepAudioSource.Play();
+            }
             playing = true;
             Debug.Log($"Player step sound");
         }

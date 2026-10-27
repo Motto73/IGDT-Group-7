@@ -12781,20 +12781,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2928523952903981596, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
-      propertyPath: tolerance
-      value: 0.01
-      objectReference: {fileID: 0}
-    - target: {fileID: 4563170998436770328, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
-      propertyPath: Loop
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4563170998436770328, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
-      propertyPath: Priority
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4563170998436770328, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
-      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+    - target: {fileID: 1508954158774917292, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6188732728662130059, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}

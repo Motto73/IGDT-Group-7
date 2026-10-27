@@ -34,6 +34,8 @@ public class PlayerController : MonoBehaviour
     bool jumpPressed;
 
     bool grounded;
+    public bool Grounded { get; private set; }
+
     Vector3 groundNormal = Vector3.up;
 
     float capsuleRadius;
@@ -99,6 +101,8 @@ public class PlayerController : MonoBehaviour
         ProbeGround();
         Move();
         ApplyGravity();
+
+        Grounded = grounded;
 
         if (jumpPressed && grounded)
         {
@@ -280,7 +284,7 @@ public class PlayerController : MonoBehaviour
         {
             return moving;
         }
-        else if (grounded)
+        else
         {
             moving = true;
         }
