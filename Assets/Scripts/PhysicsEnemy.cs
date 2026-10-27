@@ -54,7 +54,7 @@ public class PhysicsEnemy : MonoBehaviour
         Visual.LookAt(nodes[1]);
 
         //Store a ref to material for later
-        mat = Visual.GetComponentInChildren<Renderer>()?.material;
+        mat = Visual.GetComponentInChildren<SkinnedMeshRenderer>()?.material;
 
         animator = GetComponentInChildren<Animator>();
         hpBar = GetComponentInChildren<HpBarGUI>();
