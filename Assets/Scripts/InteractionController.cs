@@ -93,10 +93,10 @@ public class InteractionController : MonoBehaviour
         {
             UpdateInteractionPopup(false);
         }
-        if (Keyboard.current.hKey.IsPressed() && !menuOpen)
-        {
-            ShowMenu(shopMenu);
-        }
+        //if (Keyboard.current.hKey.IsPressed() && !menuOpen)
+        //{
+        //    ShowMenu(shopMenu);
+        //}
         
 
         if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out RaycastHit hit, interactionRange) && !menuOpen && !turretPlacementMode)
@@ -120,7 +120,7 @@ public class InteractionController : MonoBehaviour
                         //Detect if interaction key is pressed and then show turret menu
                         if (interactButton.IsPressed())
                         {
-                            Debug.Log(hit.collider.gameObject.name + " was interacted with");
+                            //Debug.Log(hit.collider.gameObject.name + " was interacted with");
                             //menuObject = turretMenu;
                             SoundManager.soundName = "interact";
                             SoundManager.playSound = true;
@@ -135,6 +135,12 @@ public class InteractionController : MonoBehaviour
                 else
                 {
                     isLookingAtTurret = false;
+                }
+                if (hit.collider.CompareTag("Shop") && interactButton.IsPressed() && !menuOpen)
+                {
+                    SoundManager.soundName = "interact";
+                    SoundManager.playSound = true;
+                    ShowMenu(shopMenu);
                 }
             }
             else

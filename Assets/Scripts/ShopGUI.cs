@@ -39,6 +39,8 @@ public class ShopGUI : MonoBehaviour
     void Exit()
     {
         gameObject.SetActive(false);
+        SoundManager.soundName = "exit";
+        SoundManager.playSound = true;
         
     }
 }

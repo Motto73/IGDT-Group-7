@@ -13,7 +13,7 @@ public class Interactable : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (TryGetComponent<PhysicsEnemy>(out physicsEnemyScript)) 
+        if (TryGetComponent<PhysicsEnemy>(out physicsEnemyScript))
         {
             Debug.Log($"Enemy has {physicsEnemyScript.CurrentHealth} health");
             objectType = "Enemy";
@@ -22,6 +22,10 @@ public class Interactable : MonoBehaviour
         {
             objectType = "Turret";
         }
+        //else if (tag == "Shop")
+        //{
+
+        //}
         
     }
 
