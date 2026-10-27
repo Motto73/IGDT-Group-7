@@ -66,6 +66,7 @@ public class PlayAudio : MonoBehaviour
         } 
         if (delay <= 0)
         {
+            fireSource.volume = 0.2f;
             fireSource.PlayOneShot(fireAudio);
         }
         else

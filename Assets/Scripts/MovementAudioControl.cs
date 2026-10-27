@@ -57,7 +57,7 @@ public class MovementAudioControl : MonoBehaviour
         //    Debug.Log($"Playing step sound {audioSources[flip].clip.name}");
         //}
 
-        if (await playerController.IsPlayerMoving())
+        if (playerController.IsPlayerMoving())
         {
             stepAudioSource.pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
             if (stepAudioSource.isPlaying && !waitingForSound && stepDelay > 0)
@@ -76,7 +76,7 @@ public class MovementAudioControl : MonoBehaviour
                 Debug.Log($"Playing step sound {stepAudioSource.clip.name}");
             }
         }
-        else if (await playerController.IsPlayerMoving() == false)
+        else if (playerController.IsPlayerMoving() == false)
         {
             stepAudioSource.Stop();
         }
@@ -96,7 +96,7 @@ public class MovementAudioControl : MonoBehaviour
         Vector3 startPos = transform.position + offset;
 
         Ray ray = new Ray(startPos, -transform.up);
-        if (Physics.Raycast(ray, out RaycastHit hitInfo, 10, ground) && await playerController.IsPlayerMoving())
+        if (Physics.Raycast(ray, out RaycastHit hitInfo, 10, ground) && playerController.IsPlayerMoving())
         {
             Debug.DrawRay(startPos, -transform.up, Color.azure, 5);
             switch (hitInfo.collider.tag)
@@ -114,7 +114,7 @@ public class MovementAudioControl : MonoBehaviour
                     stepAudioSource.clip = hardStep;
                     break;
                 default:
-                    surfaceType = "None";
+                    surfaceType = "Hard";
                     stepAudioSource.clip = hardStep;
                     break;
             }

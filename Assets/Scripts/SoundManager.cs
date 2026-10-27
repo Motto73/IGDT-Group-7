@@ -65,21 +65,25 @@ public class SoundManager : MonoBehaviour
         {
             case "coin":
                 state = State.Playing;
+                audioSource.volume = 0.05f;
                 audioSource.PlayOneShot(coinSound);
                 playSound = false;
                 break;
             case "button":
                 state = State.Playing;
+                audioSource.volume = 0.2f;
                 audioSource.PlayOneShot(buttonSound);
                 playSound = false;
                 break;
             case "interact":
                 state = State.Playing;
+                audioSource.volume = 0.05f;
                 audioSource.PlayOneShot(interactSound);
                 playSound = false;
                 break;
             case "exit":
                 state = State.Playing;
+                audioSource.volume = 0.1f;
                 audioSource.PlayOneShot(exitSound);
                 playSound = false;
                 break;

@@ -267,7 +267,7 @@ public class PlayerController : MonoBehaviour
     /// Determines whether the player is currently moving based on the rigidbody's linear velocity.
     /// </summary>
     /// <returns>true if the player's linear velocity is not zero; otherwise, false.</returns>
-    public async Awaitable<bool> IsPlayerMoving()
+    public bool IsPlayerMoving()
     {
         bool moving = false;
 

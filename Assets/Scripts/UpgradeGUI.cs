@@ -65,6 +65,7 @@ public class UpgradeGUI : MonoBehaviour
     private void OnDisable()
     {
         CloseGUI();
+        InteractionController.menuOpen = false;
     }
 
     public void OpenGUI()
@@ -95,6 +96,7 @@ public class UpgradeGUI : MonoBehaviour
     {
         gameObject.SetActive(false);
         GameManager.Singleton.PlayButtonSound();
+        InteractionController.menuOpen = false;
     }
 
     [ContextMenu("TEST")]

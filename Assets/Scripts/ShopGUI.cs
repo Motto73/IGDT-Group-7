@@ -19,6 +19,7 @@ public class ShopGUI : MonoBehaviour
     private void OnDisable()
     {
         CloseGUI();
+        InteractionController.menuOpen = false;
     }
 
     public void OpenGUI()
@@ -38,5 +39,6 @@ public class ShopGUI : MonoBehaviour
     void Exit()
     {
         gameObject.SetActive(false);
+        
     }
 }

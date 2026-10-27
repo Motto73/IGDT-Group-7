@@ -48,6 +48,7 @@ MonoBehaviour:
   coinSound: {fileID: 8300000, guid: 34f659874e321af48be9888e71e1484b, type: 3}
   buttonSound: {fileID: 8300000, guid: 111912fb0348eab48842a915a899f188, type: 3}
   interactSound: {fileID: 8300000, guid: cfb4574844e98554fbc645a8e22681e7, type: 3}
+  exitSound: {fileID: 8300000, guid: b67989dcd08880f4dbdc3d1373b3d7b0, type: 3}
 --- !u!82 &6653135797063449641
 AudioSource:
   m_ObjectHideFlags: 0
