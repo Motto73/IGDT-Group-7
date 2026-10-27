@@ -456,7 +456,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6511287840717837501}
-  - {fileID: 3180766557523041546}
   - {fileID: 1508954158774917292}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -804,74 +803,4 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
   m_PrefabInstance: {fileID: 1533727989234196266}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &3286606273136171660
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 796884179604754527}
-    m_Modifications:
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3034096436759293234, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: Priority
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 3034096436759293234, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_Volume
-      value: 0.249
-      objectReference: {fileID: 0}
-    - target: {fileID: 5715112615993163979, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-      propertyPath: m_Name
-      value: WalkingSound
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
---- !u!4 &3180766557523041546 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 123854121773057926, guid: f9986104a06dcbd4a9c12b5da2d21ad6, type: 3}
-  m_PrefabInstance: {fileID: 3286606273136171660}
   m_PrefabAsset: {fileID: 0}

@@ -3608,6 +3608,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Turret_Tetanus
       objectReference: {fileID: 0}
+    - target: {fileID: 3013050084307166105, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6877,6 +6881,10 @@ PrefabInstance:
     - target: {fileID: 8085793626902181746, guid: eb271e42cb20801449442e8eb170307b, type: 3}
       propertyPath: m_Name
       value: Turret_Sawblade
+      objectReference: {fileID: 0}
+    - target: {fileID: 8085793626902181746, guid: eb271e42cb20801449442e8eb170307b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8898359535013424584, guid: eb271e42cb20801449442e8eb170307b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12773,6 +12781,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2928523952903981596, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      propertyPath: tolerance
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4563170998436770328, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4563170998436770328, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      propertyPath: Priority
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4563170998436770328, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6188732728662130059, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
       propertyPath: shopMenu
       value: 
@@ -17999,6 +18023,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1866513181961858835, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_Volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1956390181788177304, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: localFireVolume
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -72.76

@@ -51,7 +51,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 100
+  Priority: 76
   DopplerLevel: 1
   MinDistance: 0.3
   MaxDistance: 15
