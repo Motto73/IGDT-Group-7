@@ -41,6 +41,7 @@ public class PhysicsEnemy : MonoBehaviour
     private float dmgBleed = 0;
 
     private Animator animator;
+    private HpBarGUI hpBar;
 
 
     void Start()
@@ -56,6 +57,8 @@ public class PhysicsEnemy : MonoBehaviour
         mat = Visual.GetComponentInChildren<Renderer>()?.material;
 
         animator = GetComponentInChildren<Animator>();
+        hpBar = GetComponentInChildren<HpBarGUI>();
+        if (hpBar) hpBar.gameObject.SetActive(false);
     }
 
     private void FixedUpdate()
@@ -237,6 +240,11 @@ public class PhysicsEnemy : MonoBehaviour
     {
         dmgFlash = 0.8f;
         CurrentHealth -= damage;
+        if (hpBar)
+        {
+            hpBar.gameObject.SetActive(true);
+            hpBar.SetHpRatio(1f - CurrentHealth / MaxHealth);
+        }
         if(CurrentHealth <= 0)
         {
             Kill();
