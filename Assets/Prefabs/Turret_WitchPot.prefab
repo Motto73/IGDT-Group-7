@@ -311,11 +311,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d97502d097e018148956261c648e9ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
+  TestFiring: 0
   fireAudioSpeed: 0.9
   delay: 0
-  useLocalVolumes: 0
-  localFireVolume: 0.3
+  useLocalVolumes: 1
+  localFireVolume: 0.7
   localIdleVolume: 0.05
+  trigger: FIRE
 --- !u!114 &4389948606184981726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -670,7 +672,7 @@ PrefabInstance:
     - target: {fileID: 4681216048097351164, guid: 440bf7a4a82eec74e8c09872e72220e0, type: 3}
       propertyPath: m_Resource
       value: 
-      objectReference: {fileID: 8300000, guid: 3914761fd0f9be441ad9b84a80c2f3f7, type: 3}
+      objectReference: {fileID: 8300000, guid: d48a6fa94880bb442b94a3a0d13765f6, type: 3}
     - target: {fileID: 5757166650857603984, guid: 440bf7a4a82eec74e8c09872e72220e0, type: 3}
       propertyPath: m_Name
       value: FireSound

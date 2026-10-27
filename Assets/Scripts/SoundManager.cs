@@ -22,11 +22,13 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip buttonSound;
     [SerializeField] private AudioClip interactSound;
     [SerializeField] private AudioClip exitSound;
+    [SerializeField] private AudioClip gunSound;
 
     public static float coinVolume = 0.05f;
     public static float buttonVolume = 0.1f;
     public static float interactVolume = 0.1f;
     public static float exitVolume = 0.1f;
+    public static float gunVolume = 0.2f;
 
     /// <summary>
     /// Set to 'true' to play sound
@@ -90,6 +92,12 @@ public class SoundManager : MonoBehaviour
                 state = State.Playing;
                 audioSource.volume = exitVolume;
                 audioSource.PlayOneShot(exitSound);
+                playSound = false;
+                break;
+            case "gun":
+                state = State.Playing;
+                audioSource.volume = gunVolume;
+                audioSource.PlayOneShot(gunSound);
                 playSound = false;
                 break;
             default:

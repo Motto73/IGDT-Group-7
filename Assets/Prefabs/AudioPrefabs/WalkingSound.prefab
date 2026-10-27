@@ -45,18 +45,18 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 2223889731694425837, guid: e031bc138ed871e43bae6d047726291d, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 6b9e01e6ec2e60447b34a84a549dd546, type: 3}
+  m_Resource: {fileID: 8300000, guid: 62c7e4dd2a14443488cc8727d19210e1, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.249
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 10
   DopplerLevel: 1
-  MinDistance: 0.3627356
-  MaxDistance: 2
+  MinDistance: 0.52731323
+  MaxDistance: 3.9797394
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -168,6 +168,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   grassStep: {fileID: 8300000, guid: 00d8c77c6d9ef5547b8b64d250f79b25, type: 3}
   gravelStep: {fileID: 8300000, guid: c943853ce9cc27045a0c991c34d8ff50, type: 3}
-  hardStep: {fileID: 8300000, guid: de4db6cc3fdf86a4d8c767e0a9a6e73d, type: 3}
-  pitchRange: 0.2
+  hardStep: {fileID: 8300000, guid: 62c7e4dd2a14443488cc8727d19210e1, type: 3}
+  pitchRange: 0.15
   soundSpeed: 1.1
+  stepVolume: 0.1
+  volumeRange: 0.02
+  tolerance: 0.01

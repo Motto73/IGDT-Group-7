@@ -34,6 +34,8 @@ public class PlayerController : MonoBehaviour
     bool jumpPressed;
 
     bool grounded;
+    public bool Grounded { get; private set; }
+
     Vector3 groundNormal = Vector3.up;
 
     float capsuleRadius;
@@ -99,6 +101,8 @@ public class PlayerController : MonoBehaviour
         ProbeGround();
         Move();
         ApplyGravity();
+
+        Grounded = grounded;
 
         if (jumpPressed && grounded)
         {
@@ -267,12 +271,11 @@ public class PlayerController : MonoBehaviour
     /// Determines whether the player is currently moving based on the rigidbody's linear velocity.
     /// </summary>
     /// <returns>true if the player's linear velocity is not zero; otherwise, false.</returns>
-    public bool IsPlayerMoving()
+    public bool IsPlayerMoving(float tolerance)
     {
         bool moving = false;
 
-        float tolerance = 0.1f;
-        Vector2 absVelocity = new Vector3(Mathf.Abs(rb.linearVelocity.x), Mathf.Abs(rb.linearVelocity.z));
+        Vector2 absVelocity = new Vector2(Mathf.Abs(rb.linearVelocity.x), Mathf.Abs(rb.linearVelocity.z));
         absVelocity = Vector2.Normalize(absVelocity);
 
         bool notMoving = absVelocity.x < tolerance || absVelocity.y < tolerance;
@@ -281,7 +284,7 @@ public class PlayerController : MonoBehaviour
         {
             return moving;
         }
-        else if (grounded)
+        else
         {
             moving = true;
         }

@@ -23,130 +23,112 @@ public class MovementAudioControl : MonoBehaviour
     [SerializeField] float soundSpeed = 1.0f;
     public float stepVolume = 0.05f;
     [SerializeField] float volumeRange = 0.05f;
+
+    [SerializeField] float tolerance = 0.9f;
     
     
     float stepDelay = 0;
+    bool playing;
     int flip = 0;
     double nextStepTime = 0;
     bool waitingForSound = false;
     Vector3 lastPos;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
-    {
-        playerController = transform.parent.GetComponent<PlayerController>();
-    }
     private void Start()
     {
-        
+        playerController = transform.parent.GetComponent<PlayerController>();
+
         stepAudioSource = GetComponentInChildren<AudioSource>();
-        //audioSources = GetComponentsInChildren<AudioSource>();
+        stepAudioSource.clip = hardStep;
+
         mixer = stepAudioSource.outputAudioMixerGroup.audioMixer;
         mixer.SetFloat("StepPitch", soundSpeed);
         
 
         ground = LayerMask.GetMask("Ground");
     }
-    private bool CheckMovement()
-    {
-        bool hasMoved = false;
-        //Vector3 wrongPos = transform.position;
-        Vector3 currentPos = transform.position;
-        if (currentPos.x != lastPos.x && currentPos.z != lastPos.z)
-        {
-            hasMoved = true;
-        }
-        lastPos = transform.position;
-        return hasMoved;
-    }
 
-    private void PlayMovementSound()
+    void PlayMovementSound()
     {
-        if (stepAudioSource.isPlaying)
+        stepAudioSource.pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
+        stepAudioSource.volume = Random.Range(stepVolume - volumeRange, stepVolume + volumeRange);
+        if (playerController.IsPlayerMoving(tolerance) == true && (stepAudioSource.isPlaying == true || playing == true))
         {
             return;
         }
-
-        else if ((stepAudioSource == null || stepAudioSource.clip == null) || !playerController.IsPlayerMoving())
+        else if (playerController.IsPlayerMoving(tolerance) == false && (stepAudioSource.isPlaying == true || playing == true))
         {
+            Debug.Log("Stop step sound");
             stepAudioSource.Stop();
+            playing = false;
             return;
         }
-        
-        //if (await playerController.IsPlayerMoving() && nextStepTime == 0 && stepAudioSource.clip != null)
-        //{
-        //    audioSources[flip].pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
-        //    audioSources[flip].PlayOneShot(stepAudioSource.clip);
-        //    nextStepTime = AudioSettings.dspTime + stepDelay;
-        //    Debug.Log($"Playing step sound {audioSources[flip].clip.name}");
-        //}
-
-        if (!waitingForSound)
+        else if (playerController.IsPlayerMoving(tolerance) == false && (stepAudioSource.isPlaying == false || playing == false))
         {
-            stepAudioSource.pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
-            stepAudioSource.volume = Random.Range(stepVolume - volumeRange, stepVolume + volumeRange);
+            playing = false;
+            return;
+        }
 
-            if (!waitingForSound && stepDelay > 0)
-            {
-                waitingForSound = true;
-                Debug.Log($"Playing step sound with await of {stepDelay}");
-                //await Awaitable.WaitForSecondsAsync(stepDelay);
+        else if (playerController.IsPlayerMoving(tolerance) && (stepAudioSource.isPlaying == false || playing == false))
+        {
 
-                stepAudioSource.PlayOneShot(stepAudioSource.clip);
-                waitingForSound = false;
-                
-            }
-            else if (!waitingForSound)
+            //stepAudioSource.volume = stepVolume;
+            if(playerController.Grounded)
             {
-                stepAudioSource.PlayOneShot(stepAudioSource.clip);
-                //Debug.Log($"Playing step sound {stepAudioSource.clip.name}");
+                stepAudioSource.Play();
             }
-        } 
+            playing = true;
+            Debug.Log($"Player step sound");
+        }
+        
     }
 
-
-    private void DetectSurface()
+    private void DetectSurface(bool useDefaultSound)
     {
-        if (!playerController.IsPlayerMoving())
+        if (!playerController.IsPlayerMoving(tolerance))
         {
             return;
         }
-        Vector3 offset = transform.forward;
-        Vector3 startPos = transform.position + offset;
-
-        Ray ray = new Ray(startPos, -transform.up);
-        if (Physics.Raycast(ray, out RaycastHit hitInfo, 10, ground))
+        if (!useDefaultSound)
         {
-            Debug.DrawRay(startPos, -transform.up, Color.azure, 5);
-            switch (hitInfo.collider.tag)
+            Vector3 offset = transform.forward;
+            Vector3 startPos = transform.position + offset;
+
+            Ray ray = new Ray(startPos, -transform.up);
+            if (Physics.Raycast(ray, out RaycastHit hitInfo, 10, ground))
             {
-                case "Grass":
-                    surfaceType = "Grass";
-                    stepAudioSource.clip = grassStep;
-                    break;
-                case "Gravel":
-                    surfaceType = "Gravel";
-                    stepAudioSource.clip = gravelStep;
-                    break;
-                case "Hard":
-                    surfaceType = "Hard";
-                    stepAudioSource.clip = hardStep;
-                    break;
-                default:
-                    surfaceType = "Hard";
-                    stepAudioSource.clip = hardStep;
-                    break;
+                //Debug.DrawRay(startPos, -transform.up, Color.azure, 5);
+                switch (hitInfo.collider.tag)
+                {
+                    case "Grass":
+                        surfaceType = "Grass";
+                        stepAudioSource.clip = grassStep;
+                        break;
+                    case "Gravel":
+                        surfaceType = "Gravel";
+                        stepAudioSource.clip = gravelStep;
+                        break;
+                    case "Hard":
+                        surfaceType = "Hard";
+                        stepAudioSource.clip = hardStep;
+                        break;
+                    default:
+                        surfaceType = "None";
+                        stepAudioSource.clip = hardStep;
+                        break;
+                }
             }
-            
         }
         
     }
-    void FixedUpdate()
+
+    void Update()
     {
         //CheckMovement();
-        DetectSurface();
+        //DetectSurface(true);
+        
         PlayMovementSound();
+        
     }
     
 }
