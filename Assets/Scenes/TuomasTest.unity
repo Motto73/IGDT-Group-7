@@ -424,6 +424,7 @@ MonoBehaviour:
   TurretPlacements: []
   ShowPlacements: 0
   WaveInterval: 5
+  spawnInterval: 0.5
   LocalPlayer: {fileID: 0}
   Inventory: {fileID: 0}
   HUD: {fileID: 0}
@@ -442,6 +443,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &279518665
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.6354196
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.00000027161343
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10.78167
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2204280944600275301, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3013050084307166105, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
+      propertyPath: m_Name
+      value: Turret_Tetanus
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
 --- !u!1 &315739877
 GameObject:
   m_ObjectHideFlags: 0
@@ -1215,6 +1273,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &759031797
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.94559973
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000033123638
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.0959215
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5229416057704878101, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369153427198933400, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_Name
+      value: Turret_WitchPot
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
 --- !u!1 &770465834
 GameObject:
   m_ObjectHideFlags: 0
@@ -2194,7 +2309,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 796884179604754527, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1561677562}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2252914752519921605, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2651875141122800206, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
 --- !u!1 &1342750134
 GameObject:
@@ -3820,3 +3941,5 @@ SceneRoots:
   - {fileID: 6761214709655582244}
   - {fileID: 253362062}
   - {fileID: 1313807320}
+  - {fileID: 759031797}
+  - {fileID: 279518665}

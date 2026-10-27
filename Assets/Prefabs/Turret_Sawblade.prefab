@@ -432,11 +432,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d97502d097e018148956261c648e9ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
+  TestFiring: 0
   fireAudioSpeed: 1
   delay: 0
   useLocalVolumes: 1
   localFireVolume: 0.1
-  localIdleVolume: 0.05
+  localIdleVolume: 0.1
+  trigger: FIRE
 --- !u!4 &8898359535013424584 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}

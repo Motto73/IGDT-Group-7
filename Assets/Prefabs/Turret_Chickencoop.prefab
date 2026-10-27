@@ -1026,6 +1026,7 @@ MonoBehaviour:
   useLocalVolumes: 1
   localFireVolume: 0.25
   localIdleVolume: 0.05
+  trigger: FIRE
 --- !u!114 &8585889491267918518
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -7,20 +7,23 @@ using System.Collections;
 //[ExecuteInEditMode]
 public class PlayAudio : MonoBehaviour
 {
+    [SerializeField] bool TestFiring = false;
+    
     public float fireAudioSpeed = 1.0f;
 
     [Tooltip("Play sounds delay seconds from now")] 
     public float delay = 0;
 
     [SerializeField] bool useLocalVolumes;
-    public static float fireVolume = 0.3f;
-    [SerializeField] private float localFireVolume = 0.3f;
-    public static float idleVolume = 0.05f;
-    [SerializeField] private float localIdleVolume = 0.05f;
+    public static float fireVolume = 0.7f;
+    [SerializeField] private float localFireVolume = 0.7f;
+    public static float idleVolume = 0.3f;
+    [SerializeField] private float localIdleVolume = 0.3f;
     //[SerializeField] bool PlayFireSound = false;
     //[SerializeField] bool playTestSounds = false;
 
     private Animator animator;
+    [SerializeField] private string trigger;
     
     private AudioSource idleSource;
     private AudioSource fireSource;
@@ -65,11 +68,17 @@ public class PlayAudio : MonoBehaviour
 
     }
 
+    private void TestTurretFire()
+    {
+        animator.SetTrigger(trigger);
+    }
+
     private void PlayTurretFireSound()
     {
         if (fireAudio && fireSource && Keyboard.current.pKey.wasPressedThisFrame)
         {
             Debug.Log($"Playing test sound for {gameObject.name} at {fireSource.gameObject.transform.position}");
+            TestTurretFire();
             fireSource.PlayOneShot(fireAudio, fireVolume);
             
         }
@@ -107,7 +116,10 @@ public class PlayAudio : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        PlayTurretFireSound();
-        
+        if (TestFiring)
+        {
+            PlayTurretFireSound();
+        }
+
     }
 }

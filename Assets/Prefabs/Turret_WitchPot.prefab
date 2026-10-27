@@ -311,11 +311,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d97502d097e018148956261c648e9ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
+  TestFiring: 0
   fireAudioSpeed: 0.9
   delay: 0
   useLocalVolumes: 0
   localFireVolume: 0.3
   localIdleVolume: 0.05
+  trigger: FIRE
 --- !u!114 &4389948606184981726
 MonoBehaviour:
   m_ObjectHideFlags: 0
