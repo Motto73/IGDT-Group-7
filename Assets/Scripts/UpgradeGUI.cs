@@ -95,7 +95,9 @@ public class UpgradeGUI : MonoBehaviour
     void Exit()
     {
         gameObject.SetActive(false);
-        GameManager.Singleton.PlayButtonSound();
+        //GameManager.Singleton.PlayButtonSound();
+        SoundManager.soundName = "exit";
+        SoundManager.playSound = true;
         InteractionController.menuOpen = false;
     }
 

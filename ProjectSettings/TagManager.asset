@@ -7,6 +7,7 @@ TagManager:
   - Grass
   - Gravel
   - Hard
+  - Shop
   layers:
   - Default
   - TransparentFX

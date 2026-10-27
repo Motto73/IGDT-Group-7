@@ -42,10 +42,10 @@ public class MovementAudioControl : MonoBehaviour
     }
 
 
-    async Awaitable PlayMovementSound()
+    private void PlayMovementSound()
     {
 
-        if (stepAudioSource == null || stepAudioSource.clip == null)
+        if ((stepAudioSource == null || stepAudioSource.clip == null))
         {
             return;
         }
@@ -63,7 +63,7 @@ public class MovementAudioControl : MonoBehaviour
             if (stepAudioSource.isPlaying && !waitingForSound && stepDelay > 0)
             {
                 waitingForSound = true;
-                await Awaitable.WaitForSecondsAsync(stepDelay);
+                //await Awaitable.WaitForSecondsAsync(stepDelay);
                 
                 stepAudioSource.PlayOneShot(stepAudioSource.clip);
                 waitingForSound = false;
@@ -90,13 +90,17 @@ public class MovementAudioControl : MonoBehaviour
     }
 
 
-    async Awaitable DetectSurface()
+    private void DetectSurface()
     {
+        if (!playerController.IsPlayerMoving())
+        {
+            return;
+        }
         Vector3 offset = transform.forward;
         Vector3 startPos = transform.position + offset;
 
         Ray ray = new Ray(startPos, -transform.up);
-        if (Physics.Raycast(ray, out RaycastHit hitInfo, 10, ground) && playerController.IsPlayerMoving())
+        if (Physics.Raycast(ray, out RaycastHit hitInfo, 10, ground))
         {
             Debug.DrawRay(startPos, -transform.up, Color.azure, 5);
             switch (hitInfo.collider.tag)
@@ -122,11 +126,11 @@ public class MovementAudioControl : MonoBehaviour
         }
         
     }
-    async Awaitable FixedUpdate()
+    void FixedUpdate()
     {
         
-        await DetectSurface();
-        await PlayMovementSound();
+        DetectSurface();
+        PlayMovementSound();
     }
     
 }
