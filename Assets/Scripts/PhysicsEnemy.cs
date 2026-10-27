@@ -148,12 +148,19 @@ public class PhysicsEnemy : MonoBehaviour
         else Finish();
     }
 
+    [ContextMenu("Test Finish")]
     void Finish()
     {
         Finished = true;
         Debug.Log($"Enemy {name} reached end!");
         GameManager.Singleton.ReachedEnd(this);
         //TODO Diabetus
+        //Kill();
+        animator.SetTrigger("Eat");
+    }
+
+    public void Eated()
+    {
         Kill();
     }
 
