@@ -1023,6 +1023,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
   fireAudioSpeed: 0.9
   delay: 0
+  useLocalVolumes: 1
+  localFireVolume: 0.25
+  localIdleVolume: 0.05
 --- !u!114 &8585889491267918518
 MonoBehaviour:
   m_ObjectHideFlags: 0

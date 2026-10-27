@@ -17,12 +17,19 @@ public class MovementAudioControl : MonoBehaviour
     LayerMask ground;
 
     string surfaceType;
+
+    //Sound options
     [SerializeField] float pitchRange = 0.25f;
     [SerializeField] float soundSpeed = 1.0f;
+    public float stepVolume = 0.05f;
+    [SerializeField] float volumeRange = 0.05f;
+    
+    
     float stepDelay = 0;
     int flip = 0;
     double nextStepTime = 0;
     bool waitingForSound = false;
+    Vector3 lastPos;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -37,18 +44,36 @@ public class MovementAudioControl : MonoBehaviour
         //audioSources = GetComponentsInChildren<AudioSource>();
         mixer = stepAudioSource.outputAudioMixerGroup.audioMixer;
         mixer.SetFloat("StepPitch", soundSpeed);
+        
 
         ground = LayerMask.GetMask("Ground");
     }
-
+    private bool CheckMovement()
+    {
+        bool hasMoved = false;
+        //Vector3 wrongPos = transform.position;
+        Vector3 currentPos = transform.position;
+        if (currentPos.x != lastPos.x && currentPos.z != lastPos.z)
+        {
+            hasMoved = true;
+        }
+        lastPos = transform.position;
+        return hasMoved;
+    }
 
     private void PlayMovementSound()
     {
-
-        if ((stepAudioSource == null || stepAudioSource.clip == null))
+        if (stepAudioSource.isPlaying)
         {
             return;
         }
+
+        else if ((stepAudioSource == null || stepAudioSource.clip == null) || !playerController.IsPlayerMoving())
+        {
+            stepAudioSource.Stop();
+            return;
+        }
+        
         //if (await playerController.IsPlayerMoving() && nextStepTime == 0 && stepAudioSource.clip != null)
         //{
         //    audioSources[flip].pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
@@ -57,36 +82,27 @@ public class MovementAudioControl : MonoBehaviour
         //    Debug.Log($"Playing step sound {audioSources[flip].clip.name}");
         //}
 
-        if (playerController.IsPlayerMoving())
+        if (!waitingForSound)
         {
             stepAudioSource.pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
-            if (stepAudioSource.isPlaying && !waitingForSound && stepDelay > 0)
+            stepAudioSource.volume = Random.Range(stepVolume - volumeRange, stepVolume + volumeRange);
+
+            if (!waitingForSound && stepDelay > 0)
             {
                 waitingForSound = true;
+                Debug.Log($"Playing step sound with await of {stepDelay}");
                 //await Awaitable.WaitForSecondsAsync(stepDelay);
-                
+
                 stepAudioSource.PlayOneShot(stepAudioSource.clip);
                 waitingForSound = false;
-                Debug.Log($"Playing step sound with await of {stepDelay}");
-                return;
+                
             }
-            if (!stepAudioSource.isPlaying && !waitingForSound)
+            else if (!waitingForSound)
             {
-                stepAudioSource.Play();
-                Debug.Log($"Playing step sound {stepAudioSource.clip.name}");
+                stepAudioSource.PlayOneShot(stepAudioSource.clip);
+                //Debug.Log($"Playing step sound {stepAudioSource.clip.name}");
             }
-        }
-        else if (playerController.IsPlayerMoving() == false)
-        {
-            stepAudioSource.Stop();
-        }
-            
-        
-        //else if (await playerController.IsPlayerMoving() == false)
-        //{
-        //    stepAudioSource.Stop();
-        //}
-        
+        } 
     }
 
 
@@ -128,7 +144,7 @@ public class MovementAudioControl : MonoBehaviour
     }
     void FixedUpdate()
     {
-        
+        //CheckMovement();
         DetectSurface();
         PlayMovementSound();
     }

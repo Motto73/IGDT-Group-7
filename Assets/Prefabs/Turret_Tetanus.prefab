@@ -493,6 +493,7 @@ MonoBehaviour:
   FirePosition: {fileID: 7565014331143929414}
   AnimatorRef: {fileID: 6981952692021025139}
   FireClip: {fileID: 7400000, guid: 805818db3c370724c9cbfd1135d2871e, type: 2}
+  fired: 0
 --- !u!95 &6981952692021025139
 Animator:
   serializedVersion: 7
@@ -527,6 +528,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d97502d097e018148956261c648e9ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
+  fireAudioSpeed: 1
+  delay: 0
+  fireVolume: 0.3
+  idleVolume: 0.05
 --- !u!65 &1795695162595302646
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1142,6 +1147,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4681216048097351164, guid: 440bf7a4a82eec74e8c09872e72220e0, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e2c3e8c648f2b74cb4409d1b5375679, type: 3}
     - target: {fileID: 5757166650857603984, guid: 440bf7a4a82eec74e8c09872e72220e0, type: 3}
       propertyPath: m_Name
       value: FireSound
@@ -1167,6 +1176,18 @@ PrefabInstance:
     - target: {fileID: 204013077148395713, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
       propertyPath: m_Name
       value: IdleSound
+      objectReference: {fileID: 0}
+    - target: {fileID: 7162986437673965178, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7162986437673965178, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: bf68831d1be284e47b929d9d7de5493e, type: 3}
+    - target: {fileID: 7162986437673965178, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8038616691124403285, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
       propertyPath: m_LocalPosition.x

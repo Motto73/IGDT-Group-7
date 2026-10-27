@@ -23,6 +23,11 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip interactSound;
     [SerializeField] private AudioClip exitSound;
 
+    public static float coinVolume = 0.05f;
+    public static float buttonVolume = 0.1f;
+    public static float interactVolume = 0.1f;
+    public static float exitVolume = 0.1f;
+
     /// <summary>
     /// Set to 'true' to play sound
     /// </summary>
@@ -42,7 +47,7 @@ public class SoundManager : MonoBehaviour
     {
         audioSource = GetComponent<AudioSource>();
         audioSource.spatialBlend = 0;
-        
+        audioSource.playOnAwake = false;
 
     }
    
@@ -65,25 +70,25 @@ public class SoundManager : MonoBehaviour
         {
             case "coin":
                 state = State.Playing;
-                audioSource.volume = 0.05f;
+                audioSource.volume = coinVolume;
                 audioSource.PlayOneShot(coinSound);
                 playSound = false;
                 break;
             case "button":
                 state = State.Playing;
-                audioSource.volume = 0.2f;
+                audioSource.volume = buttonVolume;
                 audioSource.PlayOneShot(buttonSound);
                 playSound = false;
                 break;
             case "interact":
                 state = State.Playing;
-                audioSource.volume = 0.05f;
+                audioSource.volume = interactVolume;
                 audioSource.PlayOneShot(interactSound);
                 playSound = false;
                 break;
             case "exit":
                 state = State.Playing;
-                audioSource.volume = 0.1f;
+                audioSource.volume = exitVolume;
                 audioSource.PlayOneShot(exitSound);
                 playSound = false;
                 break;

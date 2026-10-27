@@ -11,11 +11,15 @@ public class PlayAudio : MonoBehaviour
 
     [Tooltip("Play sounds delay seconds from now")] 
     public float delay = 0;
-    public static float fireVolume = 1.0f;
-    //public static float idleVolume = 0.5f;
+
+    [SerializeField] bool useLocalVolumes;
+    public static float fireVolume = 0.3f;
+    [SerializeField] private float localFireVolume = 0.3f;
+    public static float idleVolume = 0.05f;
+    [SerializeField] private float localIdleVolume = 0.05f;
     //[SerializeField] bool PlayFireSound = false;
     //[SerializeField] bool playTestSounds = false;
-    
+
     private Animator animator;
     
     private AudioSource idleSource;
@@ -29,11 +33,36 @@ public class PlayAudio : MonoBehaviour
         animator = GetComponent<Animator>();
 
         idleSource = transform.Find("IdleSound").gameObject.GetComponent<AudioSource>();
+        if (idleSource != null)
+        {
+            idleSource.volume = idleVolume;
+            idleSource.playOnAwake = true;
+            idleSource.loop = true;
+        }
+        
 
         fireSource = transform.Find("FireSound").gameObject.GetComponent<AudioSource>();
-        fireAudio = fireSource.clip;
-        fireSource.pitch = fireAudioSpeed;
-        
+        if (fireSource != null)
+        {
+            fireAudio = fireSource.clip;
+            fireSource.pitch = fireAudioSpeed;
+            fireSource.playOnAwake = false;
+            
+        }
+
+        if (useLocalVolumes)
+        {
+            fireSource.volume = localFireVolume;
+            idleSource.volume = localIdleVolume;
+        }
+        else
+        {
+            
+            fireSource.volume = fireVolume;
+            idleSource.volume = idleVolume;
+        }
+
+
     }
 
     private void PlayTurretFireSound()
@@ -54,7 +83,6 @@ public class PlayAudio : MonoBehaviour
 
     public void PlayFireAudio()
     {
-        
         if (fireSource == null || fireAudio == null)
         {
             return;
@@ -66,7 +94,7 @@ public class PlayAudio : MonoBehaviour
         } 
         if (delay <= 0)
         {
-            fireSource.volume = 0.2f;
+            
             fireSource.PlayOneShot(fireAudio);
         }
         else

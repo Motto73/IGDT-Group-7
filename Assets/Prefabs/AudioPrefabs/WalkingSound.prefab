@@ -169,5 +169,5 @@ MonoBehaviour:
   grassStep: {fileID: 8300000, guid: 00d8c77c6d9ef5547b8b64d250f79b25, type: 3}
   gravelStep: {fileID: 8300000, guid: c943853ce9cc27045a0c991c34d8ff50, type: 3}
   hardStep: {fileID: 8300000, guid: de4db6cc3fdf86a4d8c767e0a9a6e73d, type: 3}
-  pitchRange: 0.1
+  pitchRange: 0.2
   soundSpeed: 1.1

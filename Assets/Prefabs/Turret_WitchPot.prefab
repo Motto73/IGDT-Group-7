@@ -238,8 +238,8 @@ MonoBehaviour:
   TurretName: Witch Pot
   TurretSprite: {fileID: 0}
   EngageRange:
-    BaseValue: 25
-    AddPerUpgrade: 5
+    BaseValue: 12
+    AddPerUpgrade: 4
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
@@ -255,8 +255,8 @@ MonoBehaviour:
     PriceIncrease: 100
     Stars: 0
   FireRate:
-    BaseValue: 1
-    AddPerUpgrade: 0.5
+    BaseValue: 0.2
+    AddPerUpgrade: 0.2
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
@@ -313,6 +313,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
   fireAudioSpeed: 0.9
   delay: 0
+  useLocalVolumes: 0
+  localFireVolume: 0.3
+  localIdleVolume: 0.05
 --- !u!114 &4389948606184981726
 MonoBehaviour:
   m_ObjectHideFlags: 0

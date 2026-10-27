@@ -271,7 +271,7 @@ public class PlayerController : MonoBehaviour
     {
         bool moving = false;
 
-        float tolerance = 0.001f;
+        float tolerance = 0.1f;
         Vector2 absVelocity = new Vector3(Mathf.Abs(rb.linearVelocity.x), Mathf.Abs(rb.linearVelocity.z));
         absVelocity = Vector2.Normalize(absVelocity);
 

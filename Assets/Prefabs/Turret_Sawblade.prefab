@@ -107,9 +107,21 @@ PrefabInstance:
       value: IdleSound
       objectReference: {fileID: 0}
     - target: {fileID: 7162986437673965178, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7162986437673965178, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
       propertyPath: m_Resource
       value: 
       objectReference: {fileID: 8300000, guid: 69304cbdc46e8714f9d61997320d1e53, type: 3}
+    - target: {fileID: 7162986437673965178, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7162986437673965178, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8038616691124403285, guid: 1d18a4a3ed40c814481ff6f793a72f37, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -236,15 +248,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -73.94999
+      value: -64.839935
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.1923442
+      value: -3.965409
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -107.96001
+      value: -116.965996
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -342,7 +354,7 @@ MonoBehaviour:
     Stars: 0
   ProjectileSpeed: 20
   DirectDamage:
-    BaseValue: 10
+    BaseValue: 100
     AddPerUpgrade: 10
     Upgrades: 0
     MaxUpgrades: 3
@@ -422,6 +434,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
   fireAudioSpeed: 1
   delay: 0
+  useLocalVolumes: 1
+  localFireVolume: 0.1
+  localIdleVolume: 0.05
 --- !u!4 &8898359535013424584 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 32635b5f1f2e947468d024b8992e33e6, type: 3}
