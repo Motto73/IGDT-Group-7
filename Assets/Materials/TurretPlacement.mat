@@ -52,7 +52,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Alpha: 0.241
-    - _GridSize: 2
+    - _GridSize: 0.5
     - _GridThickness: 0.05
     - _QueueControl: 0
     - _QueueOffset: 0

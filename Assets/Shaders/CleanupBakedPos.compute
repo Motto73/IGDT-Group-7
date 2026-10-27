@@ -12,7 +12,7 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     if (id.x >= width || id.y >= height)
         return;
     
-    uint y = height - id.y;
+    uint y = height - 1 - id.y;
     
     float4 col = Positions[uint2(id.x, y)];
 

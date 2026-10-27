@@ -11,6 +11,9 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private RectTransform GUIHolder;
     [SerializeField] private int selectedSlot = 1;
     [SerializeField] private Turret test;
+    public GameObject PlacementCube;
+    [SerializeField] private Material goodMaterial;
+    [SerializeField] private Material badMaterial;
 
     private void Awake()
     {
@@ -38,6 +41,14 @@ public class PlayerInventory : MonoBehaviour
             if(slot != null && !slot.IsEmpty() && slot.Item != null && slot.Item.ItemType == InventoryItemType.Turret)
             {
                 show = true;
+                if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit0, 10, LayerMask.GetMask("TurretPlacement", "Default")))
+                {
+                    PlacementCube.transform.position = hit0.point;
+                    if (hit0.collider.gameObject.layer != 9)
+                        PlacementCube.GetComponent<Renderer>().material = badMaterial;
+                    else PlacementCube.GetComponent<Renderer>().material = goodMaterial;
+                }
+                //Yes, we do make 2 raycasts. This is cus I want to make sure it only places on correct spot
                 if (Mouse.current.leftButton.wasPressedThisFrame && !GameManager.Singleton.LocalPlayer.IsDisabled)
                 {
                     if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit, 10, LayerMask.GetMask("TurretPlacement")))
@@ -49,6 +60,8 @@ public class PlayerInventory : MonoBehaviour
         }
         if (GameManager.Singleton.ShowPlacements != show)
             GameManager.Singleton.ShowTurretPlacements(show);
+        if(PlacementCube.activeSelf != show)
+            PlacementCube.SetActive(show);
     }
 
     private void SelectSlot()

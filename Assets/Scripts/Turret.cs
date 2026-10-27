@@ -38,7 +38,7 @@ public class Turret : MonoBehaviour
 
     public virtual void FixedUpdate()
     {
-        if (GameManager.Singleton != null)
+        if (GameManager.Singleton != null && !GameManager.Singleton.HasGameEnded)
         {
             _timer += Time.fixedDeltaTime;
             PhysicsEnemy target = GetTarget();

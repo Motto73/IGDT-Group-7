@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] public int WaveCounter = 0;
     [SerializeField] private bool HasGameStarted = false;
-    [SerializeField] private bool HasGameEnded = false;
+    [SerializeField] public bool HasGameEnded = false;
     private List<Wave> Waves = new List<Wave>();
     [SerializeField] private int CurrentCash = 0;
     [SerializeField] private GameObject EndScreen;
@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
     public bool ShowPlacements;
     [Header("Settings")]
     [SerializeField] private float WaveInterval = 5;
+    [SerializeField] private float spawnInterval = 0.5f;
     private float waveTimer = 0;
     public PlayerController LocalPlayer;
     public PlayerInventory Inventory;
@@ -146,6 +147,11 @@ public class GameManager : MonoBehaviour
         return Waves[WaveCounter];
     }
 
+    public float GetSpawnInterval()
+    {
+        return spawnInterval;
+    }
+
     [System.Serializable]
     public class Wave
     {
@@ -161,7 +167,6 @@ public class GameManager : MonoBehaviour
 
         public int counter = 0;
         private float timer = 0;
-        private float spawnInterval = 0.5f;
 
         public Wave(string name, int enemyCount, Vector3 pos)
         {
@@ -180,7 +185,7 @@ public class GameManager : MonoBehaviour
             if (!SpawningFinished)
             {
                 timer += dt;
-                if(timer >= spawnInterval)
+                if(timer >= Singleton.GetSpawnInterval())
                 {
                     SpawnNext();
                     timer = 0;

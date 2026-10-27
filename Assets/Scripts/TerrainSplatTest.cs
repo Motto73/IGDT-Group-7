@@ -70,6 +70,10 @@ public class TerrainSplatTest : MonoBehaviour
         };
         rt_Damage.Create();
 
+        //MAke absolutely sure they are clear before use
+        ClearRenderTexture(rt_Positions);
+        ClearRenderTexture(rt_LUT);
+
         //Next, bake world positions into the created texture
         //This takes every pixel on the texture, checks where it is in the world, and saves that XYZ into RGB channel
         var cmd = new CommandBuffer();
@@ -141,11 +145,15 @@ public class TerrainSplatTest : MonoBehaviour
 
     public void ApplyParticles()
     {
-        var bl = new Vector4[particleHits.Count];
-        for (int i = 0; i < particleHits.Count; i++)
+        //TODO!! Error that causes the entire goddamn map to be covered
+        //return;
+        var min = Math.Min(particleHits.Count, 32);
+        var bl = new Vector4[min];
+        for (int i = 0; i < min; i++)
         {
             bl[i] = new Vector4(particleHits[i].x, particleHits[i].y, particleHits[i].z, .2f);
         }
+
 
         int kernel = BleederCompute.FindKernel("CSMain");
 
@@ -219,6 +227,16 @@ public class TerrainSplatTest : MonoBehaviour
         return null;
     }
 
+    void ClearRenderTexture(RenderTexture rt)
+    {
+        RenderTexture previous = RenderTexture.active;
+
+        RenderTexture.active = rt;
+        GL.Clear(false, true, Color.clear);
+
+        RenderTexture.active = previous;
+    }
+
     private class Bleeder
     {
         public Vector3 Position;
@@ -248,7 +266,7 @@ public class TerrainSplatTest : MonoBehaviour
 
         public float GetSize()
         {
-            return Math.Clamp(Mathf.Lerp(StartSize, EndSize, Mathf.Clamp01(Timer / Duration)), 0, 20);
+            return Math.Clamp(Mathf.Lerp(StartSize, EndSize, Mathf.Clamp01(Timer / Duration)), 0, 10);
         }
     }
     public enum SplatType
