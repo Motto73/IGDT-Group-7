@@ -571,7 +571,7 @@ MonoBehaviour:
   - {fileID: 1538290618}
   ShowPlacements: 0
   WaveInterval: 1
-  spawnInterval: 0.1
+  spawnInterval: 0.5
   LocalPlayer: {fileID: 0}
   Inventory: {fileID: 0}
   HUD: {fileID: 0}
@@ -6878,6 +6878,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1356480328369551641, guid: eb271e42cb20801449442e8eb170307b, type: 3}
+      propertyPath: DirectDamage.BaseValue
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8085793626902181746, guid: eb271e42cb20801449442e8eb170307b, type: 3}
       propertyPath: m_Name
       value: Turret_Sawblade
@@ -7783,9 +7787,33 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1653325309}
     m_Modifications:
+    - target: {fileID: 23355094117035037, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 23355094117035037, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522424657244406639, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522424657244406639, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 522424657244406639, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1544371036684110517, guid: 53f41492e0717f34f98381da19602f83, type: 3}
       propertyPath: m_Name
       value: BasicShopMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 1544371036684110517, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3036268661836962812, guid: 53f41492e0717f34f98381da19602f83, type: 3}
       propertyPath: m_Pivot.x
@@ -7865,6 +7893,26 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3036268661836962812, guid: 53f41492e0717f34f98381da19602f83, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102742649123741431, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5102742649123741431, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5336499281291626964, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5336499281291626964, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5336499281291626964, guid: 53f41492e0717f34f98381da19602f83, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -18063,6 +18111,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Turret_WitchPot
       objectReference: {fileID: 0}
+    - target: {fileID: 5369153427198933400, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18084,5 +18136,5 @@ SceneRoots:
   - {fileID: 8164375294566099559}
   - {fileID: 885816831}
   - {fileID: 720910883}
-  - {fileID: 5753192357830539715}
   - {fileID: 349536100}
+  - {fileID: 5753192357830539715}
