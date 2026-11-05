@@ -97,7 +97,7 @@ public class Turret : MonoBehaviour
         var finalpos = _target.Physicsbody.transform.position + _target.Physicsbody.linearVelocity * (distance / ProjectileSpeed);
         p.transform.LookAt(finalpos);
         p.transform.parent = GameManager.Singleton.transform;
-        p.SetStats(ProjectileSpeed, DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects, _target, this, _target.Physicsbody.transform.position);
+        p.SetStats(ProjectileSpeed, DirectDamage.GetValue(), (int)PierceCount.GetValue(), Effects, _target, this, finalpos);
         p.SetDirection(finalpos - FirePosition.position);
         _projectiles.Add(p);
     }
