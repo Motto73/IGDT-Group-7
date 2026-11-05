@@ -582,6 +582,8 @@ GameObject:
   - component: {fileID: 1529672993410912187}
   - component: {fileID: 7695518706021412637}
   - component: {fileID: 6111606365504646509}
+  - component: {fileID: 5011174064565146851}
+  - component: {fileID: 5649613144403660566}
   m_Layer: 0
   m_Name: Turret_Cannon
   m_TagString: Untagged
@@ -640,8 +642,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  TurretName: Default
-  TurretSprite: {fileID: 0}
+  TurretName: Dynamite Cannon
+  TurretSprite: {fileID: -7235053643175130654, guid: 6852fff472f8a6a488a86b9ac12edf30, type: 3}
   EngageRange:
     BaseValue: 25
     AddPerUpgrade: 5
@@ -676,7 +678,7 @@ MonoBehaviour:
     PriceIncrease: 100
     Stars: 0
   Effects: []
-  ProjectileTemplate: {fileID: -4584585150716019790, guid: 8d9905ffac10251408247fe9bd9545f2, type: 3}
+  ProjectileTemplate: {fileID: 8707592876789449242, guid: f60b5f443a9a90c4d97a042de27d9174, type: 3}
   Targeting: 0
   FirePosition: {fileID: 7813840025365659508}
   AnimatorRef: {fileID: 6111606365504646509}
@@ -704,6 +706,39 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &5011174064565146851
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6551323720634583390}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1.0175424, z: 1.4610977}
+  m_Center: {x: 0, y: 0.48618603, z: 0.042476654}
+--- !u!114 &5649613144403660566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6551323720634583390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67e3b2b864ce114480bfd9255fb0ed0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
 --- !u!1 &6604302857836161182
 GameObject:
   m_ObjectHideFlags: 0

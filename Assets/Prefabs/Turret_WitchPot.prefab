@@ -211,7 +211,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -76.31, y: -3.52, z: -128.16}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.73333174, y: 0.73333174, z: 0.73333174}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 263490393152574783}
@@ -236,7 +236,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   TurretName: Witch Pot
-  TurretSprite: {fileID: 0}
+  TurretSprite: {fileID: -785344470210610069, guid: f4ee2a490bc96ba45bff1ea15e145d7f, type: 3}
   EngageRange:
     BaseValue: 12
     AddPerUpgrade: 4

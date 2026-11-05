@@ -447,7 +447,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   TurretName: Tetanus Shot
-  TurretSprite: {fileID: 267134421044816216, guid: 2242f11da3be096478afb984906d3ec6, type: 3}
+  TurretSprite: {fileID: -2197086742130212221, guid: a8d9aeb695d8cca419ffad5950a38706, type: 3}
   EngageRange:
     BaseValue: 25
     AddPerUpgrade: 5

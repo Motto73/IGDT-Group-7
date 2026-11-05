@@ -107,6 +107,14 @@ public class Turret : MonoBehaviour
         _projectiles.Add(p);
     }
 
+    public void ClearProjectiles()
+    {
+        foreach(var p in _projectiles)
+        {
+            Destroy(p.gameObject);
+        }
+        _projectiles.Clear();
+    }
 
     private PhysicsEnemy GetTarget()
     {

@@ -343,7 +343,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   TurretName: Sawblade
-  TurretSprite: {fileID: 0}
+  TurretSprite: {fileID: 1486088368077471977, guid: 6f051e53e6877a64b8d47aeb5bd08c40, type: 3}
   EngageRange:
     BaseValue: 25
     AddPerUpgrade: 5

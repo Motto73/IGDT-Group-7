@@ -172,6 +172,8 @@ public class PlayerInventory : MonoBehaviour
             Item = new InventoryItem();
             Item.Content = t.gameObject;
             Item.ItemType = InventoryItemType.Turret;
+            //Also! Delete any existing projectile for safety
+            t.ClearProjectiles();
             //For now, just disable the turret
             t.gameObject.SetActive(false);
             SlotGUI.SetStuff(SlotIndex, t.TurretName);

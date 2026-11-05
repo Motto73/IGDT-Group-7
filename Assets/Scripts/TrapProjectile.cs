@@ -72,5 +72,6 @@ public class TrapProjectile : Projectile
         t.Damage = Damage;
         t.transform.position = hit.point;
         t.transform.SetParent(GameManager.Singleton.transform);
+        test.ApplySplat(TerrainSplatTest.SplatType.Poison, hit.point, 1);
     }
 }

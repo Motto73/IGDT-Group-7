@@ -581,6 +581,8 @@ GameObject:
   - component: {fileID: 2041157034271825846}
   - component: {fileID: 6999409402418164613}
   - component: {fileID: 6761928509507839044}
+  - component: {fileID: 3521131291111213433}
+  - component: {fileID: 209814665827765230}
   m_Layer: 0
   m_Name: Turret_Wizard
   m_TagString: Untagged
@@ -637,8 +639,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
-  TurretName: Default
-  TurretSprite: {fileID: 0}
+  TurretName: Wizard
+  TurretSprite: {fileID: 6108005619407617002, guid: f593ab685d3877b499506189b59d4b9e, type: 3}
   EngageRange:
     BaseValue: 25
     AddPerUpgrade: 5
@@ -665,15 +667,15 @@ MonoBehaviour:
     PriceIncrease: 100
     Stars: 0
   PierceCount:
-    BaseValue: 0
-    AddPerUpgrade: 1
+    BaseValue: 4
+    AddPerUpgrade: 2
     Upgrades: 0
-    MaxUpgrades: 2
+    MaxUpgrades: 3
     UpgradePrice: 200
     PriceIncrease: 100
     Stars: 0
   Effects: []
-  ProjectileTemplate: {fileID: -4584585150716019790, guid: 8d9905ffac10251408247fe9bd9545f2, type: 3}
+  ProjectileTemplate: {fileID: 3330398785780170128, guid: 3bf4e314926b4c24fa6d469d7609028e, type: 3}
   Targeting: 0
   FirePosition: {fileID: 5911307318086834264}
   AnimatorRef: {fileID: 6761928509507839044}
@@ -701,6 +703,39 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &3521131291111213433
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7520382022660536193}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1.952446, z: 1}
+  m_Center: {x: 0, y: 0.9594784, z: 0}
+--- !u!114 &209814665827765230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7520382022660536193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67e3b2b864ce114480bfd9255fb0ed0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
 --- !u!1 &8239709455841977120
 GameObject:
   m_ObjectHideFlags: 0

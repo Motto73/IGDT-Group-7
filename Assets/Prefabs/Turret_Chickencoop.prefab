@@ -946,7 +946,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   TurretName: Chicken Coop
-  TurretSprite: {fileID: 0}
+  TurretSprite: {fileID: -7233824636687346186, guid: 05fc3fde1ac4cc7468870c16eae7c1b8, type: 3}
   EngageRange:
     BaseValue: 25
     AddPerUpgrade: 5
@@ -1021,6 +1021,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d97502d097e018148956261c648e9ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudio
+  TestFiring: 0
   fireAudioSpeed: 0.9
   delay: 0
   useLocalVolumes: 1
