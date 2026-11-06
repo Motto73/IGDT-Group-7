@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4563591337467663795}
     m_Modifications:
+    - target: {fileID: 531807424810850216, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: ef08cb129b5976b46bafbaab1da4e463, type: 3}
     - target: {fileID: 2105425634298396540, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
       propertyPath: m_Name
       value: EggSound
