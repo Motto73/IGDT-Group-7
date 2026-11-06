@@ -9,14 +9,18 @@ using System.Linq;
 /// </summary>
 public class PhysicsEnemy : MonoBehaviour
 {
+    [Header("Physics settings")]
     [SerializeField] private float MoveSpeed = 1;
     [SerializeField] private float AnimMultiplierSpeed = 1;
     [SerializeField] private float CurrentSpeed;
     [SerializeField] private float RotateSpeed = 90;
     [SerializeField] private float PullStrength = 10;
+    [Header("Stats settings")]
     public float MaxHealth = 100;
     public float CurrentHealth = 100;
     [SerializeField] private int DropsCash = 10;
+    public EnemyClass EnemyType = 0;
+    [Header("References & public stuff")]
     public PathnodesVisualizer Nodes;
     public bool Finished = false;
     public bool IsDead;
@@ -336,5 +340,15 @@ public class PhysicsEnemy : MonoBehaviour
         Poison,
         Slow,
         Bleed
+    }
+
+    public enum EnemyClass
+    {
+        Fast,
+        Medium,
+        Big,
+        Trojan,
+        Boss0,
+        Boss1
     }
 }

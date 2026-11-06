@@ -327,6 +327,7 @@ MonoBehaviour:
   MaxHealth: 100
   CurrentHealth: 100
   DropsCash: 10
+  EnemyType: 2
   Nodes: {fileID: 0}
   Finished: 0
   IsDead: 0
