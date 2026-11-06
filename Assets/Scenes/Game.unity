@@ -555,7 +555,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Path: {fileID: 1759928401}
   cake: {fileID: 575643400}
-  PEnemy: {fileID: 3821789220233479579, guid: 3ac06d2fb61578944a34d3e368f0d34b, type: 3}
+  PEnemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
+  e_Small: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}
+  e_Medium: {fileID: 940528534650485334, guid: d2dca8477f4898f4080b115c8dc38ca8, type: 3}
+  e_Big: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
   EnemyCounter: 0
   WaveCounter: 0
   HasGameStarted: 1

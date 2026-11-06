@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -11,7 +13,11 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private PathnodesVisualizer Path;
     [SerializeField] private Cake cake;
+    [Header("Enemies")]
     [SerializeField] private PhysicsEnemy PEnemy;
+    [SerializeField] private PhysicsEnemy e_Small;
+    [SerializeField] private PhysicsEnemy e_Medium;
+    [SerializeField] private PhysicsEnemy e_Big;
     [SerializeField] private int EnemyCounter = 0;
 
     [SerializeField] public int WaveCounter = 0;
@@ -41,11 +47,20 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        AddWave("First", 1);
-        AddWave("Second", 40);
-        AddWave("Third", 80);
-        AddWave("Fourth", 200);
-        AddWave("Fifrth", 1000);
+        //TODO -- a better way to create waves
+        var wave0 = new Wave("First", Path.GetNodes()[0]);
+        wave0.AddGroup(e_Big, 3);
+        wave0.AddGroup(e_Small, 3);
+        wave0.AddGroup(e_Medium, 3);
+        Addwave(wave0);
+
+        var wave1= new Wave("First", Path.GetNodes()[0]);
+        wave1.AddGroup(e_Medium, 10);
+        wave1.AddGroup(e_Small, 5);
+        wave1.AddGroup(e_Big, 10);
+        wave1.AddGroup(e_Small, 25);
+        Addwave(wave1);
+
         ShowTurretPlacements(false);
     }
 
@@ -82,9 +97,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void AddWave(string name, int enemies)
+    void Addwave(Wave wav)
     {
-        Waves.Add(new Wave(name, enemies, Path.GetNodes()[0]));
+        Waves.Add(wav);
     }
 
     public void AddCash(int amount)
@@ -167,8 +182,9 @@ public class GameManager : MonoBehaviour
 
         public int counter = 0;
         private float timer = 0;
+        private List<PhysicsEnemy> spawnOrder = new List<PhysicsEnemy>();
 
-        public Wave(string name, int enemyCount, Vector3 pos)
+        public Wave(string name, Vector3 pos)
         {
             DebugName = name;
             ID = runningID;
@@ -176,7 +192,6 @@ public class GameManager : MonoBehaviour
             IsFinished = false;
             IsStarted = false;
             SpawningFinished = false;
-            EnemyCount = enemyCount;
             SpawnPos = pos;
         }
 
@@ -223,13 +238,20 @@ public class GameManager : MonoBehaviour
 
         void SpawnNext()
         {
-            var enemy = Instantiate(Singleton.PEnemy, Singleton.transform);
+            var enemy = Instantiate(spawnOrder[counter], Singleton.transform);
             enemy.transform.position = Singleton.Path.GetNodes()[0];
             enemy.Nodes = Singleton.Path;
             Enemies.Add(enemy);
             counter++;
             if (counter >= EnemyCount)
                 SpawningFinished = true;
+        }
+
+        public void AddGroup(PhysicsEnemy enemyType, int count)
+        {
+            EnemyCount += count;
+            //Ya this is probably ass
+            spawnOrder.AddRange(Enumerable.Repeat(enemyType, count));
         }
     }
 

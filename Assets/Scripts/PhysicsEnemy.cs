@@ -19,7 +19,6 @@ public class PhysicsEnemy : MonoBehaviour
     public float MaxHealth = 100;
     public float CurrentHealth = 100;
     [SerializeField] private int DropsCash = 10;
-    public EnemyClass EnemyType = 0;
     [Header("References & public stuff")]
     public PathnodesVisualizer Nodes;
     public bool Finished = false;
@@ -77,6 +76,15 @@ public class PhysicsEnemy : MonoBehaviour
     void Update()
     {
         if (Finished || IsDead) return;
+        if(nodes == null)
+        {
+            var n = GameManager.Singleton.GetNodes();
+            if(n != null)
+            {
+                nodes = n;
+                currentNode = GetClosestNode();
+            }
+        }
 
         //Update damage flash and debuff overlays
         ApplyVisuals();
@@ -161,6 +169,22 @@ public class PhysicsEnemy : MonoBehaviour
         //TODO Diabetus
         //Kill();
         animator.SetTrigger("Eat");
+    }
+
+    int GetClosestNode()
+    {
+        float dist = 1000;
+        int node = 0;
+        for(int i = 0; i < nodes.Length; i++)
+        {
+            var d = Vector3.Distance(Physicsbody.transform.position, nodes[i]);
+            if (d < dist)
+            {
+                node = i;
+                dist = d;
+            }
+        }
+        return node;
     }
 
     public void Eated()
@@ -340,15 +364,5 @@ public class PhysicsEnemy : MonoBehaviour
         Poison,
         Slow,
         Bleed
-    }
-
-    public enum EnemyClass
-    {
-        Fast,
-        Medium,
-        Big,
-        Trojan,
-        Boss0,
-        Boss1
     }
 }

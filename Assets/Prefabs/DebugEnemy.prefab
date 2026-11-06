@@ -283,7 +283,7 @@ GameObject:
   - component: {fileID: 4686055330741735942}
   - component: {fileID: 3821789220233479579}
   m_Layer: 7
-  m_Name: AnimatedEnemy
+  m_Name: DebugEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
