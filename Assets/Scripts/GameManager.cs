@@ -11,7 +11,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Singleton;
 
-    [SerializeField] private PathnodesVisualizer Path;
+    private PathnodesVisualizer ActivePath;
+    [SerializeField] private PathnodesVisualizer[] Paths;
+    [SerializeField] private int CurrentPath = 0;
     [SerializeField] private Cake cake;
     [Header("Enemies")]
     [SerializeField] private PhysicsEnemy PEnemy;
@@ -47,14 +49,16 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        SetPath(0);
+
         //TODO -- a better way to create waves
-        var wave0 = new Wave("First", Path.GetNodes()[0]);
+        var wave0 = new Wave("First");
         wave0.AddGroup(e_Big, 3);
         wave0.AddGroup(e_Small, 3);
         wave0.AddGroup(e_Medium, 3);
         Addwave(wave0);
 
-        var wave1= new Wave("First", Path.GetNodes()[0]);
+        var wave1= new Wave("First");
         wave1.AddGroup(e_Medium, 10);
         wave1.AddGroup(e_Small, 5);
         wave1.AddGroup(e_Big, 10);
@@ -94,6 +98,20 @@ public class GameManager : MonoBehaviour
                 waveAnnouncer.text = $"Next wave in {(int)(WaveInterval - waveTimer)} seconds...";
                 waveTimer += Time.deltaTime;
             }
+        }
+    }
+
+
+    public void SetPath(int num)
+    {
+        if(num >= 0 && num < Paths.Length)
+        {
+            CurrentPath = num;
+            ActivePath = Paths[num];
+            //TODO separate method to set path and to complete side objectives.
+            //TODO make the objective roll down the path and kill all remaining mobs on it
+            //TODO announce that spawn moved
+            //TODO maybe custom pathfind for bosses so they cant be killed this way
         }
     }
 
@@ -154,7 +172,7 @@ public class GameManager : MonoBehaviour
 
     public Vector3[] GetNodes()
     {
-        return Path.GetNodes();
+        return ActivePath.GetNodes();
     }
 
     public Wave GetWave()
@@ -178,13 +196,12 @@ public class GameManager : MonoBehaviour
         public bool IsStarted;
         public int EnemyCount;
         public List<PhysicsEnemy> Enemies = new List<PhysicsEnemy>();
-        public Vector3 SpawnPos;
 
         public int counter = 0;
         private float timer = 0;
         private List<PhysicsEnemy> spawnOrder = new List<PhysicsEnemy>();
 
-        public Wave(string name, Vector3 pos)
+        public Wave(string name)
         {
             DebugName = name;
             ID = runningID;
@@ -192,7 +209,6 @@ public class GameManager : MonoBehaviour
             IsFinished = false;
             IsStarted = false;
             SpawningFinished = false;
-            SpawnPos = pos;
         }
 
         public void Update(float dt)
@@ -239,8 +255,9 @@ public class GameManager : MonoBehaviour
         void SpawnNext()
         {
             var enemy = Instantiate(spawnOrder[counter], Singleton.transform);
-            enemy.transform.position = Singleton.Path.GetNodes()[0];
-            enemy.Nodes = Singleton.Path;
+            enemy.transform.position = Singleton.ActivePath.GetNodes()[0];
+            //Save current nodes, so even if path changes they just stay on their doomed lane
+            enemy.Nodes = Singleton.ActivePath;
             Enemies.Add(enemy);
             counter++;
             if (counter >= EnemyCount)
