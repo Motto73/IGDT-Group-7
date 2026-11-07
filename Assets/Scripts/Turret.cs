@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 
 /// <summary>
@@ -233,14 +234,40 @@ public class Turret : MonoBehaviour
         return null;
     }
 
+    //bool HasLineOfSight(PhysicsEnemy enemy)
+    //{
+    //    var dir = enemy.Physicsbody.transform.position - FirePosition.transform.position;
+    //    if(Physics.Raycast(FirePosition.position, dir, out RaycastHit hit,  dir.magnitude + 1))
+    //    {
+    //        var pe = hit.collider.gameObject.GetComponentInParent<PhysicsEnemy>();
+    //        if (pe && pe == enemy)
+    //            return true;
+    //    }
+    //    return false;
+    //}
+
     bool HasLineOfSight(PhysicsEnemy enemy)
     {
         var dir = enemy.Physicsbody.transform.position - FirePosition.transform.position;
-        if(Physics.Raycast(FirePosition.position, dir, out RaycastHit hit,  dir.magnitude + 1))
+        var hits = Physics.RaycastAll(FirePosition.position, dir, dir.magnitude + 1);
+        foreach(var hit in hits.OrderBy(h => h.distance))
         {
+            //If we hit an enemy, and it is this enemy, return true
             var pe = hit.collider.gameObject.GetComponentInParent<PhysicsEnemy>();
-            if (pe && pe == enemy)
-                return true;
+            if (pe)
+            {
+                if (pe == enemy)
+                    return true;
+                //Not this specific enemy, return false
+                else return false;
+            }
+            //Ignore triggers if they aren't enemies
+            else if (hit.collider.isTrigger)
+            {
+                continue;
+            }
+            //Hit something solid, no line of sight!
+            else return false;
         }
         return false;
     }

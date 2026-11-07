@@ -676,7 +676,7 @@ MonoBehaviour:
     Stars: 0
   Effects: []
   ProjectileTemplate: {fileID: 3330398785780170128, guid: 3bf4e314926b4c24fa6d469d7609028e, type: 3}
-  Targeting: 0
+  Targeting: 4
   FirePosition: {fileID: 5911307318086834264}
   AnimatorRef: {fileID: 6761928509507839044}
   FireClip: {fileID: 7400000, guid: 18fc88ea7f0607e41a96f22573cd2879, type: 2}
