@@ -21,7 +21,9 @@ public class Projectile : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Movement();
+        if (!GameManager.Singleton.HasGameEnded)
+            Movement();
+        else gameObject.SetActive(false);
     }
 
     public virtual void Movement()

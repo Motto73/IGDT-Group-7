@@ -252,7 +252,7 @@ public class PhysicsEnemy : MonoBehaviour
         if (!IsDead)
         {
             Bleed(true);
-            Instantiate(GibPrefab).transform.position = Physicsbody.transform.position;
+            Instantiate(GibPrefab, GameManager.Singleton.transform).transform.position = Physicsbody.transform.position;
             IsDead = true;
             Destroy(gameObject);
             GameManager.Singleton.AddCash(DropsCash);
