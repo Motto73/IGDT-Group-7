@@ -1129,16 +1129,16 @@ MonoBehaviour:
   TurretName: Ballista
   TurretSprite: {fileID: 0}
   EngageRange:
-    BaseValue: 25
-    AddPerUpgrade: 5
+    BaseValue: 40
+    AddPerUpgrade: 10
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
     PriceIncrease: 100
     Stars: 0
-  ProjectileSpeed: 50
+  ProjectileSpeed: 65
   DirectDamage:
-    BaseValue: 10
+    BaseValue: 40
     AddPerUpgrade: 10
     Upgrades: 0
     MaxUpgrades: 3
@@ -1146,7 +1146,7 @@ MonoBehaviour:
     PriceIncrease: 100
     Stars: 0
   FireRate:
-    BaseValue: 1
+    BaseValue: 0.5
     AddPerUpgrade: 0.5
     Upgrades: 0
     MaxUpgrades: 3
@@ -1166,7 +1166,7 @@ MonoBehaviour:
   Targeting: 3
   FirePosition: {fileID: 6214994636285128095}
   AnimatorRef: {fileID: 6096877274292803074}
-  FireClip: {fileID: 7400000, guid: 4c84f13c845422b43a7a65f40af8ad88, type: 2}
+  FireClip: {fileID: 7400000, guid: 52c25f6f1d57b714a919ac4e46a2195c, type: 2}
   fired: 0
 --- !u!114 &630621552496969047
 MonoBehaviour:

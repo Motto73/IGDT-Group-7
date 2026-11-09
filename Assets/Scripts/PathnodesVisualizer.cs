@@ -7,6 +7,9 @@ using UnityEngine;
 [ExecuteAlways]
 public class PathnodesVisualizer : MonoBehaviour
 {
+    public GameObject Objective;
+    public bool IsFinal;
+
     public Vector3[] GetNodes()
     {
         var children = GetComponentsInChildren<Transform>();
