@@ -34,6 +34,8 @@ public class SoundManager : MonoBehaviour
     public static float exitVolume = 0.1f;
     public static float gunVolume = 0.2f;
 
+    
+
     /// <summary>
     /// Set to 'true' to play sound
     /// </summary>
@@ -129,27 +131,32 @@ public class SoundManager : MonoBehaviour
             state = State.Empty;
         }
     }
-    public static void PlayEffect(AudioClip clip, Vector3 location, float volume = 1)
+    public static void PlayEffect(AudioClip clip, Vector3 location, float volume = 1, float pitch = 1, float spatBlend = 1, float minDist = 1f, float maxDist = 10f)
     {
-        if (Singleton.transform.childCount >= 15)
+        if (Singleton.transform.childCount >= 50)
         {
             return;
         }
 
         GameObject obj = new GameObject(clip.name);
         obj.AddComponent<AudioSource>();
+        
+        obj.transform.position = location;
         obj.transform.parent = Singleton.transform;
         
 
-        obj.transform.position = location;
         AudioSource audioSource = obj.GetComponent<AudioSource>();
 
         if (volume == 0)
         {
             volume = 1;
         }
+        
         audioSource.volume = volume;
-        audioSource.spatialBlend = 1.0f;
+        audioSource.spatialBlend = spatBlend;
+        audioSource.pitch = pitch;
+        
+
         audioSource.outputAudioMixerGroup = Singleton.projectileGroup;
         
         audioSource.PlayOneShot(clip, volume);

@@ -5010,4 +5010,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayAudioOnDestroy
   _audioClip: {fileID: 8300000, guid: 3532290a04b7fcf4d90fda1dfb91ba34, type: 3}
+  customValues: 1
   volume: 0.5
+  pitch: 1
+  spatBlend: 1
+  minDist: 1
+  maxDist: 10
