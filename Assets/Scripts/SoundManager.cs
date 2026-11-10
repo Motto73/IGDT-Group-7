@@ -6,8 +6,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 
-[ExecuteInEditMode]
+//[ExecuteInEditMode]
 public class SoundManager : MonoBehaviour
 {
     enum State
@@ -16,6 +17,9 @@ public class SoundManager : MonoBehaviour
         Waiting,
         Empty
     }
+
+    public static SoundManager Singleton { get; private set; }
+
     State state;
     private AudioSource audioSource;
     [SerializeField] private AudioClip coinSound;
@@ -39,17 +43,34 @@ public class SoundManager : MonoBehaviour
     /// Use "coin", "button", or "interact" to play those sounds
     /// </summary>
     public static string soundName = "";
-    
-    
+
+
 
     //private bool testSounds = false;
-    
+    public AudioMixer audioMixer;
+    private AudioMixerGroup projectileGroup;
+
+
+    private void Awake()
+    {
+        if (Singleton == null)
+        {
+            Singleton = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
         audioSource.spatialBlend = 0;
         audioSource.playOnAwake = false;
+
+        projectileGroup = audioMixer.FindMatchingGroups("Projectiles")[0];
 
     }
    
@@ -107,6 +128,34 @@ public class SoundManager : MonoBehaviour
         {
             state = State.Empty;
         }
+    }
+    public static void PlayEffect(AudioClip clip, Vector3 location, float volume = 1)
+    {
+        if (Singleton.transform.childCount >= 15)
+        {
+            return;
+        }
+
+        GameObject obj = new GameObject(clip.name);
+        obj.AddComponent<AudioSource>();
+        obj.transform.parent = Singleton.transform;
+        
+
+        obj.transform.position = location;
+        AudioSource audioSource = obj.GetComponent<AudioSource>();
+
+        if (volume == 0)
+        {
+            volume = 1;
+        }
+        audioSource.volume = volume;
+        audioSource.spatialBlend = 1.0f;
+        audioSource.outputAudioMixerGroup = Singleton.projectileGroup;
+        
+        audioSource.PlayOneShot(clip, volume);
+        Destroy(obj, clip.length);
+        
+        
     }
 
     // Update is called once per frame

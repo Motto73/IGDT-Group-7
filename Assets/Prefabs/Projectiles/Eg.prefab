@@ -1,71 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &3213428255191230337
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 4563591337467663795}
-    m_Modifications:
-    - target: {fileID: 531807424810850216, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_Resource
-      value: 
-      objectReference: {fileID: 8300000, guid: ef08cb129b5976b46bafbaab1da4e463, type: 3}
-    - target: {fileID: 2105425634298396540, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_Name
-      value: EggSound
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
---- !u!4 &8139037555964107058 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6659636857848839859, guid: 6d7c4569982c7db448de421452c43dfe, type: 3}
-  m_PrefabInstance: {fileID: 3213428255191230337}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4098164992609759832
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -124,14 +58,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1832c01cb22e5e84b8f2b974d8a39b7a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8139037555964107058}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1832c01cb22e5e84b8f2b974d8a39b7a, type: 3}
       insertIndex: -1
       addedObject: {fileID: -6191297486291740356}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1832c01cb22e5e84b8f2b974d8a39b7a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5741526203490511773}
   m_SourcePrefab: {fileID: 100100000, guid: 1832c01cb22e5e84b8f2b974d8a39b7a, type: 3}
 --- !u!1 &3755705809019801353 stripped
 GameObject:
@@ -163,8 +97,16 @@ MonoBehaviour:
   Owner: {fileID: 0}
   explosionRadius: 2
   explosionVFX: {fileID: 8135280853393628771, guid: 6a3c3e313b2ec5e45a303c89b77a37fd, type: 3}
---- !u!4 &4563591337467663795 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1832c01cb22e5e84b8f2b974d8a39b7a, type: 3}
-  m_PrefabInstance: {fileID: 4098164992609759832}
+--- !u!114 &5741526203490511773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3755705809019801353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8ff6c37da345d6478e3ab0f0fa34ec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayAudioOnDestroy
+  _audioClip: {fileID: 8300000, guid: 309484836eacadd44b87b5c16d8412c8, type: 3}
