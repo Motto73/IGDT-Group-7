@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(BoxCollider))]
 public class Interactable : MonoBehaviour
 {
     private PhysicsEnemy physicsEnemyScript;
@@ -9,7 +10,16 @@ public class Interactable : MonoBehaviour
     
     private Turret turretScript;
 
+    private BoxCollider box;
     
+
+    private void Awake()
+    {
+        box = GetComponent<BoxCollider>();
+        box.isTrigger = true;
+        
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

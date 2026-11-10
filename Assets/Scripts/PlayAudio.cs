@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System;
 
 
 //[ExecuteInEditMode]
@@ -35,35 +36,59 @@ public class PlayAudio : MonoBehaviour
     {
         animator = GetComponent<Animator>();
 
-        idleSource = transform.Find("IdleSound").gameObject.GetComponent<AudioSource>();
+        try
+        {
+            idleSource = transform.Find("IdleSound").gameObject.GetComponent<AudioSource>();
+
+        }
+        catch (NullReferenceException)
+        {
+
+        }
+
         if (idleSource != null)
         {
             idleSource.volume = idleVolume;
             idleSource.playOnAwake = true;
             idleSource.loop = true;
+
+            if (useLocalVolumes)
+            {
+                idleSource.volume = localIdleVolume;
+            }
+            else
+            {
+                idleSource.volume = idleVolume;
+            }
         }
         
+        try
+        {
+            fireSource = transform.Find("FireSound").gameObject.GetComponent<AudioSource>();
 
-        fireSource = transform.Find("FireSound").gameObject.GetComponent<AudioSource>();
+        }
+        catch (NullReferenceException)
+        {
+
+        }
         if (fireSource != null)
         {
             fireAudio = fireSource.clip;
             fireSource.pitch = fireAudioSpeed;
             fireSource.playOnAwake = false;
-            
+
+            if (useLocalVolumes)
+            {
+                fireSource.volume = localFireVolume;
+            }
+            else
+            {
+                fireSource.volume = fireVolume;
+            }
+
         }
 
-        if (useLocalVolumes)
-        {
-            fireSource.volume = localFireVolume;
-            idleSource.volume = localIdleVolume;
-        }
-        else
-        {
-            
-            fireSource.volume = fireVolume;
-            idleSource.volume = idleVolume;
-        }
+        
 
 
     }

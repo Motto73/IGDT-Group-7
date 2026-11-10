@@ -43,6 +43,7 @@ public class InteractionController : MonoBehaviour
 
     private void OnEnable()
     {
+        interactButton = InputSystem.actions.FindAction("Interact");
         interactButton.Enable();
     }
     private void OnDisable()
@@ -57,7 +58,6 @@ public class InteractionController : MonoBehaviour
     }
     void Start()
     {
-        interactButton = InputSystem.actions.FindAction("Interact");
 
         playerController = GetComponent<PlayerController>();
 
