@@ -4200,6 +4200,7 @@ PrefabInstance:
     - target: {fileID: 73381468756381843, guid: 53f41492e0717f34f98381da19602f83, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 248214763577963243, guid: 53f41492e0717f34f98381da19602f83, type: 3}
       propertyPath: m_fontAsset
       value: 
