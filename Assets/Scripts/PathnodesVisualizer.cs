@@ -1,5 +1,9 @@
+using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.LowLevelPhysics2D;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// A simple script to group up nodes and visualize them in editor
@@ -7,8 +11,67 @@ using UnityEngine;
 [ExecuteAlways]
 public class PathnodesVisualizer : MonoBehaviour
 {
+    public PathnodesVisualizer Next;
+    public GameObject RollerPrefab;
     public GameObject Objective;
+    public float ObjectiveHealth = 1000;
     public bool IsFinal;
+
+    private Vector3 scale;
+    private float maxHP;
+
+    private GameObject roller;
+
+    List<PhysicsEnemy> doomed = new List<PhysicsEnemy>();
+    bool killed = false;
+    float doomTimer = 0;
+    bool finished = false;
+
+    private void Start()
+    {
+        maxHP = ObjectiveHealth;
+        scale = transform.localScale;
+    }
+
+    private void FixedUpdate()
+    {
+        if(finished) return;
+
+        if (killed)
+        {
+            doomTimer += Time.fixedDeltaTime;
+            var nodes = GetNodes();
+            foreach(var e  in doomed)
+            {
+                if (e != null && !e.IsDead)
+                {
+                    if (e.GetProgress() > (nodes.Length - 1 - doomTimer))
+                    {
+                        e.Kill();
+                    }
+                }
+            }
+            if (roller)
+            {
+                var index = nodes.Length - 1 - Mathf.CeilToInt(doomTimer);
+                if(index < 0)
+                    index = 0;
+                var n = nodes[index];
+                if(index < nodes.Length - 1)
+                {
+                    var n2 = nodes[index + 1];
+                    var dir = n2 - n;
+                    n += dir * (1f - doomTimer % 1f);
+                }
+                roller.transform.position = n;
+                if (doomTimer > nodes.Length - 1)
+                {
+                    finished = true;
+                    Destroy(roller);
+                }
+            }
+        }
+    }
 
     public Vector3[] GetNodes()
     {
@@ -18,6 +81,7 @@ public class PathnodesVisualizer : MonoBehaviour
             vec[i - 1] = children[i].position;
         return vec;
     }
+
     private void OnDrawGizmos()
     {
         if (Selection.activeGameObject != null && (Selection.activeGameObject == gameObject || Selection.activeGameObject.transform.parent == transform))
@@ -28,6 +92,32 @@ public class PathnodesVisualizer : MonoBehaviour
             {
                 Gizmos.DrawLine(vecs[i], vecs[i + 1]);
             }
+        }
+    }
+
+    public void DealDamage(float dmg)
+    {
+        ObjectiveHealth -= dmg;
+        Objective.transform.localScale = Mathf.InverseLerp(0, maxHP, ObjectiveHealth) * scale;
+    }
+
+    public void Kill()
+    {
+        if(killed) return;
+
+        foreach(var e in GameManager.Singleton.GetEnemies())
+        {
+            if(e.Nodes == this)
+            {
+                //e.Kill();
+                doomed.Add(e);
+            }
+        }
+        killed = true;
+        if (RollerPrefab)
+        {
+            roller = Instantiate(RollerPrefab, GameManager.Singleton.transform);
+            roller.transform.position = Objective.transform.position;
         }
     }
 }
