@@ -11,10 +11,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Singleton;
 
-    private PathnodesVisualizer ActivePath;
-    [SerializeField] private PathnodesVisualizer[] Paths;
-    [SerializeField] private int CurrentPath = 0;
-    [SerializeField] private Cake cake;
+    public PathnodesVisualizer ActivePath;
+
     [Header("Enemies")]
     [SerializeField] private PhysicsEnemy PEnemy;
     [SerializeField] private PhysicsEnemy e_Small;
@@ -49,8 +47,6 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        SetPath(0);
-
         //TODO -- a better way to create waves
         var wave0 = new Wave("First");
         wave0.AddGroup(e_Big, 3);
@@ -102,17 +98,13 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void SetPath(int num)
+    public void SetPath(PathnodesVisualizer viz)
     {
-        if(num >= 0 && num < Paths.Length)
-        {
-            CurrentPath = num;
-            ActivePath = Paths[num];
-            //TODO separate method to set path and to complete side objectives.
-            //TODO make the objective roll down the path and kill all remaining mobs on it
-            //TODO announce that spawn moved
-            //TODO maybe custom pathfind for bosses so they cant be killed this way
-        }
+        ActivePath = viz;
+        //TODO separate method to set path and to complete side objectives.
+        //TODO make the objective roll down the path and kill all remaining mobs on it
+        //TODO announce that spawn moved
+        //TODO maybe custom pathfind for bosses so they cant be killed this way
     }
 
     void Addwave(Wave wav)
@@ -134,9 +126,18 @@ public class GameManager : MonoBehaviour
 
     public void ReachedEnd(PhysicsEnemy enemy)
     {
-        cake.DealDamage(enemy.CurrentHealth);
-        if (cake.HP <= 0)
-            EndGame();
+        var n = enemy.Nodes;
+        n.DealDamage(enemy.CurrentHealth);
+        if(n.ObjectiveHealth <= 0)
+        {
+            if (n.IsFinal)
+                EndGame();
+            else
+            {
+                n.Kill();
+                ActivePath = n.Next;
+            }
+        }
     }
 
     void EndGame()
