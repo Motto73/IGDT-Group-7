@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 2162685183150845005}
   - component: {fileID: 8516729122912306649}
   - component: {fileID: 493845499835396047}
+  - component: {fileID: 5298551263639172316}
   - component: {fileID: 4240605968451010107}
   m_Layer: 0
   m_Name: Boulder
@@ -60,9 +61,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7421331148102067900}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.17240112, y: 0.17241293, z: 0.37273088, w: 0.89533424}
+  m_LocalRotation: {x: 0.4671491, y: -0.59309494, z: 0.006513182, w: -0.6557192}
   m_LocalPosition: {x: 0, y: 1, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1.12, y: 1.12, z: 1.12}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8822740432875859845}
@@ -74,7 +75,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7421331148102067900}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 5689239496259190614, guid: fa425515e6dda2143990355b3ce7be9a, type: 3}
 --- !u!23 &8516729122912306649
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -100,7 +101,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ee71408f2a5591244a981f8adc895fa9, type: 2}
+  - {fileID: 2100000, guid: f8c118f6a04022948ada42a5f4595101, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -139,11 +140,32 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!135 &5298551263639172316
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7421331148102067900}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &4240605968451010107
 MonoBehaviour:

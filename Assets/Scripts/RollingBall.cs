@@ -27,4 +27,13 @@ public class RollingBall : MonoBehaviour
 
         lastPos = currentPos;
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        var e = other.gameObject.GetComponentInParent<PhysicsEnemy>();
+        if (e)
+        {
+            e.Kill();
+        }
+    }
 }
