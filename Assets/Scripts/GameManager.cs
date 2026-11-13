@@ -54,12 +54,35 @@ public class GameManager : MonoBehaviour
         wave0.AddGroup(e_Medium, 3);
         Addwave(wave0);
 
-        var wave1= new Wave("First");
+        var wave1 = new Wave("Second");
         wave1.AddGroup(e_Medium, 10);
         wave1.AddGroup(e_Small, 5);
         wave1.AddGroup(e_Big, 10);
         wave1.AddGroup(e_Small, 25);
         Addwave(wave1);
+        
+        var wave2 = new Wave("Third");
+        wave2.AddGroup(e_Medium, 10);
+        wave2.AddGroup(e_Small, 5);
+        wave2.AddGroup(e_Big, 10);
+        wave2.AddGroup(e_Small, 25);
+        wave2.AddGroup(e_Medium, 10);
+        wave2.AddGroup(e_Small, 5);
+        wave2.AddGroup(e_Big, 10);
+        wave2.AddGroup(e_Small, 25);
+        wave2.AddGroup(e_Medium, 10);
+        wave2.AddGroup(e_Small, 5);
+        wave2.AddGroup(e_Big, 10);
+        wave2.AddGroup(e_Small, 25);
+        wave2.AddGroup(e_Medium, 10);
+        wave2.AddGroup(e_Small, 5);
+        wave2.AddGroup(e_Big, 10);
+        wave2.AddGroup(e_Small, 25);
+        wave2.AddGroup(e_Medium, 10);
+        wave2.AddGroup(e_Small, 5);
+        wave2.AddGroup(e_Big, 10);
+        wave2.AddGroup(e_Small, 25);
+        Addwave(wave2);
 
         ShowTurretPlacements(false);
     }
