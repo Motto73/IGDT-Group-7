@@ -25,7 +25,7 @@ public class SlotGUI : MonoBehaviour
 
     public void SetPosition(int num, int total, float padding)
     {
-        var w = rt.rect.width;
+        var w = rt.rect.width * rt.localScale.x;
         var n = num;
         //if (num == 0) n = total; 
         rt.position = new Vector3((n + 1) * w + n * padding, 0, 0);

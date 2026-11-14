@@ -1,16 +1,21 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.LowLevelPhysics2D;
 using UnityEngine.UIElements;
+using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
 /// A simple script to group up nodes and visualize them in editor
 /// </summary>
-[ExecuteAlways]
+//[ExecuteAlways]
 public class PathnodesVisualizer : MonoBehaviour
 {
+    public Transform GUISpot;
+    public RectTransform ObjGUI;
+    public TextMeshProUGUI ObjHPText;
     public PathnodesVisualizer Next;
     public GameObject RollerPrefab;
     public GameObject Objective;
@@ -73,6 +78,25 @@ public class PathnodesVisualizer : MonoBehaviour
                 }
             }
         }
+    }
+
+    void LateUpdate()
+    {
+        if (!GUISpot) return;
+        Vector3 screenPos = Camera.main.WorldToScreenPoint(GUISpot.position);
+
+        bool visible = screenPos.z > 0 &&
+                       screenPos.x >= 0 && screenPos.x <= Screen.width &&
+                       screenPos.y >= 0 && screenPos.y <= Screen.height;
+
+        visible = visible && GameManager.Singleton.ActivePath == this;
+
+        ObjGUI.gameObject.SetActive(visible && !finished);
+
+        if (visible)
+            ObjGUI.position = screenPos;
+
+        ObjHPText.text = $"{(int)ObjectiveHealth} / {(int)maxHP} HP";
     }
 
     public Vector3[] GetNodes()

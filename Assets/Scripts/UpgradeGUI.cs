@@ -53,7 +53,7 @@ public class UpgradeGUI : MonoBehaviour
     {
         var ug = Instantiate(upgradeableStatGUI, statPanel);
         ug.LoadStats(stat, name);
-        ug.transform.position = statPanel.position + new Vector3(0, 50 *  yoffset, 0);
+        ug.transform.position = statPanel.position + new Vector3(0, 46 *  yoffset, 0);
         uguis.Add(ug);
     }
 

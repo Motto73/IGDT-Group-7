@@ -29,6 +29,9 @@ public class PlayerController : MonoBehaviour
     Rigidbody rb;
     CapsuleCollider capsule;
     Camera cam;
+    float fov;
+    float fovtimer;
+    bool isSprinting;
 
     Vector2 moveInput;
     bool jumpPressed;
@@ -51,6 +54,7 @@ public class PlayerController : MonoBehaviour
         rb.useGravity = false;
 
         cam = GetComponentInChildren<Camera>();
+        fov = cam.fieldOfView;
 
         capsuleRadius = capsule.radius;
         capsuleHalfHeight = capsule.height * 0.5f;
@@ -92,6 +96,10 @@ public class PlayerController : MonoBehaviour
 
         moveInput = moveAction.action.ReadValue<Vector2>();
         HandleCamera();
+
+        fovtimer += Time.deltaTime * (isSprinting ? 4: -4);
+        fovtimer = Mathf.Clamp01(fovtimer);
+        cam.fieldOfView = Mathf.Lerp(fov, fov * 1.25f, fovtimer);
     }
 
     void FixedUpdate()
@@ -196,17 +204,22 @@ public class PlayerController : MonoBehaviour
             velocity.z
         );
 
-        Vector3 targetVelocity = wishDir * moveSpeed;
+        var sprint = Keyboard.current.leftShiftKey.isPressed;
+        float mod = sprint ? 2f : 1f;
+
+        Vector3 targetVelocity = wishDir * moveSpeed * mod;
 
         Vector3 velocityChange =
             targetVelocity - horizontalVelocity;
 
         velocityChange = Vector3.ClampMagnitude(
             velocityChange,
-            acceleration * Time.fixedDeltaTime
+            acceleration * Time.fixedDeltaTime * mod
         );
 
         rb.AddForce(velocityChange, ForceMode.VelocityChange);
+
+        isSprinting = rb.linearVelocity.magnitude > 0.1 && sprint;
     }
 
     public void Disable()

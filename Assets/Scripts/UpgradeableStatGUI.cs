@@ -54,7 +54,11 @@ public class UpgradeableStatGUI : MonoBehaviour
 
     private void UpdateTexts()
     {
-        statDisplay.text = theStat.GetValue().ToString();
+        var val = theStat.GetValue();
+        if (val == -1)
+            statDisplay.text = "Infinite";
+        else
+            statDisplay.text = theStat.GetValue().ToString();
         if (theStat.CanUpgrade())
             priceDisplay.text = "$" + theStat.GetCurrentPrice().ToString();
         else priceDisplay.text = "MAX";
