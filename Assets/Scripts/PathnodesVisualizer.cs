@@ -16,6 +16,8 @@ public class PathnodesVisualizer : MonoBehaviour
     public GameObject Objective;
     public float ObjectiveHealth = 1000;
     public bool IsFinal;
+    public bool TriggerBreak = false;
+    public bool ShrinkObjective = false;
 
     private Vector3 scale;
     private float maxHP;
@@ -98,9 +100,13 @@ public class PathnodesVisualizer : MonoBehaviour
     public void DealDamage(float dmg)
     {
         ObjectiveHealth -= dmg;
-        Objective.transform.localScale = Mathf.InverseLerp(0, maxHP, ObjectiveHealth) * scale;
+        if (ShrinkObjective)
+            Objective.transform.localScale = Mathf.InverseLerp(0, maxHP, ObjectiveHealth) * scale;
     }
 
+
+
+    [ContextMenu("KILL!!!")]
     public void Kill()
     {
         if(killed) return;
@@ -119,5 +125,8 @@ public class PathnodesVisualizer : MonoBehaviour
             roller = Instantiate(RollerPrefab, GameManager.Singleton.transform);
             roller.transform.position = Objective.transform.position;
         }
+        if (TriggerBreak)
+            Objective.GetComponentInChildren<Animator>().SetTrigger("Break");
     }
+
 }
