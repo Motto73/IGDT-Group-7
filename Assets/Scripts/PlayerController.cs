@@ -44,6 +44,8 @@ public class PlayerController : MonoBehaviour
     float capsuleRadius;
     float capsuleHalfHeight;
 
+    Vector3 resetPos;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -58,6 +60,8 @@ public class PlayerController : MonoBehaviour
 
         capsuleRadius = capsule.radius;
         capsuleHalfHeight = capsule.height * 0.5f;
+
+        resetPos = transform.position;
     }
 
     void OnEnable()
@@ -179,6 +183,13 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
+        //OOB
+        if(transform.position.y < -100)
+        {
+            rb.linearVelocity = Vector3.zero;
+            transform.position = resetPos;
+        }
+
         Vector3 wishDir =
             pivot.forward * moveInput.y +
             pivot.right * moveInput.x;
