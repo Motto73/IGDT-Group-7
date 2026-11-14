@@ -18,7 +18,7 @@ public class BasicHud : MonoBehaviour
 
     public void UpdateCash()
     {
-        cashDisplay.text = "Cash: $" + GameManager.Singleton.GetCash();
+        cashDisplay.text = "" + GameManager.Singleton.GetCash();
     }
 
     public void UpdateWave()
