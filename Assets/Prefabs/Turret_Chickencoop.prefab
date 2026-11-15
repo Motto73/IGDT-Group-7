@@ -946,6 +946,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   TurretName: Chicken Coop
+  Explanation: Due to a gunpowder-heavy diet, these chickens lay rather volatile
+    eggs.
   TurretSprite: {fileID: -7233824636687346186, guid: 05fc3fde1ac4cc7468870c16eae7c1b8, type: 3}
   EngageRange:
     BaseValue: 25

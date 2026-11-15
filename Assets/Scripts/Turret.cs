@@ -13,6 +13,7 @@ public class Turret : MonoBehaviour
 {
     [Header("Settings")]
     public string TurretName = "Default";
+    public string Explanation = "Empty turret explanation";
     public Sprite TurretSprite;
     [SerializeField] public UpgradeableStat EngageRange = new UpgradeableStat(25, 5, 3, 200, 100);
     [SerializeField] public float ProjectileSpeed = 20;
@@ -271,6 +272,12 @@ public class Turret : MonoBehaviour
         }
         return false;
     }
+
+    public int GetTotalStars()
+    {
+        return EngageRange.Stars + DirectDamage.Stars + FireRate.Stars + PierceCount.Stars;
+    }
+
 
     private void OnDrawGizmosSelected()
     {

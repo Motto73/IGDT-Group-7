@@ -343,6 +343,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   TurretName: Sawblade
+  Explanation: The Sawblade Launcher launches sawblades. They have infinite pierce
+    and apply bleed on every enemy they touch!
   TurretSprite: {fileID: 1486088368077471977, guid: 6f051e53e6877a64b8d47aeb5bd08c40, type: 3}
   EngageRange:
     BaseValue: 25

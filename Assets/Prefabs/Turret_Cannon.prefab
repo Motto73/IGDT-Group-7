@@ -643,6 +643,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   TurretName: Dynamite Cannon
+  Explanation: This cannon might have a hard time hitting fast enemies, but makes
+    up for it with devastating firepower.
   TurretSprite: {fileID: -7235053643175130654, guid: 6852fff472f8a6a488a86b9ac12edf30, type: 3}
   EngageRange:
     BaseValue: 25

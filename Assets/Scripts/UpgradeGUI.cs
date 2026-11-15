@@ -7,10 +7,9 @@ public class UpgradeGUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI turretTitle;
     [SerializeField] private Image turretIcon;
-    [SerializeField] private TextMeshProUGUI superUpgradeExplanation;
+    [SerializeField] private TextMeshProUGUI turretExplanation;
+    [SerializeField] private TextMeshProUGUI TotalStars;
     [SerializeField] private Button exitButton;
-    [SerializeField] private Button superUpgradeButton;
-    private TextMeshProUGUI superUpgradeButtonText;
     [SerializeField] private Button pickupButton;
     [SerializeField] private Button sellButton;
     [SerializeField] private RectTransform statPanel;
@@ -22,7 +21,6 @@ public class UpgradeGUI : MonoBehaviour
 
     private void Awake()
     {
-        superUpgradeButtonText = superUpgradeButton.GetComponentInChildren<TextMeshProUGUI>();
         sellButtonText = sellButton.GetComponentInChildren<TextMeshProUGUI>();
         exitButton.onClick.AddListener(Exit);
         pickupButton.onClick.AddListener(Pickup);
@@ -46,6 +44,9 @@ public class UpgradeGUI : MonoBehaviour
         turretIcon.sprite = t.TurretSprite;
         sellButtonText.text = "SELL: " + t.GetSellValue();
         targetTurret = t;
+        //And
+        turretExplanation.text = t.Explanation;
+        TotalStars.text = "Total Stars: " + t.GetTotalStars();
     }
 
 

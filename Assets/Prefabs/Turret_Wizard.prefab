@@ -641,6 +641,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   TurretName: Wizard
+  Explanation: 'This gnome wizard does not even have a concept of money or wages:
+    he joins the fight purely for the love of the game.'
   TurretSprite: {fileID: 6108005619407617002, guid: f593ab685d3877b499506189b59d4b9e, type: 3}
   EngageRange:
     BaseValue: 25

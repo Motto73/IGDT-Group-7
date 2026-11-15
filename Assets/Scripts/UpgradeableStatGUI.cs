@@ -9,6 +9,13 @@ public class UpgradeableStatGUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI statDisplay;
     [SerializeField] private TextMeshProUGUI priceDisplay;
     [SerializeField] private Button exampleButton;
+    [SerializeField] private TextMeshProUGUI starText;
+    [SerializeField] private Image starImage;
+    [SerializeField] private Sprite star_unc;
+    [SerializeField] private Sprite star_rare;
+    [SerializeField] private Sprite star_epic;
+    [SerializeField] private Sprite star_leg;
+    [SerializeField] private Sprite star_none;
     private List<Button> buttons = new List<Button>();
     private UpgradeableStat theStat;
 
@@ -37,6 +44,19 @@ public class UpgradeableStatGUI : MonoBehaviour
             else b.interactable = true;
             b.onClick.AddListener(UpgradePressed);
         }
+        if(stat.Stars > 0)
+        {
+            starText.text = "+" + stat.Stars;
+            if (stat.Stars == 1) starImage.sprite = star_unc;
+            if (stat.Stars == 2) starImage.sprite = star_rare;
+            if (stat.Stars == 3) starImage.sprite = star_epic;
+            if (stat.Stars > 3) starImage.sprite = star_leg;
+        }
+        else
+        {
+            starImage.sprite = star_none;
+            starText.text = "";
+        }
     }
 
     public void UpgradePressed()
@@ -60,7 +80,7 @@ public class UpgradeableStatGUI : MonoBehaviour
         else
             statDisplay.text = theStat.GetValue().ToString();
         if (theStat.CanUpgrade())
-            priceDisplay.text = "$" + theStat.GetCurrentPrice().ToString();
+            priceDisplay.text = theStat.GetCurrentPrice().ToString();
         else priceDisplay.text = "MAX";
     }
 

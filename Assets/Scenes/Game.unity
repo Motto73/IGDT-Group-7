@@ -879,6 +879,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 87507215}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &98713311 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3098897004488109909, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+  m_PrefabInstance: {fileID: 902176867}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &109508250
 GameObject:
   m_ObjectHideFlags: 0
@@ -915,7 +926,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 194.4, y: 218.1}
+  m_AnchoredPosition: {x: 267.4, y: 241.7}
   m_SizeDelta: {x: 50, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &109508252
@@ -7513,7 +7524,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1618643995750878706, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -120.9576
+      value: -62.8344
       objectReference: {fileID: 0}
     - target: {fileID: 1618643995750878706, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_SizeDelta.y
@@ -7521,7 +7532,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1618643995750878706, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -27.182312
+      value: 1.879303
       objectReference: {fileID: 0}
     - target: {fileID: 1618643995750878706, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -7656,8 +7667,16 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3098897004488109909, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+      propertyPath: m_text
+      value: 'Total stars: 0'
+      objectReference: {fileID: 0}
+    - target: {fileID: 3098897004488109909, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_fontSize
       value: 36.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3098897004488109909, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+      propertyPath: m_margin.x
+      value: 18.169922
       objectReference: {fileID: 0}
     - target: {fileID: 3098897004488109909, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_fontAsset
@@ -7693,7 +7712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3253278171861772543, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3279196679149638923, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_IsActive
@@ -7780,6 +7799,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5887878272354536732, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+      propertyPath: m_text
+      value: 'This is an example turret. It does not do anything. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887878272354536732, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+      propertyPath: m_margin.w
+      value: -85.57855
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887878272354536732, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+      propertyPath: m_margin.z
+      value: -12.888916
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887878272354536732, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 43e1e420f06794b4e9d64c45df7bf0f0, type: 2}
@@ -7864,9 +7895,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8795390393819337432, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+      propertyPath: TotalStars
+      value: 
+      objectReference: {fileID: 98713311}
+    - target: {fileID: 8795390393819337432, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: exitButton
       value: 
       objectReference: {fileID: 109508252}
+    - target: {fileID: 8795390393819337432, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+      propertyPath: turretExplanation
+      value: 
+      objectReference: {fileID: 1063210232}
     - target: {fileID: 8911367561693591926, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       propertyPath: m_SizeDelta.y
       value: 42
@@ -7892,7 +7931,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2250234396358170543, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 120108698022639441, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
       insertIndex: -1
@@ -8530,6 +8570,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5077042279863854773, guid: fca87a60bca4e1645ace471249b5aa59, type: 3}
   m_PrefabInstance: {fileID: 6332636306699372080}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1063210232 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5887878272354536732, guid: 8b007fbaf2c304a408d956eac6e89c79, type: 3}
+  m_PrefabInstance: {fileID: 902176867}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1070429776
 GameObject:
   m_ObjectHideFlags: 0

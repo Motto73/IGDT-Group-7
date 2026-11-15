@@ -1129,6 +1129,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
   TurretName: Ballista
+  Explanation: Slow firing but hard hitting, the Rat Ballista takes on the sniper
+    role. Focuses on the biggest enemy.
   TurretSprite: {fileID: 0}
   EngageRange:
     BaseValue: 40

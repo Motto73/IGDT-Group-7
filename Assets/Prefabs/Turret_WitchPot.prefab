@@ -236,6 +236,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   TurretName: Witch Pot
+  Explanation: This automated Witch Pot lays down goop which we cannot identify,
+    but it sure does hurt the enemies as they walk over it!
   TurretSprite: {fileID: -785344470210610069, guid: f4ee2a490bc96ba45bff1ea15e145d7f, type: 3}
   EngageRange:
     BaseValue: 12
