@@ -23,7 +23,7 @@ public class BasicHud : MonoBehaviour
 
     public void UpdateWave()
     {
-        waveDisplay.text = "Wave: " + GameManager.Singleton.WaveCounter;
+        waveDisplay.text = $"Wave: {GameManager.Singleton.WaveCounter + 1}/{GameManager.Singleton.GetWaveCount()}";
     }
 
     public void UpdateEnemies()

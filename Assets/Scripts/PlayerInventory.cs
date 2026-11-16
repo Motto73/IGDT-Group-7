@@ -12,6 +12,7 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private int selectedSlot = 1;
     [SerializeField] private Turret test;
     public GameObject PlacementCube;
+    public GameObject PlacementSphere;
     [SerializeField] private Material goodMaterial;
     [SerializeField] private Material badMaterial;
 
@@ -44,6 +45,9 @@ public class PlayerInventory : MonoBehaviour
                 if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit0, 10, LayerMask.GetMask("TurretPlacement", "Default")))
                 {
                     PlacementCube.transform.position = hit0.point;
+                    PlacementSphere.transform.position = hit0.point;
+                    var radius = slot.GetRadius() * 2;
+                    PlacementSphere.transform.localScale = new Vector3(radius, radius, radius);
                     if (hit0.collider.gameObject.layer != 9)
                         PlacementCube.GetComponent<Renderer>().material = badMaterial;
                     else PlacementCube.GetComponent<Renderer>().material = goodMaterial;
@@ -60,8 +64,11 @@ public class PlayerInventory : MonoBehaviour
         }
         if (GameManager.Singleton.ShowPlacements != show)
             GameManager.Singleton.ShowTurretPlacements(show);
-        if(PlacementCube.activeSelf != show)
+        if (PlacementCube.activeSelf != show)
+        {
             PlacementCube.SetActive(show);
+            PlacementSphere.SetActive(show);
+        }
     }
 
     private void SelectSlot()
@@ -192,6 +199,15 @@ public class PlayerInventory : MonoBehaviour
             {
                 Debug.LogError("Trying to place a null turret! OR a non-turret");
             }
+        }
+
+        public float GetRadius()
+        {
+            if(Item.ItemType == InventoryItemType.Turret)
+            {
+                return Item.Content.GetComponent<Turret>().EngageRange.GetValue();
+            }
+            return 0;
         }
     }
     public class InventoryItem

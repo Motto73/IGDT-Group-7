@@ -8,8 +8,8 @@ public class GambaMachine : MonoBehaviour
     {
         var gamba = GambaScene.GetGamba(rarity);
         if (gamba.CanRoll())
-        {
             gamba.Roll();
-        }
+        if(gamba.IsWaiting())
+            gamba.TryEquip();
     }
 }

@@ -35,6 +35,9 @@ public class GambaScene : MonoBehaviour
     public bool IsRolling {  get; private set; }
     public int Cost = 600;
 
+    string state = "idle";
+    GambaSlot chosenSlot;
+
     private void Awake()
     {
         if (rarity == Rarity.Uncommon) Gamba_Uncommon = this;
@@ -42,7 +45,7 @@ public class GambaScene : MonoBehaviour
         if (rarity == Rarity.Epic) Gamba_Epic = this;
         if (rarity == Rarity.Legendary) Gamba_Legendary = this;
 
-        moneyText.text = rarity + " gamba " + Cost;
+        ResetText();
 
         var idk = NumSlots * 0.5f * dummyDist;
         for(int i = 0; i < NumSlots;  i++)
@@ -57,23 +60,62 @@ public class GambaScene : MonoBehaviour
 
     public void Update()
     {
-        var mod = 1f;
-        if (IsRolling)
+        var mod = 0f;
+        var sizemod = 1f;
+        if (state == "recenter" || state == "waiting")
+            sizemod = 0.5f;
+        if (state == "rolling")
         {
             rollTimer -= Time.deltaTime;
             if(rollTimer <= 0)
             {
                 IsRolling = false;
+                state = "recenter";
                 rollTimer = 0;
+
+                var d = 1000f;
+                GambaSlot slot = null;
+
+                foreach(var s in slots)
+                {
+                    var dist = Vector2.Distance(s.transform.position, slotsContainer.transform.position);
+                    if(dist < d)
+                    {
+                        d = dist;
+                        slot = s;
+                    }
+                }
+
+                chosenSlot = slot;
+                moneyText.text = $"Collect your {slot.rarity} {slot.the.name}";
             }
             mod = Mathf.Pow(Mathf.InverseLerp(0, rollTime, rollTimer), 2) * 50;
         }
+        if (state == "idle")
+            mod = 1f;
+        if (state == "waiting")
+            mod = 0f;
         var num = slots.Count;
         var idk = num * 0.5f * dummyDist;
         var spot = slotsContainer.position;
 
         var speed = -Time.deltaTime * dummySpeed * mod;
 
+        if (state == "recenter" && chosenSlot)
+        {
+            var diff = spot - chosenSlot.transform.position; 
+            if(diff.magnitude > 0.01f)
+            {
+                speed = Mathf.Min(Time.deltaTime * dummySpeed, diff.magnitude) * Mathf.Sign(diff.x);
+            }
+            else
+            {
+                state = "waiting";
+            }
+        }
+
+
+        //Move them around
         for (int i = 0; i < num; i++)
         {
             slots[i].transform.position += new Vector3(speed, 0, 0);
@@ -83,8 +125,19 @@ public class GambaScene : MonoBehaviour
                 AddRandomStuff(slots[i]);
             }
             slots[i].transform.Rotate(new Vector3(0, Time.deltaTime * dummyRotate, 0));
-            var size = Mathf.Lerp(1f, 0.75f, Mathf.Pow(Vector3.Distance(slots[i].transform.position, spot) * 0.5f, 2));
+            var size = sizemod * Mathf.Lerp(1f, 0.75f, Mathf.Pow(Vector3.Distance(slots[i].transform.position, spot) * 0.5f, 2));
+            if ((state == "recenter" || state == "waiting") && slots[i] == chosenSlot)
+                size *= 1.25f + 1 / sizemod;
             slots[i].transform.localScale = new Vector3(size, size, size);
+        }
+
+        if(state == "recenter")
+        {
+            //Center the dummies to the chosen one, make it big, play sound
+        }
+        if(state == "waiting")
+        {
+            //Wait for the player to pick up their item.
         }
     }
 
@@ -92,16 +145,18 @@ public class GambaScene : MonoBehaviour
     {
         var d = dummies[Random.Range(0, dummies.Count)];
         var s = star_unc;
-        if (Random.Range(0, 101) > 80) s = star_rare;
-        if (Random.Range(0, 101) > 95) s = star_epic;
-        if (Random.Range(0, 101) > 99) s = star_leg;
-        slot.SetStuff(Instantiate(d), s);
+        var r = Rarity.Uncommon;
+        if (Random.Range(0, 101) > 80) { s = star_rare; r = Rarity.Rare; }
+        if (Random.Range(0, 101) > 95) { s = star_epic; r = Rarity.Epic; }
+        if (Random.Range(0, 101) > 99) { s = star_leg; r = Rarity.Legendary; }
+        slot.SetStuff(Instantiate(d), s, r);
     }
 
     public void Roll()
     {
         if (IsRolling) return;
         IsRolling = true;
+        state = "rolling";
         rollTimer = rollTime;
 
         GameManager.Singleton.AddCash(-Cost);
@@ -109,7 +164,23 @@ public class GambaScene : MonoBehaviour
 
     public bool CanRoll()
     {
-        return !IsRolling && GameManager.Singleton.GetCash() >= Cost;
+        return !IsRolling && GameManager.Singleton.GetCash() >= Cost && state == "idle";
+    }
+    
+    public bool IsWaiting()
+    {
+        return state == "waiting";
+    }
+
+    public void TryEquip()
+    {
+        state = "idle";
+        ResetText();
+    }
+
+    void ResetText()
+    {
+        moneyText.text = $"Gamble for {Cost}!";
     }
 
     public static GambaScene GetGamba(Rarity rar)

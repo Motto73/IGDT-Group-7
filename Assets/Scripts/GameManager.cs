@@ -204,6 +204,11 @@ public class GameManager : MonoBehaviour
         return Waves[WaveCounter];
     }
 
+    public int GetWaveCount()
+    {
+        return Waves.Count;
+    }
+
     public float GetSpawnInterval()
     {
         return spawnInterval;
