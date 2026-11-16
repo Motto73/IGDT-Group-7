@@ -12,6 +12,9 @@ using System.Linq;
 public class Turret : MonoBehaviour
 {
     [Header("Settings")]
+
+    public bool IsActiveAndRealAndStuff = true;
+
     public string TurretName = "Default";
     public string Explanation = "Empty turret explanation";
     public Sprite TurretSprite;
@@ -40,6 +43,7 @@ public class Turret : MonoBehaviour
 
     public virtual void FixedUpdate()
     {
+        if (!IsActiveAndRealAndStuff) return;
         if (GameManager.Singleton != null && !GameManager.Singleton.HasGameEnded)
         {
             _timer += Time.fixedDeltaTime;
@@ -116,6 +120,22 @@ public class Turret : MonoBehaviour
             Destroy(p.gameObject);
         }
         _projectiles.Clear();
+    }
+
+    public void Shuffle(GambaScene.Rarity rar)
+    {
+        ShuffleUpgradeable(PierceCount, rar);
+        ShuffleUpgradeable(EngageRange, rar);
+        ShuffleUpgradeable(DirectDamage, rar);
+        ShuffleUpgradeable(FireRate, rar);
+    }
+
+    void ShuffleUpgradeable(UpgradeableStat stat, GambaScene.Rarity rar)
+    {
+        if(stat.MaxUpgrades > 0)
+        {
+            stat.Stars += (int)rar;
+        }
     }
 
     private PhysicsEnemy GetTarget()
