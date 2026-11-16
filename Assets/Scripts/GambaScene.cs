@@ -8,6 +8,16 @@ public class GambaScene : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private TextMeshPro moneyText;
     [SerializeField] private List<GameObject> dummies = new List<GameObject>();
+    [SerializeField] private int NumSlots = 8;
+    [SerializeField] private List<GambaSlot> slots = new List<GambaSlot>();
+    [SerializeField] private GambaSlot slotTemplate;
+    [SerializeField] private Transform slotsContainer;
+
+    [SerializeField] private Sprite star_unc;
+    [SerializeField] private Sprite star_rare;
+    [SerializeField] private Sprite star_epic;
+    [SerializeField] private Sprite star_leg;
+
     [SerializeField] private float dummyDist = 2f;
     [SerializeField] private float dummySpeed = 2f;
     [SerializeField] private float dummyRotate = 5f;
@@ -34,12 +44,14 @@ public class GambaScene : MonoBehaviour
 
         moneyText.text = rarity + " gamba " + Cost;
 
-        var num = dummies.Count;
-        var idk = num * 0.5f * dummyDist;
-        var spot = dummies[0].transform.parent.position;
-        for (int i = 0; i < num; i++)
+        var idk = NumSlots * 0.5f * dummyDist;
+        for(int i = 0; i < NumSlots;  i++)
         {
-            dummies[i].transform.position = spot + new Vector3(-idk + i * dummyDist, 0, 0);
+            var s = Instantiate(slotTemplate, slotsContainer);
+            s.transform.position = slotsContainer.position + new Vector3(-idk + i * dummyDist, 0, 0);
+            AddRandomStuff(s);
+
+            slots.Add(s);
         }
     }
 
@@ -54,23 +66,36 @@ public class GambaScene : MonoBehaviour
                 IsRolling = false;
                 rollTimer = 0;
             }
-            mod = Mathf.Pow(Mathf.InverseLerp(0, rollTime, rollTimer), 2) * 100;
+            mod = Mathf.Pow(Mathf.InverseLerp(0, rollTime, rollTimer), 2) * 50;
         }
-        var num = dummies.Count;
+        var num = slots.Count;
         var idk = num * 0.5f * dummyDist;
-        var spot = dummies[0].transform.parent.position;
+        var spot = slotsContainer.position;
 
         var speed = -Time.deltaTime * dummySpeed * mod;
 
         for (int i = 0; i < num; i++)
         {
-            dummies[i].transform.position += new Vector3(speed, 0, 0);
-            if (dummies[i].transform.position.x < spot.x - idk)
-                dummies[i].transform.position += new Vector3(idk * 2, 0, 0);
-            dummies[i].transform.Rotate(new Vector3(0, Time.deltaTime * dummyRotate, 0));
-            var size = Mathf.Lerp(1f, 0.75f, Mathf.Pow(Vector3.Distance(dummies[i].transform.position, spot) * 0.5f, 2));
-            dummies[i].transform.localScale = new Vector3(size, size, size);
+            slots[i].transform.position += new Vector3(speed, 0, 0);
+            if (slots[i].transform.position.x < spot.x - idk)
+            {
+                slots[i].transform.position += new Vector3(idk * 2, 0, 0);
+                AddRandomStuff(slots[i]);
+            }
+            slots[i].transform.Rotate(new Vector3(0, Time.deltaTime * dummyRotate, 0));
+            var size = Mathf.Lerp(1f, 0.75f, Mathf.Pow(Vector3.Distance(slots[i].transform.position, spot) * 0.5f, 2));
+            slots[i].transform.localScale = new Vector3(size, size, size);
         }
+    }
+
+    void AddRandomStuff(GambaSlot slot)
+    {
+        var d = dummies[Random.Range(0, dummies.Count)];
+        var s = star_unc;
+        if (Random.Range(0, 101) > 80) s = star_rare;
+        if (Random.Range(0, 101) > 95) s = star_epic;
+        if (Random.Range(0, 101) > 99) s = star_leg;
+        slot.SetStuff(Instantiate(d), s);
     }
 
     public void Roll()
