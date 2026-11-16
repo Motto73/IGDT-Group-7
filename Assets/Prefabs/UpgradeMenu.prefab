@@ -543,9 +543,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   turretTitle: {fileID: 5785071114068562993}
   turretIcon: {fileID: 2406261277157681143}
-  superUpgradeExplanation: {fileID: 5887878272354536732}
+  turretExplanation: {fileID: 0}
+  TotalStars: {fileID: 0}
   exitButton: {fileID: 0}
-  superUpgradeButton: {fileID: 3884239276554073392}
   pickupButton: {fileID: 6282477291254556213}
   sellButton: {fileID: 3114243044244397576}
   statPanel: {fileID: 1618643995750878706}
@@ -1375,7 +1375,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Buy: 5000$'
+  m_text: 'Buy: 5000'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 43e1e420f06794b4e9d64c45df7bf0f0, type: 2}
   m_sharedMaterial: {fileID: 1989345471147349476, guid: 43e1e420f06794b4e9d64c45df7bf0f0, type: 2}
@@ -1512,7 +1512,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Sell: 500$'
+  m_text: 'Sell: 500'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 43e1e420f06794b4e9d64c45df7bf0f0, type: 2}
   m_sharedMaterial: {fileID: 1989345471147349476, guid: 43e1e420f06794b4e9d64c45df7bf0f0, type: 2}
