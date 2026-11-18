@@ -13,21 +13,15 @@ MonoBehaviour:
   m_Name: Wave 3
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
   Groups:
-  - Count: 5
+  - Count: 3
     Enemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
-  - Count: 5
-    Enemy: {fileID: 940528534650485334, guid: d2dca8477f4898f4080b115c8dc38ca8, type: 3}
-  - Count: 5
+  - Count: 25
     Enemy: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}
   - Count: 10
     Enemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
   - Count: 10
     Enemy: {fileID: 940528534650485334, guid: d2dca8477f4898f4080b115c8dc38ca8, type: 3}
-  - Count: 10
+  - Count: 20
     Enemy: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}
   - Count: 20
     Enemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
-  - Count: 20
-    Enemy: {fileID: 940528534650485334, guid: d2dca8477f4898f4080b115c8dc38ca8, type: 3}
-  - Count: 20
-    Enemy: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}

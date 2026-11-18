@@ -285,6 +285,11 @@ MonoBehaviour:
   LocalPlayer: {fileID: 0}
   Inventory: {fileID: 0}
   HUD: {fileID: 0}
+  WaveObjects:
+  - {fileID: 11400000, guid: 86d2f37b900d0d24180568f372dae372, type: 2}
+  - {fileID: 11400000, guid: 478b3a4eb9ebb7d43bb7d54939bda4d2, type: 2}
+  - {fileID: 11400000, guid: fb5b59b4bb02ec94489b4b02305ab619, type: 2}
+  - {fileID: 11400000, guid: e9e44cb6b17c1f849b10959754bc5489, type: 2}
 --- !u!4 &37025694
 Transform:
   m_ObjectHideFlags: 0
