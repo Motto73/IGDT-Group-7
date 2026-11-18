@@ -22,6 +22,7 @@ public class UpgradeGUI : MonoBehaviour
     private void Awake()
     {
         sellButtonText = sellButton.GetComponentInChildren<TextMeshProUGUI>();
+        sellButton.onClick.AddListener(Sell);
         exitButton.onClick.AddListener(Exit);
         pickupButton.onClick.AddListener(Pickup);
     }
@@ -55,7 +56,13 @@ public class UpgradeGUI : MonoBehaviour
         var ug = Instantiate(upgradeableStatGUI, statPanel);
         ug.LoadStats(stat, name);
         ug.transform.position = statPanel.position + new Vector3(0, 46 *  yoffset, 0);
+        ug.OwnerGUI = this;
         uguis.Add(ug);
+    }
+
+    public void RefreshPrice()
+    {
+        sellButtonText.text = "SELL: " + targetTurret.GetSellValue();
     }
 
     private void OnEnable()
@@ -90,6 +97,15 @@ public class UpgradeGUI : MonoBehaviour
             GameManager.Singleton.Inventory.AddTurret(targetTurret);
             gameObject.SetActive(false);
             GameManager.Singleton.PlayButtonSound();
+        }
+    }
+
+    void Sell()
+    {
+        if (targetTurret)
+        {
+            targetTurret.Sell();
+            Exit();
         }
     }
 

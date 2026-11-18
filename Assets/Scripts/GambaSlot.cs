@@ -1,43 +1,140 @@
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class GambaSlot : MonoBehaviour
 {
     //Really should use pooling for these but no time
-    [SerializeField] private SpriteRenderer star_renderer;
-    [SerializeField] private Transform starCenter;
+    [SerializeField] private SpriteRenderer star_pierce;
+    [SerializeField] private SpriteRenderer star_range;
+    [SerializeField] private SpriteRenderer star_damage;
+    [SerializeField] private SpriteRenderer star_firerate;
+    public Transform starCenter;
 
     public Turret SlotTurret;
+    public int CashPrize = 0;
+    public bool IsCashInsteadOfTurret = false;
 
     [SerializeField] private Sprite star_unc;
     [SerializeField] private Sprite star_rare;
     [SerializeField] private Sprite star_epic;
     [SerializeField] private Sprite star_leg;
+    [SerializeField] private Sprite star_invis;
+
+    [SerializeField] private GameObject particles_unc;
+    [SerializeField] private GameObject particles_blue;
+    [SerializeField] private GameObject particles_ourple;
+    [SerializeField] private GameObject particles_gold;
+    [SerializeField] private GameObject tc_coin;
+    [SerializeField] private TextMeshPro cashText;
 
 
     public void SetStuff(Turret o)
     {
-        if(SlotTurret) Destroy(SlotTurret.gameObject);
+        cashText.gameObject.SetActive(false);
+        tc_coin.gameObject.SetActive(false);
+        IsCashInsteadOfTurret = false;
+
+        if (SlotTurret) Destroy(SlotTurret.gameObject);
         SlotTurret = o;
         o.transform.parent = transform;
         o.transform.position = transform.position;
 
-        foreach(var x in o.GetComponentsInChildren<Transform>())
+        foreach (var x in o.GetComponentsInChildren<Transform>())
         {
             x.gameObject.layer = gameObject.layer;
         }
 
-        foreach(var t in starCenter.GetComponentsInChildren<SpriteRenderer>())
+        star_pierce.sprite = StarToSprite(o.PierceCount.Stars);
+        star_pierce.material.SetFloat("_Boost", StarToBoost(o.PierceCount.Stars));
+        star_range.sprite = StarToSprite(o.EngageRange.Stars);
+        star_range.material.SetFloat("_Boost", StarToBoost(o.EngageRange.Stars));
+        star_damage.sprite = StarToSprite(o.DirectDamage.Stars);
+        star_damage.material.SetFloat("_Boost", StarToBoost(o.DirectDamage.Stars));
+        star_firerate.sprite = StarToSprite(o.FireRate.Stars);
+        star_firerate.material.SetFloat("_Boost", StarToBoost(o.FireRate.Stars));
+
+        var highest = Mathf.Max(o.PierceCount.Stars, o.EngageRange.Stars, o.DirectDamage.Stars, o.FireRate.Stars);
+
+        particles_unc.SetActive(false);
+        particles_blue.SetActive(false);
+        particles_ourple.SetActive(false);
+        particles_gold.SetActive(false);
+
+        if (highest == 4) particles_gold.SetActive(true);
+        if (highest == 3) particles_ourple.SetActive(true);
+        if (highest == 2) particles_blue.SetActive(true);
+        if (highest == 1) particles_unc.SetActive(true);
+    }
+
+    public void SetCash(int cash)
+    {
+        if (SlotTurret) Destroy(SlotTurret.gameObject);
+
+        IsCashInsteadOfTurret = true;
+        cashText.gameObject.SetActive(true);
+        tc_coin.SetActive(true);
+
+        float[] chances = { 20, 20, 20, 10, 1 };
+
+        var total = 0f;
+        foreach (var chance in chances) total += chance;
+        var decider = Random.Range(0, total);
+
+        int stars = 0;
+        float sum = 0;
+        for (int i = 0; i < chances.Length; i++)
         {
-            if (t!= null)
+            sum += chances[i];
+
+            if (sum > decider)
             {
-                Destroy(t.gameObject);
+                stars = i;
+                break;
             }
         }
 
-        for(int i = 0; i < SlotTurret.GetTotalStars(); i++)
-        {
-            var s = Instantiate(star_renderer.gameObject, starCenter);
-            s.transform.position = starCenter.transform.position + new Vector3(i * 0.5f, 0, 0);
-        }
+        particles_unc.SetActive(false);
+        particles_blue.SetActive(false);
+        particles_ourple.SetActive(false);
+        particles_gold.SetActive(false);
+
+        if (stars == 4) particles_gold.SetActive(true);
+        if (stars == 3) particles_ourple.SetActive(true);
+        if (stars == 2) particles_blue.SetActive(true);
+        if (stars == 1) particles_unc.SetActive(true);
+
+        var prize = 0;
+        if (stars == 0) prize = 0;
+        if (stars == 1) prize = cash / 2;
+        if (stars == 2) prize = cash * 2;
+        if (stars == 3) prize = cash * 4;
+        if (stars == 4) prize = cash * 25;
+        CashPrize = prize;
+
+        if(stars != 0)
+        cashText.text = prize.ToString();
+        else
+            cashText.text = "NOTHING";
+
+        star_pierce.sprite = star_invis;
+        star_range.sprite = star_invis;
+        star_damage.sprite = star_invis;
+        star_firerate.sprite = star_invis;
+    }
+
+    float StarToBoost(int star)
+    {
+        if (star == 4) return 16;
+        return star * 3 + 1;
+    }
+
+    Sprite StarToSprite(int star)
+    {
+        if (star == 1) return star_unc;
+        if (star == 2) return star_rare;
+        if (star == 3) return star_epic;
+        if (star == 4) return star_leg;
+        return star_invis;
     }
 }

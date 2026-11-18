@@ -13,9 +13,12 @@ public class GambaScene : MonoBehaviour
     [SerializeField] private GambaSlot slotTemplate;
     [SerializeField] private Transform slotsContainer;
     [SerializeField] private Renderer bgPlane;
+    [SerializeField] private AudioClip TickSound;
+    [SerializeField] private AudioClip LeverSound;
 
     [SerializeField] private float dummyDist = 2f;
     [SerializeField] private float dummySpeed = 2f;
+    [SerializeField] private float dummyMaxSpeed = 25f;
     [SerializeField] private float dummyRotate = 5f;
     [SerializeField] private float rollTime = 5;
     public float rollTimer;
@@ -34,7 +37,7 @@ public class GambaScene : MonoBehaviour
     string state = "idle";
     GambaSlot chosenSlot;
 
-    
+    private Vector3 ReallyHackyAndBadWayToDoTheAudioButIKindaDontCareRightNow;
 
     private void Awake()
     {
@@ -89,9 +92,17 @@ public class GambaScene : MonoBehaviour
                 }
 
                 chosenSlot = slot;
-                moneyText.text = $"Collect your {slot.SlotTurret.GetTotalStars()} {slot.SlotTurret.TurretName}";
+                if (chosenSlot.IsCashInsteadOfTurret)
+                {
+                    if (chosenSlot.CashPrize == 0)
+                        moneyText.text = $"Wow. You won nothing. Great!";
+                    else
+                        moneyText.text = $"Collect your prize of {slot.CashPrize} coins!";
+                }
+                else
+                    moneyText.text = $"Collect your {slot.SlotTurret.GetTotalStars()} star {slot.SlotTurret.TurretName}!";
             }
-            speedmod = Mathf.Pow(Mathf.InverseLerp(0, rollTime, rollTimer), 2) * 50;
+            speedmod = Mathf.Pow(Mathf.InverseLerp(0, rollTime, rollTimer), 2) * dummyMaxSpeed;
         }
         if (state == "idle")
             speedmod = 1f;
@@ -125,8 +136,11 @@ public class GambaScene : MonoBehaviour
             {
                 slots[i].transform.position += new Vector3(idk * 2, 0, 0);
                 AddRandomStuff(slots[i]);
+                if (state == "rolling")
+                    SoundManager.PlayEffect(TickSound, ReallyHackyAndBadWayToDoTheAudioButIKindaDontCareRightNow, 0.25f);
             }
             slots[i].transform.Rotate(new Vector3(0, Time.deltaTime * dummyRotate, 0));
+            slots[i].starCenter.LookAt(cam.transform.position, Vector3.up);
             var size = Mathf.Lerp(1,sizemod, statetimer * statetimer * 2) * Mathf.Lerp(1f, 0.75f, Mathf.Pow(Vector3.Distance(slots[i].transform.position, spot) * 0.5f, 2));
             if ((state == "recenter" || state == "waiting") && slots[i] == chosenSlot)
                 size = Mathf.Lerp(1, 1.5f, statetimer * statetimer * 2);
@@ -146,14 +160,24 @@ public class GambaScene : MonoBehaviour
 
     void AddRandomStuff(GambaSlot slot)
     {
-        var d = turrets[Random.Range(0, turrets.Count)];
-        var r = Rarity.Uncommon;
-        var turret = Instantiate(d, slot.gameObject.transform);
-        turret.IsActiveAndRealAndStuff = false;
-        turret.Shuffle(rarity);
-        slot.SetStuff(turret);
+        if (Random.Range(0, 11) >= 5)
+        {
+            var d = turrets[Random.Range(0, turrets.Count)];
+            var turret = Instantiate(d, slot.gameObject.transform);
+            turret.IsActiveAndRealAndStuff = false;
+            turret.Shuffle(rarity);
+            slot.SetStuff(turret);
+        }
+        else
+        {
+            slot.SetCash(Cost);
+        }
     }
 
+    public void SetAudioSourceButBad(Vector3 vec)
+    {
+        ReallyHackyAndBadWayToDoTheAudioButIKindaDontCareRightNow = vec;
+    }
     public void Roll()
     {
         if (IsRolling) return;
@@ -163,6 +187,8 @@ public class GambaScene : MonoBehaviour
 
         bgPlane.material.SetFloat("_Intensity", 1);
         moneyText.text = $"Rolling!";
+
+        SoundManager.PlayEffect(LeverSound, ReallyHackyAndBadWayToDoTheAudioButIKindaDontCareRightNow, 0.5f);
 
         GameManager.Singleton.AddCash(-Cost);
     }
@@ -179,6 +205,13 @@ public class GambaScene : MonoBehaviour
 
     public void TryEquip()
     {
+        if(chosenSlot.IsCashInsteadOfTurret)
+        {
+            GameManager.Singleton.AddCash(chosenSlot.CashPrize);
+            state = "idle";
+            ResetText();
+            return;
+        }
         if (GameManager.Singleton.Inventory.AddTurret(chosenSlot.SlotTurret))
         {
             chosenSlot.SlotTurret.gameObject.transform.parent = GameManager.Singleton.transform;

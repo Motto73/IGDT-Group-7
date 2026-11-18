@@ -8,7 +8,10 @@ public class GambaMachine : MonoBehaviour
     {
         var gamba = GambaScene.GetGamba(rarity);
         if (gamba.CanRoll())
+        {
+            gamba.SetAudioSourceButBad(transform.position);
             gamba.Roll();
+        }
         if(gamba.IsWaiting())
             gamba.TryEquip();
     }

@@ -8,6 +8,7 @@ public class TrapTurret : Turret
     private Vector3 targetPos;
     public override void FixedUpdate()
     {
+        if (!IsActiveAndRealAndStuff) return;
         if (GameManager.Singleton != null)
         {
             _timer += Time.fixedDeltaTime;
