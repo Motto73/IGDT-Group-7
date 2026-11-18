@@ -314,4 +314,16 @@ public class PlayerController : MonoBehaviour
         }
         return moving;
     }
+
+    public float ChecVelocity()
+    {
+        if (isSprinting == true)
+        {
+            return 2;
+        }
+        else
+        {
+            return 1;
+        }
+    }
 }

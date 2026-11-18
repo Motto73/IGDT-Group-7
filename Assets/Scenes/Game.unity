@@ -11753,6 +11753,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2928523952903981596, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      propertyPath: hardStep
+      value: 
+      objectReference: {fileID: 8300000, guid: de4db6cc3fdf86a4d8c767e0a9a6e73d, type: 3}
+    - target: {fileID: 2928523952903981596, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
+      propertyPath: tolerance
+      value: 0.0001
+      objectReference: {fileID: 0}
     - target: {fileID: 6188732728662130059, guid: c2aa22932ba835646bffd9fc412d8209, type: 3}
       propertyPath: shopMenu
       value: 
