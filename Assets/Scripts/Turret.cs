@@ -334,7 +334,6 @@ public class Turret : MonoBehaviour
         return EngageRange.Stars + DirectDamage.Stars + FireRate.Stars + PierceCount.Stars;
     }
 
-
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.blue;

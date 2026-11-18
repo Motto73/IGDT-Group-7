@@ -28,6 +28,7 @@ public class GambaSlot : MonoBehaviour
     [SerializeField] private GameObject tc_coin;
     [SerializeField] private TextMeshPro cashText;
 
+    public GambaScene.Rarity PrizeRarity;
 
     public void SetStuff(Turret o)
     {
@@ -65,6 +66,8 @@ public class GambaSlot : MonoBehaviour
         if (highest == 3) particles_ourple.SetActive(true);
         if (highest == 2) particles_blue.SetActive(true);
         if (highest == 1) particles_unc.SetActive(true);
+
+        PrizeRarity = (GambaScene.Rarity)highest;
     }
 
     public void SetCash(int cash)
@@ -121,6 +124,9 @@ public class GambaSlot : MonoBehaviour
         star_range.sprite = star_invis;
         star_damage.sprite = star_invis;
         star_firerate.sprite = star_invis;
+
+
+        PrizeRarity = (GambaScene.Rarity)stars;
     }
 
     float StarToBoost(int star)

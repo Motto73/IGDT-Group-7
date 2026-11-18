@@ -12,9 +12,15 @@ public class GambaScene : MonoBehaviour
     [SerializeField] private List<GambaSlot> slots = new List<GambaSlot>();
     [SerializeField] private GambaSlot slotTemplate;
     [SerializeField] private Transform slotsContainer;
+    [SerializeField] private Transform slotPos0;
+    [SerializeField] private Transform slotPos1;
+    [SerializeField] private Transform textPos0;
+    [SerializeField] private Transform textPos1;
+    [SerializeField] private Transform textPos;
     [SerializeField] private Renderer bgPlane;
     [SerializeField] private AudioClip TickSound;
     [SerializeField] private AudioClip LeverSound;
+    [SerializeField] private AnimationCurve animCurve;
 
     [SerializeField] private float dummyDist = 2f;
     [SerializeField] private float dummySpeed = 2f;
@@ -36,6 +42,7 @@ public class GambaScene : MonoBehaviour
 
     string state = "idle";
     GambaSlot chosenSlot;
+    Rarity prizeRarity;
 
     private Vector3 ReallyHackyAndBadWayToDoTheAudioButIKindaDontCareRightNow;
 
@@ -59,7 +66,7 @@ public class GambaScene : MonoBehaviour
         }
     }
 
-    float statetimer = 0;
+    public float statetimer = 0;
     public void Update()
     {
         statetimer = Mathf.Clamp01(statetimer + Time.deltaTime);
@@ -90,8 +97,8 @@ public class GambaScene : MonoBehaviour
                         slot = s;
                     }
                 }
-
                 chosenSlot = slot;
+
                 if (chosenSlot.IsCashInsteadOfTurret)
                 {
                     if (chosenSlot.CashPrize == 0)
@@ -101,6 +108,8 @@ public class GambaScene : MonoBehaviour
                 }
                 else
                     moneyText.text = $"Collect your {slot.SlotTurret.GetTotalStars()} star {slot.SlotTurret.TurretName}!";
+
+                GambaMachine.FlashSignal(rarity, chosenSlot.PrizeRarity);
             }
             speedmod = Mathf.Pow(Mathf.InverseLerp(0, rollTime, rollTimer), 2) * dummyMaxSpeed;
         }
@@ -127,6 +136,9 @@ public class GambaScene : MonoBehaviour
             }
         }
 
+        //Little anim
+        ExtraAnims();
+
 
         //Move them around
         for (int i = 0; i < num; i++)
@@ -141,20 +153,15 @@ public class GambaScene : MonoBehaviour
             }
             slots[i].transform.Rotate(new Vector3(0, Time.deltaTime * dummyRotate, 0));
             slots[i].starCenter.LookAt(cam.transform.position, Vector3.up);
-            var size = Mathf.Lerp(1,sizemod, statetimer * statetimer * 2) * Mathf.Lerp(1f, 0.75f, Mathf.Pow(Vector3.Distance(slots[i].transform.position, spot) * 0.5f, 2));
+            var size = Mathf.Lerp(1,sizemod, animCurve.Evaluate(statetimer) * 2) * Mathf.Lerp(1f, 0.75f, Mathf.Pow(Vector3.Distance(slots[i].transform.position, spot) * 0.5f, 2));
             if ((state == "recenter" || state == "waiting") && slots[i] == chosenSlot)
-                size = Mathf.Lerp(1, 1.5f, statetimer * statetimer * 2);
+                size = Mathf.Lerp(1, 1.5f, animCurve.Evaluate(statetimer) * 2);
             slots[i].transform.localScale = new Vector3(size, size, size);
         }
 
-        if(state == "recenter")
-        {
-            //Center the dummies to the chosen one, make it big, play sound
-        }
         if(state == "waiting")
         {
             bgPlane.material.SetFloat("_Intensity", 0);
-            //Wait for the player to pick up their item.
         }
     }
 
@@ -184,6 +191,7 @@ public class GambaScene : MonoBehaviour
         IsRolling = true;
         state = "rolling";
         rollTimer = rollTime;
+        statetimer = 0;
 
         bgPlane.material.SetFloat("_Intensity", 1);
         moneyText.text = $"Rolling!";
@@ -191,6 +199,14 @@ public class GambaScene : MonoBehaviour
         SoundManager.PlayEffect(LeverSound, ReallyHackyAndBadWayToDoTheAudioButIKindaDontCareRightNow, 0.5f);
 
         GameManager.Singleton.AddCash(-Cost);
+    }
+
+    void ExtraAnims()
+    {
+        var x = animCurve.Evaluate(state != "rolling" ? 1 - statetimer : statetimer);
+
+        textPos.transform.position = textPos0.position + (textPos1.position - textPos0.position) * x;
+        slotsContainer.transform.position = slotPos0.position + (slotPos1.position - slotPos0.position) * x;
     }
 
     public bool CanRoll()
