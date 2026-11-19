@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
     public PlayerInventory Inventory;
     public BasicHud HUD;
 
+    [SerializeField] List<WaveObject> WaveObjects = new List<WaveObject>();
+
 
     void Awake()
     {
@@ -47,42 +49,13 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        //TODO -- a better way to create waves
-        var wave0 = new Wave("First");
-        wave0.AddGroup(e_Big, 3);
-        wave0.AddGroup(e_Small, 3);
-        wave0.AddGroup(e_Medium, 3);
-        Addwave(wave0);
-
-        var wave1 = new Wave("Second");
-        wave1.AddGroup(e_Medium, 10);
-        wave1.AddGroup(e_Small, 5);
-        wave1.AddGroup(e_Big, 10);
-        wave1.AddGroup(e_Small, 25);
-        Addwave(wave1);
-        
-        var wave2 = new Wave("Third");
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        Addwave(wave2);
+        foreach(var w in WaveObjects)
+        {
+            var nw = new Wave(w.name);
+            foreach (var g in w.Groups)
+                nw.AddGroup(g.Enemy, g.Count);
+            Addwave(nw);
+        }
 
         ShowTurretPlacements(false);
     }
