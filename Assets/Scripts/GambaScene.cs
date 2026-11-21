@@ -29,10 +29,10 @@ public class GambaScene : MonoBehaviour
     [SerializeField] private float rollTime = 5;
     public float rollTimer;
 
-    private static GambaScene Gamba_Uncommon;
-    private static GambaScene Gamba_Rare;
-    private static GambaScene Gamba_Epic;
-    private static GambaScene Gamba_Legendary;
+    public static GambaScene Gamba_Uncommon;
+    public static GambaScene Gamba_Rare;
+    public static GambaScene Gamba_Epic;
+    public static GambaScene Gamba_Legendary;
 
     //Keep turret in machine until pulled out
     private Turret result;

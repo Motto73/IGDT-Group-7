@@ -6,10 +6,10 @@ public class GambaMachine : MonoBehaviour
 {
     public GambaScene.Rarity rarity;
 
-    static List<GambaMachine> uncs = new List<GambaMachine>();
-    static List<GambaMachine> rares = new List<GambaMachine>();
-    static List<GambaMachine> epics = new List<GambaMachine>();
-    static List<GambaMachine> legs = new List<GambaMachine>();
+    public static List<GambaMachine> uncs = new List<GambaMachine>();
+    public static List<GambaMachine> rares = new List<GambaMachine>();
+    public static List<GambaMachine> epics = new List<GambaMachine>();
+    public static List<GambaMachine> legs = new List<GambaMachine>();
 
     public AnimationCurve anim_unc;
     public AnimationCurve anim_rare;
