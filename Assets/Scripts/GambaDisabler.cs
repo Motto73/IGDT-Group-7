@@ -3,9 +3,11 @@ using UnityEngine;
 
 public class GambaDisabler : MonoBehaviour
 {
+    public float MaxDist = 10f;
+
     private void FixedUpdate()
     {
-        float dist = 5;
+        float dist = MaxDist;
         Check(GambaMachine.uncs, GambaScene.Gamba_Uncommon, dist);
         Check(GambaMachine.rares, GambaScene.Gamba_Rare, dist);
         Check(GambaMachine.epics, GambaScene.Gamba_Epic, dist);

@@ -10,6 +10,7 @@ public class ShopItemGUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI priceText;
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private Turret turret;
+    [SerializeField] private Gun gun;
 
 
 
@@ -18,6 +19,17 @@ public class ShopItemGUI : MonoBehaviour
         buyButton.onClick.AddListener(Buy);
         if (turret)
             LoadTurret(turret);
+        if(gun)
+            LoadGun(gun);
+    }
+
+    void LoadGun(Gun g)
+    {
+        previewImage.sprite = g.GunSprite;
+        Price = g.GetSellValue();
+        Price = 0; //for testing
+        priceText.text = "" + Price;
+        nameText.text = g.GunName;
     }
 
     void LoadTurret(Turret t)
@@ -25,7 +37,7 @@ public class ShopItemGUI : MonoBehaviour
         previewImage.sprite = t.TurretSprite;
         Price = t.GetSellValue();
         Price = 0; //for testing
-        priceText.text = "$" + Price;
+        priceText.text = "" + Price;
         nameText.text = t.TurretName;
     }
 
@@ -35,11 +47,20 @@ public class ShopItemGUI : MonoBehaviour
         {
             if (GameManager.Singleton.Inventory.HasRoom())
             {
-                GameManager.Singleton.AddCash(-(int)Price);
-                var t = Instantiate(turret);
-                t.gameObject.SetActive(false);
-                GameManager.Singleton.Inventory.AddTurret(t);
-                GameManager.Singleton.PlayButtonSound();
+                if (turret)
+                {
+                    GameManager.Singleton.AddCash(-(int)Price);
+                    var t = Instantiate(turret);
+                    t.gameObject.SetActive(false);
+                    GameManager.Singleton.Inventory.AddTurret(t);
+                    GameManager.Singleton.PlayButtonSound();
+                }
+                else if (gun)
+                {
+                    GameManager.Singleton.AddCash(-(int)Price);
+                    GameManager.Singleton.Inventory.AddWeapon(Instantiate(gun, Camera.main.transform).gameObject);
+                    GameManager.Singleton.PlayButtonSound();
+                }
             }
         }
     }

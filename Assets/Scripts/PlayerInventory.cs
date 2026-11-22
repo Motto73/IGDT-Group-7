@@ -10,7 +10,7 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private SlotGUI GUI;
     [SerializeField] private RectTransform GUIHolder;
     [SerializeField] private int selectedSlot = 1;
-    [SerializeField] private Turret test;
+    [SerializeField] private GameObject test;
     public GameObject PlacementCube;
     public GameObject PlacementSphere;
     [SerializeField] private Material goodMaterial;
@@ -95,12 +95,43 @@ public class PlayerInventory : MonoBehaviour
         if(ogSlot != selectedSlot)
         {
             //Slots changed, update the guis
+            //Also disable all weapons that are not enabled
             for(int i = 0; i< InventorySize; i++)
             {
                 if (i != selectedSlot)
+                {
                     Slots[i].SlotGUI.SetScale(1);
-                else 
+                    Slots[i].SetGunActive(false);
+                }
+                else
+                {
                     Slots[i].SlotGUI.SetScale(1.1f);
+                    Slots[i].SetGunActive(true);
+                }
+            }
+        }
+    }
+
+    public void Sell()
+    {
+        Debug.Log("Selling current slot ig");
+        if(selectedSlot >= 0 && selectedSlot < 10)
+        {
+            if (!Slots[selectedSlot].IsEmpty())
+            {
+                if (Slots[selectedSlot].Item.ItemType == InventoryItemType.Turret)
+                {
+                    var t = Slots[selectedSlot].Item.Content;
+                    Slots[selectedSlot].RemoveTurret(Vector3.zero);
+                    GameManager.Singleton.AddCash((int)t.GetComponent<Turret>().GetSellValue());
+                    Destroy(t.gameObject);
+                    selectedSlot = -1;
+                }
+                else if (Slots[selectedSlot].Item.ItemType == InventoryItemType.Weapon)
+                {
+                    GameManager.Singleton.AddCash((int)Slots[selectedSlot].Item.Content.GetComponent<Gun>().GetSellValue());
+                    Slots[selectedSlot].RemoveWeapon();
+                }
             }
         }
     }
@@ -109,15 +140,21 @@ public class PlayerInventory : MonoBehaviour
     [ContextMenu("TEST")]
     public void testtest()
     {
-        AddTurret(test);
+        var o = Instantiate(test, Camera.main.transform);
+        AddWeapon(o);
     }
-    [ContextMenu("TEST2")]
-    public void testtest2()
+
+    public bool AddWeapon(GameObject o)
     {
-        if (selectedSlot != -1 && !Slots[selectedSlot].IsEmpty() && Slots[selectedSlot].Item.ItemType == InventoryItemType.Turret)
+        for (int i = 0; i < InventorySize; i++)
         {
-            Slots[selectedSlot].RemoveTurret(Vector3.zero);
+            if (Slots[i].IsEmpty())
+            {
+                Slots[i].AddWeapon(o);
+                return true;
+            }
         }
+        return false;
     }
 
     public bool AddTurret(Turret t)
@@ -169,9 +206,31 @@ public class PlayerInventory : MonoBehaviour
             return Item != null && Item.ItemType == InventoryItemType.Nothing;
         }
 
-        public void AddWeapon(object w)
+        public void AddWeapon(GameObject g)
         {
-            Debug.LogError("Weapons not implemented yet");
+            var gun = g.GetComponent<Gun>();
+            Item = new InventoryItem();
+            Item.Content = g;
+            Item.ItemType = InventoryItemType.Weapon;
+            g.transform.position = Camera.main.transform.position;
+            g.transform.rotation = Camera.main.transform.rotation;
+            g.SetActive(false);
+            SlotGUI.SetStuff(SlotIndex, gun.GunName);
+        }
+
+        public void SetGunActive(bool active)
+        {
+            if(Item.ItemType == InventoryItemType.Weapon)
+            {
+                Item.Content.SetActive(active);
+            }
+        }
+
+        public void RemoveWeapon()
+        {
+            Destroy(Item.Content);
+            SlotGUI.SetStuff(SlotIndex, "");
+            Item.Reset();
         }
 
         public void AddTurret(Turret t)

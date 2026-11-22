@@ -8,6 +8,7 @@ public class GambaScene : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private TextMeshPro moneyText;
     [SerializeField] private List<Turret> turrets = new List<Turret>();
+    [SerializeField] private List<Gun> guns = new List<Gun>();
     [SerializeField] private int NumSlots = 8;
     [SerializeField] private List<GambaSlot> slots = new List<GambaSlot>();
     [SerializeField] private GambaSlot slotTemplate;
@@ -105,6 +106,9 @@ public class GambaScene : MonoBehaviour
                         moneyText.text = $"Wow. You won nothing. Great!";
                     else
                         moneyText.text = $"Collect your prize of {slot.CashPrize} coins!";
+                } else if (chosenSlot.IsGun)
+                {
+                    moneyText.text = $"Collect your {slot.SlotGun.GunName}";
                 }
                 else
                     moneyText.text = $"Collect your {slot.SlotTurret.GetTotalStars()} star {slot.SlotTurret.TurretName}!";
@@ -175,6 +179,11 @@ public class GambaScene : MonoBehaviour
             turret.Shuffle(rarity);
             slot.SetStuff(turret);
         }
+        else if(Random.Range(0,4)== 3)
+        {
+            var g = guns[Random.Range(0, guns.Count)];
+            slot.SetStuff(g);
+        }
         else
         {
             slot.SetCash(Cost);
@@ -224,6 +233,13 @@ public class GambaScene : MonoBehaviour
         if(chosenSlot.IsCashInsteadOfTurret)
         {
             GameManager.Singleton.AddCash(chosenSlot.CashPrize);
+            state = "idle";
+            ResetText();
+            return;
+        }
+        if (chosenSlot.IsGun)
+        {
+            GameManager.Singleton.Inventory.AddWeapon(Instantiate(chosenSlot.SlotGun, Camera.main.transform).gameObject);
             state = "idle";
             ResetText();
             return;

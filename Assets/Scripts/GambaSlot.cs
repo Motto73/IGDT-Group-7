@@ -12,8 +12,10 @@ public class GambaSlot : MonoBehaviour
     public Transform starCenter;
 
     public Turret SlotTurret;
+    public Gun SlotGun;
     public int CashPrize = 0;
     public bool IsCashInsteadOfTurret = false;
+    public bool IsGun = false;
 
     [SerializeField] private Sprite star_unc;
     [SerializeField] private Sprite star_rare;
@@ -28,13 +30,17 @@ public class GambaSlot : MonoBehaviour
     [SerializeField] private GameObject tc_coin;
     [SerializeField] private TextMeshPro cashText;
 
+    private GameObject dm;
+
     public GambaScene.Rarity PrizeRarity;
 
     public void SetStuff(Turret o)
     {
+        if(dm) Destroy(dm);
         cashText.gameObject.SetActive(false);
         tc_coin.gameObject.SetActive(false);
         IsCashInsteadOfTurret = false;
+        IsGun = false;
 
         if (SlotTurret) Destroy(SlotTurret.gameObject);
         SlotTurret = o;
@@ -70,11 +76,46 @@ public class GambaSlot : MonoBehaviour
         PrizeRarity = (GambaScene.Rarity)highest;
     }
 
+    public void SetStuff(Gun g)
+    {
+        if (dm) Destroy(dm);
+        if (SlotTurret) Destroy(SlotTurret.gameObject);
+
+        cashText.gameObject.SetActive(false);
+        tc_coin.gameObject.SetActive(false);
+        IsCashInsteadOfTurret = false;
+        IsGun = true;
+
+        SlotGun = g;
+
+        dm = Instantiate(g.DisplayModel, transform);
+        dm.transform.localPosition = Vector3.zero;
+
+        foreach (var x in dm.GetComponentsInChildren<Transform>())
+        {
+            x.gameObject.layer = gameObject.layer;
+        }
+
+        particles_unc.SetActive(g.rarity == GambaScene.Rarity.Uncommon); 
+        particles_blue.SetActive(g.rarity == GambaScene.Rarity.Rare);
+        particles_ourple.SetActive(g.rarity == GambaScene.Rarity.Epic);
+        particles_gold.SetActive(g.rarity == GambaScene.Rarity.Legendary);
+
+        star_pierce.sprite = star_invis;
+        star_range.sprite = star_invis;
+        star_damage.sprite = star_invis;
+        star_firerate.sprite = star_invis;
+
+        PrizeRarity = g.rarity;
+    }
+
     public void SetCash(int cash)
     {
+        if (dm) Destroy(dm);
         if (SlotTurret) Destroy(SlotTurret.gameObject);
 
         IsCashInsteadOfTurret = true;
+        IsGun = false;
         cashText.gameObject.SetActive(true);
         tc_coin.SetActive(true);
 
