@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 3882067239907037845}
   - component: {fileID: 7136270379218797780}
   m_Layer: 0
-  m_Name: Gun_Debug 1
+  m_Name: Gun_Evil
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171,8 +171,10 @@ MonoBehaviour:
   GunSprite: {fileID: 21300000, guid: 441e6ade30aba29478a908e0fe84195b, type: 3}
   DisplayModel: {fileID: 1851690078198561221, guid: 103d83ea812e1a4469681c574dca4d1a, type: 3}
   rarity: 4
+  SellValue: 5000
+  BuyValue: 10000
   FireRate: 2
-  Damage: 10
+  Damage: 10000
   BulletThickness: 0.05
   muzzle: {fileID: 4399081645021655769}
   mzlFlash: {fileID: 8135280853393628771, guid: 23ca08e807573934a936871bdc9a73b2, type: 3}

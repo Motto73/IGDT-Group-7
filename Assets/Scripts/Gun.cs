@@ -7,7 +7,10 @@ public class Gun : MonoBehaviour
     public Sprite GunSprite;
     public GameObject DisplayModel;
     public GambaScene.Rarity rarity;
+    [SerializeField] private float SellValue = 100f;
+    [SerializeField] private float BuyValue = 200f;
     [SerializeField] private float FireRate = 2f;
+    [SerializeField] private float RecoilPerShot = .025f;
     [SerializeField] private float Damage = 10f;
     [SerializeField] private float BulletThickness = 0.05f;
     [SerializeField] private Transform muzzle;
@@ -16,23 +19,37 @@ public class Gun : MonoBehaviour
     [SerializeField] private GameObject bulletCube;
 
     private float _timer;
+    private bool spent;
+    private float recoil;
 
     private void Update()
     {
         _timer += Time.deltaTime;
         if(_timer > 1 / FireRate)
         {
+            if (spent)
+            {
+                spent = false;
+                OnFireReady();
+            }
             if (Mouse.current.leftButton.wasPressedThisFrame && !InteractionController.menuOpen)
             {
                 _timer = 0;
                 Fire();
+                OnRecoil();
+                spent = true;
             }
         }
+        OnUpdate(Time.deltaTime);
     }
 
     public float GetSellValue()
     {
-        return 100;
+        return SellValue;
+    }
+    public float GetBuyValue()
+    {
+        return BuyValue;
     }
 
     public virtual void Fire()
@@ -73,5 +90,23 @@ public class Gun : MonoBehaviour
         bc.transform.LookAt(hp);
         bc.transform.localScale = new Vector3(BulletThickness, BulletThickness, (hp - muzzle.transform.position).magnitude);
         Destroy(bc, 1f / 30f);
+    }
+
+    public virtual void OnRecoil()
+    {
+        recoil += RecoilPerShot;
+    }
+
+    public virtual void OnUpdate(float dt)
+    {
+        recoil *= 1f - dt * 20;
+        recoil -= dt;
+        if(recoil < 0) recoil = 0;
+        transform.localPosition = new Vector3(0, 0, -recoil);
+    }
+
+    public virtual void OnFireReady()
+    {
+
     }
 }

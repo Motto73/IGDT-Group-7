@@ -171,7 +171,8 @@ public class GambaScene : MonoBehaviour
 
     void AddRandomStuff(GambaSlot slot)
     {
-        if (Random.Range(0, 11) >= 5)
+        var r = Random.Range(0, 10);
+        if (r < 4)
         {
             var d = turrets[Random.Range(0, turrets.Count)];
             var turret = Instantiate(d, slot.gameObject.transform);
@@ -179,8 +180,9 @@ public class GambaScene : MonoBehaviour
             turret.Shuffle(rarity);
             slot.SetStuff(turret);
         }
-        else if(Random.Range(0,4)== 3)
+        else if(r < 6)
         {
+            //TODO All guns shouldn't have same odds - use rarities
             var g = guns[Random.Range(0, guns.Count)];
             slot.SetStuff(g);
         }

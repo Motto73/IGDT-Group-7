@@ -26,8 +26,7 @@ public class ShopItemGUI : MonoBehaviour
     void LoadGun(Gun g)
     {
         previewImage.sprite = g.GunSprite;
-        Price = g.GetSellValue();
-        Price = 0; //for testing
+        Price = g.GetBuyValue();
         priceText.text = "" + Price;
         nameText.text = g.GunName;
     }
