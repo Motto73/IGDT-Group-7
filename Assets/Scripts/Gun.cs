@@ -32,7 +32,7 @@ public class Gun : MonoBehaviour
                 spent = false;
                 OnFireReady();
             }
-            if (Mouse.current.leftButton.wasPressedThisFrame && !InteractionController.menuOpen)
+            if (Mouse.current.leftButton.isPressed && !InteractionController.menuOpen)
             {
                 _timer = 0;
                 Fire();
