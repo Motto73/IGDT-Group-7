@@ -64,8 +64,7 @@ public class Gun : MonoBehaviour
         m.transform.position = muzzle.transform.position;
         m.transform.rotation = Camera.main.transform.rotation;
 
-        SoundManager.soundName = "gun";
-        SoundManager.playSound = true;
+        SoundManager.PlayGunSound();
 
         var hp = Camera.main.transform.position + Camera.main.transform.forward * 1000;
 

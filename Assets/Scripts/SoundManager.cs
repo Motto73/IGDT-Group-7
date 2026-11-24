@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -28,11 +29,11 @@ public class SoundManager : MonoBehaviour
     [SerializeField] private AudioClip exitSound;
     [SerializeField] private AudioClip gunSound;
 
-    public static float coinVolume = 0.05f;
-    public static float buttonVolume = 0.1f;
-    public static float interactVolume = 0.1f;
-    public static float exitVolume = 0.1f;
-    public static float gunVolume = 0.2f;
+    public float coinVolume = 0.5f;
+    public float buttonVolume = 0.1f;
+    public float interactVolume = 0.1f;
+    public float exitVolume = 0.1f;
+    public float gunVolume = 0.2f;
 
     
 
@@ -46,11 +47,11 @@ public class SoundManager : MonoBehaviour
     /// </summary>
     public static string soundName = "";
 
-
+    
 
     //private bool testSounds = false;
     public AudioMixer audioMixer;
-    private AudioMixerGroup projectileGroup;
+    public AudioMixerGroup[] mixerGroups;
 
 
     private void Awake()
@@ -72,10 +73,16 @@ public class SoundManager : MonoBehaviour
         audioSource.spatialBlend = 0;
         audioSource.playOnAwake = false;
 
-        projectileGroup = audioMixer.FindMatchingGroups("Projectiles")[0];
+        InvokeRepeating(nameof(CleanAudioObjects), 15, 10);
+
+        //mixerGroups = audioMixer.FindMatchingGroups("Master");
 
     }
-   
+
+    public static void PlayGunSound()
+    {
+        PlayEffect(Singleton.gunSound, Singleton.transform.position, Singleton.gunVolume, 1, 0, 0.4f, 4, 30);
+    }
 
     /// <summary>
     /// Use "coin", "button", or "interact" to play those sounds
@@ -95,8 +102,7 @@ public class SoundManager : MonoBehaviour
         {
             case "coin":
                 state = State.Playing;
-                audioSource.volume = coinVolume;
-                audioSource.PlayOneShot(coinSound);
+                PlayEffect(coinSound, transform.position, coinVolume, 1, 0, priority: 80);
                 playSound = false;
                 break;
             case "button":
@@ -119,8 +125,7 @@ public class SoundManager : MonoBehaviour
                 break;
             case "gun":
                 state = State.Playing;
-                audioSource.volume = gunVolume;
-                audioSource.PlayOneShot(gunSound);
+                PlayEffect(gunSound, transform.position, gunVolume, 1, 0, 0.4f, 4, 30);
                 playSound = false;
                 break;
             default:
@@ -131,19 +136,71 @@ public class SoundManager : MonoBehaviour
             state = State.Empty;
         }
     }
-    public static void PlayEffect(AudioClip clip, Vector3 location, float volume = 1, float pitch = 1, float spatBlend = 1, float minDist = 1f, float maxDist = 10f)
+    private bool CheckForChild(string name, out GameObject obj)
+    {
+        var child = transform.Find(name);
+
+        if (child != null)
+        {
+            obj = child.gameObject;
+            return true;
+        }
+        else
+        {
+            obj = null;
+            return false;
+        }
+
+        
+    }
+    private static bool StringContains(string str, string subStr)
+    {
+        if (str.Contains(subStr, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    private static void SetMixerGroup(string soundName, AudioSource audio)
+    {
+        if (StringContains(soundName, "projectile"))
+        {
+            audio.outputAudioMixerGroup = Singleton.mixerGroups[1];
+        }
+        else if (StringContains(soundName, "fire"))
+        {
+            audio.outputAudioMixerGroup = Singleton.mixerGroups[0];
+        }
+        else if (StringContains(soundName, "fx"))
+        {
+            audio.outputAudioMixerGroup = Singleton.mixerGroups[2];
+        }
+        else if (StringContains(soundName, "enemy"))
+        {
+            audio.outputAudioMixerGroup = Singleton.mixerGroups[3];
+        }
+    }
+
+    public static void PlayEffect(AudioClip clip, Vector3 location, float volume = 1, float pitch = 1, float spatBlend = 1, float minDist = 1f, float maxDist = 10f, int priority = 100)
     {
         if (Singleton.transform.childCount >= 50)
         {
             return;
         }
+        GameObject obj;
 
-        GameObject obj = new GameObject(clip.name);
-        obj.AddComponent<AudioSource>();
-        
+        Singleton.CheckForChild(clip.name, out obj);
+        if (obj == null)
+        {
+            obj = new GameObject(clip.name);
+            obj.AddComponent<AudioSource>();
+        }
+
         obj.transform.position = location;
         obj.transform.parent = Singleton.transform;
-        
 
         AudioSource audioSource = obj.GetComponent<AudioSource>();
 
@@ -155,14 +212,45 @@ public class SoundManager : MonoBehaviour
         audioSource.volume = volume;
         audioSource.spatialBlend = spatBlend;
         audioSource.pitch = pitch;
-        
+        audioSource.priority = priority;
 
-        audioSource.outputAudioMixerGroup = Singleton.projectileGroup;
+        SetMixerGroup(clip.name, audioSource);
         
         audioSource.PlayOneShot(clip, volume);
-        Destroy(obj, clip.length);
+        //Destroy(obj, clip.length);
         
         
+    }
+
+    public void CleanAudioObjects()
+    {
+        AudioSource[] children = GetComponentsInChildren<AudioSource>();
+        if (children.Length <= 2)
+        {
+            return;
+        }
+        List<GameObject> toBeDeleted = new List<GameObject>();
+        foreach (var child in children)
+        {
+            if (child.gameObject.CompareTag("Soundtrack") || child.gameObject == gameObject)
+            {
+                continue;
+            }
+            if (child.isPlaying == false && child.gameObject.CompareTag("Soundtrack") == false)
+            {
+                toBeDeleted.Add(child.gameObject);
+            }
+            else
+            {
+                continue;
+            }
+        }
+        Debug.Log($"Cleaning {toBeDeleted.Count} audio objects");
+        for (int i = 0; i < toBeDeleted.Count; i++)
+        {
+            DestroyImmediate(toBeDeleted[i]);
+            toBeDeleted.Remove(toBeDeleted[i]);
+        }
     }
 
     // Update is called once per frame
