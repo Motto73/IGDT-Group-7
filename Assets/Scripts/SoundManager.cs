@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -50,7 +51,7 @@ public class SoundManager : MonoBehaviour
 
     //private bool testSounds = false;
     public AudioMixer audioMixer;
-    private AudioMixerGroup projectileGroup;
+    public AudioMixerGroup[] mixerGroups;
 
 
     private void Awake()
@@ -72,7 +73,9 @@ public class SoundManager : MonoBehaviour
         audioSource.spatialBlend = 0;
         audioSource.playOnAwake = false;
 
-        projectileGroup = audioMixer.FindMatchingGroups("Projectiles")[0];
+        InvokeRepeating(nameof(CleanAudioObjects), 15, 10);
+
+        //mixerGroups = audioMixer.FindMatchingGroups("Master");
 
     }
    
@@ -131,19 +134,61 @@ public class SoundManager : MonoBehaviour
             state = State.Empty;
         }
     }
+    private GameObject CheckForChild(string name)
+    {
+        GameObject child = null;
+        child = transform.Find(name).gameObject;
+
+        return child;
+    }
+    private static bool StringContains(string str, string subStr)
+    {
+        if (str.Contains(subStr, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    private static void SetMixerGroup(string soundName, AudioSource audio)
+    {
+        if (StringContains(soundName, "projectile"))
+        {
+            audio.outputAudioMixerGroup = Singleton.mixerGroups[1];
+        }
+        else if (StringContains(soundName, "fire"))
+        {
+            audio.outputAudioMixerGroup = Singleton.mixerGroups[0];
+        }
+        else if (StringContains(soundName, "fx"))
+        {
+            audio.outputAudioMixerGroup = Singleton.mixerGroups[2];
+        }
+    }
+
     public static void PlayEffect(AudioClip clip, Vector3 location, float volume = 1, float pitch = 1, float spatBlend = 1, float minDist = 1f, float maxDist = 10f)
     {
         if (Singleton.transform.childCount >= 50)
         {
             return;
         }
+        GameObject obj;
 
-        GameObject obj = new GameObject(clip.name);
-        obj.AddComponent<AudioSource>();
-        
+        GameObject child = Singleton.CheckForChild(clip.name);
+        if (child != null)
+        {
+            obj = child;
+        }
+        else
+        {
+            obj = new GameObject(clip.name);
+            obj.AddComponent<AudioSource>();
+        }
+
         obj.transform.position = location;
         obj.transform.parent = Singleton.transform;
-        
 
         AudioSource audioSource = obj.GetComponent<AudioSource>();
 
@@ -155,14 +200,40 @@ public class SoundManager : MonoBehaviour
         audioSource.volume = volume;
         audioSource.spatialBlend = spatBlend;
         audioSource.pitch = pitch;
-        
 
-        audioSource.outputAudioMixerGroup = Singleton.projectileGroup;
+        SetMixerGroup(clip.name, audioSource);
         
         audioSource.PlayOneShot(clip, volume);
-        Destroy(obj, clip.length);
+        //Destroy(obj, clip.length);
         
         
+    }
+
+    public void CleanAudioObjects()
+    {
+        AudioSource[] children = GetComponentsInChildren<AudioSource>();
+        List<GameObject> toBeDeleted = new List<GameObject>();
+        foreach (var child in children)
+        {
+            if (child.gameObject.CompareTag("Soundtrack") || child.gameObject == gameObject)
+            {
+                continue;
+            }
+            if (child.isPlaying == false && child.gameObject.CompareTag("Soundtrack") == false)
+            {
+                toBeDeleted.Add(child.gameObject);
+            }
+            else
+            {
+                continue;
+            }
+        }
+        Debug.Log($"Cleaning {toBeDeleted.Count} audio objects");
+        for (int i = 0; i < toBeDeleted.Count; i++)
+        {
+            Destroy(toBeDeleted[i]);
+            toBeDeleted.Remove(toBeDeleted[i]);
+        }
     }
 
     // Update is called once per frame
