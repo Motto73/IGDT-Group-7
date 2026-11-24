@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3142540970471089622}
-  - component: {fileID: 5350402300692169311}
+  - component: {fileID: -4151372261187818885}
   m_Layer: 0
   m_Name: Gun_RPG
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 5477050860038958078}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5350402300692169311
+--- !u!114 &-4151372261187818885
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,23 +42,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 1625862884377330101}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd41d0dea1070704c8d9b3ff4c8b9af0, type: 3}
+  m_Script: {fileID: 11500000, guid: 4a5ca774d99641445896c8388381324e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gun
+  m_EditorClassIdentifier: '::'
   GunName: RPG
   GunSprite: {fileID: 2301260171902665849, guid: 5dc1c6247ed82b54ebf4bf0f569afcd8, type: 3}
   DisplayModel: {fileID: 8378731357783957093, guid: f845550ff6a556a4cad52776d0f87ebc, type: 3}
-  rarity: 4
-  SellValue: 5000
-  BuyValue: 10000
-  FireRate: 5
+  rarity: 0
+  SellValue: 100
+  BuyValue: 200
+  FireRate: 0.33
   RecoilPerShot: 2
-  Damage: 10000
+  Damage: 1000
   BulletThickness: 0.05
   muzzle: {fileID: 2670692789425402455}
   mzlFlash: {fileID: 8135280853393628771, guid: 23ca08e807573934a936871bdc9a73b2, type: 3}
   hitSurface: {fileID: 7460874000810555393, guid: 73b1261b5e64fa64b802b4bda6220876, type: 3}
   bulletCube: {fileID: 7247935674447687392, guid: be922b35157efdd4895e85e66c3978e6, type: 3}
+  ExploVFX: {fileID: 8135280853393628771, guid: 6a3c3e313b2ec5e45a303c89b77a37fd, type: 3}
+  ExploRadius: 4
+  DisableThis: {fileID: 4444929767530016038}
 --- !u!1001 &5442843968257903637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -131,6 +134,11 @@ PrefabInstance:
 --- !u!4 &2670692789425402455 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -1253996098385199550, guid: b3d21136af2df06418d64758f3184075, type: 3}
+  m_PrefabInstance: {fileID: 5442843968257903637}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4444929767530016038 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8513859187771203891, guid: b3d21136af2df06418d64758f3184075, type: 3}
   m_PrefabInstance: {fileID: 5442843968257903637}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &5477050860038958078 stripped

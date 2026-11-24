@@ -11,16 +11,21 @@ public class Gun : MonoBehaviour
     [SerializeField] private float BuyValue = 200f;
     [SerializeField] private float FireRate = 2f;
     [SerializeField] private float RecoilPerShot = .025f;
-    [SerializeField] private float Damage = 10f;
-    [SerializeField] private float BulletThickness = 0.05f;
-    [SerializeField] private Transform muzzle;
-    [SerializeField] private GameObject mzlFlash;
-    [SerializeField] private GameObject hitSurface;
-    [SerializeField] private GameObject bulletCube;
+    [SerializeField] public float Damage = 10f;
+    [SerializeField] public float BulletThickness = 0.05f;
+    [SerializeField] public Transform muzzle;
+    [SerializeField] public GameObject mzlFlash;
+    [SerializeField] public GameObject hitSurface;
+    [SerializeField] public GameObject bulletCube;
 
     private float _timer;
     private bool spent;
-    private float recoil;
+    public float recoil;
+
+    private void Start()
+    {
+        _timer = 1 / FireRate;
+    }
 
     private void Update()
     {

@@ -73,8 +73,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 230be65322e7ecf4ca9a4b2214eb50cb, type: 3}
   guns:
   - {fileID: 5483194361507074526, guid: 79c7d25bf10a3c14499f16c0bf255f77, type: 3}
-  - {fileID: 5350402300692169311, guid: 3cf2a7f41e3bea649b25c5bf5e5ec6d2, type: 3}
-  - {fileID: 7570939209529062732, guid: 64ef2a1b777cda048abcf7f7947fe83e, type: 3}
+  - {fileID: -4151372261187818885, guid: 3cf2a7f41e3bea649b25c5bf5e5ec6d2, type: 3}
+  - {fileID: 2871322512187182513, guid: 64ef2a1b777cda048abcf7f7947fe83e, type: 3}
   NumSlots: 8
   slots: []
   slotTemplate: {fileID: 8829168429301618451, guid: 2a2464dd81ae48e4d8c04b74b420567e, type: 3}
