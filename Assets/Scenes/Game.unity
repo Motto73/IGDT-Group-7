@@ -8246,7 +8246,7 @@ MonoBehaviour:
   priceText: {fileID: 2144327685}
   nameText: {fileID: 923176537}
   turret: {fileID: 0}
-  gun: {fileID: 7136270379218797780, guid: d820b5c50d3761547a706677f939db57, type: 3}
+  gun: {fileID: 5350402300692169311, guid: 3cf2a7f41e3bea649b25c5bf5e5ec6d2, type: 3}
 --- !u!114 &637286934
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11690,7 +11690,7 @@ PrefabInstance:
     - target: {fileID: 8503306736492998894, guid: 53f41492e0717f34f98381da19602f83, type: 3}
       propertyPath: gun
       value: 
-      objectReference: {fileID: 7136270379218797780, guid: 786c7b89bfb8e4249b2ee4c802580a5a, type: 3}
+      objectReference: {fileID: 5483194361507074526, guid: 79c7d25bf10a3c14499f16c0bf255f77, type: 3}
     - target: {fileID: 8503306736492998894, guid: 53f41492e0717f34f98381da19602f83, type: 3}
       propertyPath: turret
       value: 
@@ -24206,7 +24206,7 @@ MonoBehaviour:
   priceText: {fileID: 1000161341}
   nameText: {fileID: 476949670}
   turret: {fileID: 0}
-  gun: {fileID: 5483194361507074526, guid: 79c7d25bf10a3c14499f16c0bf255f77, type: 3}
+  gun: {fileID: 7570939209529062732, guid: 64ef2a1b777cda048abcf7f7947fe83e, type: 3}
 --- !u!114 &1664971384
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -77,8 +77,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   GunName: AK
-  GunSprite: {fileID: 21300000, guid: 441e6ade30aba29478a908e0fe84195b, type: 3}
-  DisplayModel: {fileID: 1851690078198561221, guid: 103d83ea812e1a4469681c574dca4d1a, type: 3}
+  GunSprite: {fileID: 3966075356156402977, guid: 5131272e8488e1042acd5953953c767d, type: 3}
+  DisplayModel: {fileID: 9205150625696769256, guid: b2ab8fdb8051cbc4c91c2d3dc5e4f3c3, type: 3}
   rarity: 3
   SellValue: 5000
   BuyValue: 10000

@@ -65,9 +65,16 @@ MonoBehaviour:
   - {fileID: 971146133214233694, guid: 911d17c830f644c41b99543b14e3c33a, type: 3}
   - {fileID: 8425341662282935078, guid: c34e11e4f14f3234eb8b73675c601f4c, type: 3}
   - {fileID: 6999409402418164613, guid: 2f28f965557430a4ca288207ed92b6ee, type: 3}
+  sounds:
+  - {fileID: 8300000, guid: 12042e92d29289945981f41cb27bf04c, type: 3}
+  - {fileID: 8300000, guid: 12042e92d29289945981f41cb27bf04c, type: 3}
+  - {fileID: 8300000, guid: 3f379a59c81e4b64bb1e2b624ec8345e, type: 3}
+  - {fileID: 8300000, guid: def127d299313a443b6460bb2a510564, type: 3}
+  - {fileID: 8300000, guid: 230be65322e7ecf4ca9a4b2214eb50cb, type: 3}
   guns:
-  - {fileID: 7136270379218797780, guid: 786c7b89bfb8e4249b2ee4c802580a5a, type: 3}
-  - {fileID: 7136270379218797780, guid: d820b5c50d3761547a706677f939db57, type: 3}
+  - {fileID: 5483194361507074526, guid: 79c7d25bf10a3c14499f16c0bf255f77, type: 3}
+  - {fileID: 5350402300692169311, guid: 3cf2a7f41e3bea649b25c5bf5e5ec6d2, type: 3}
+  - {fileID: 7570939209529062732, guid: 64ef2a1b777cda048abcf7f7947fe83e, type: 3}
   NumSlots: 8
   slots: []
   slotTemplate: {fileID: 8829168429301618451, guid: 2a2464dd81ae48e4d8c04b74b420567e, type: 3}

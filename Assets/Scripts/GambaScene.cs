@@ -8,6 +8,7 @@ public class GambaScene : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private TextMeshPro moneyText;
     [SerializeField] private List<Turret> turrets = new List<Turret>();
+    [SerializeField] private List<AudioClip> sounds = new List<AudioClip>();
     [SerializeField] private List<Gun> guns = new List<Gun>();
     [SerializeField] private int NumSlots = 8;
     [SerializeField] private List<GambaSlot> slots = new List<GambaSlot>();
@@ -114,6 +115,7 @@ public class GambaScene : MonoBehaviour
                     moneyText.text = $"Collect your {slot.SlotTurret.GetTotalStars()} star {slot.SlotTurret.TurretName}!";
 
                 GambaMachine.FlashSignal(rarity, chosenSlot.PrizeRarity);
+                SoundManager.PlayEffect(GetAudio(chosenSlot.PrizeRarity), ReallyHackyAndBadWayToDoTheAudioButIKindaDontCareRightNow);
             }
             speedmod = Mathf.Pow(Mathf.InverseLerp(0, rollTime, rollTimer), 2) * dummyMaxSpeed;
         }
@@ -218,6 +220,11 @@ public class GambaScene : MonoBehaviour
 
         textPos.transform.position = textPos0.position + (textPos1.position - textPos0.position) * x;
         slotsContainer.transform.position = slotPos0.position + (slotPos1.position - slotPos0.position) * x;
+    }
+
+    AudioClip GetAudio(Rarity rar)
+    {
+        return sounds[(int)rar];
     }
 
     public bool CanRoll()
