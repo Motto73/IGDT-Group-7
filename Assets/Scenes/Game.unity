@@ -4881,7 +4881,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6418580996957126866, guid: 5e8324abf53a3e944a490a1a3e3c4a9f, type: 3}
       propertyPath: ShrinkObjective
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6924320143502136313, guid: 5e8324abf53a3e944a490a1a3e3c4a9f, type: 3}
       propertyPath: m_LocalScale.x
