@@ -84,12 +84,13 @@ MonoBehaviour:
   BuyValue: 10000
   FireRate: 5
   RecoilPerShot: 2
-  Damage: 10000
+  Damage: 20
   BulletThickness: 0.05
   muzzle: {fileID: 8010706836588159016}
   mzlFlash: {fileID: 8135280853393628771, guid: 23ca08e807573934a936871bdc9a73b2, type: 3}
   hitSurface: {fileID: 7460874000810555393, guid: 73b1261b5e64fa64b802b4bda6220876, type: 3}
   bulletCube: {fileID: 7247935674447687392, guid: be922b35157efdd4895e85e66c3978e6, type: 3}
+  recoil: 0
 --- !u!1001 &6331035903941278969
 PrefabInstance:
   m_ObjectHideFlags: 0
