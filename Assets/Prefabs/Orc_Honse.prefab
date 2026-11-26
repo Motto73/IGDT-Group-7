@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 141971228244484595}
   - component: {fileID: 7147405360146287053}
+  - component: {fileID: 1772002236895683982}
   m_Layer: 7
   m_Name: Orc_Honse
   m_TagString: Untagged
@@ -89,6 +90,7 @@ MonoBehaviour:
   Nodes: {fileID: 0}
   Finished: 0
   IsDead: 0
+  currentNode: 0
   Target: {fileID: 1093942903556295263}
   Physicsbody: {fileID: 2349198976190091302}
   Visual: {fileID: 1668372712790315884}
@@ -96,6 +98,20 @@ MonoBehaviour:
   GibPrefab: {fileID: 5919992941612475439, guid: 5837a88b0e054b04d9a50903248e1b63, type: 3}
   OnHitPrefab: {fileID: 1395714352155584673, guid: fd7de4fba05ac99418ed950f69340b93, type: 3}
   DotEffects: []
+--- !u!114 &1772002236895683982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3100585618565630551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f1821ddfa81b74aaeab62aeb3c9c35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  SpawnThis: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}
+  Amount: 12
 --- !u!1 &4004876258168785796
 GameObject:
   m_ObjectHideFlags: 0

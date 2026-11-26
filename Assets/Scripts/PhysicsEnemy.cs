@@ -24,7 +24,7 @@ public class PhysicsEnemy : MonoBehaviour
     public bool Finished = false;
     public bool IsDead;
     private Vector3[] nodes;
-    private int currentNode = 0;
+    public int currentNode = 0;
 
     [SerializeField] private Transform Target;
     public Rigidbody Physicsbody;

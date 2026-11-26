@@ -3,6 +3,7 @@ using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
 /// GameManager ties all separate systems together. Use GameManager.Singleton for access
@@ -101,6 +102,15 @@ public class GameManager : MonoBehaviour
         //TODO make the objective roll down the path and kill all remaining mobs on it
         //TODO announce that spawn moved
         //TODO maybe custom pathfind for bosses so they cant be killed this way
+    }
+
+    public void AddEnemyLate(PhysicsEnemy e, Vector3 pos, PhysicsEnemy owner)
+    {
+        var x = Instantiate(e, Singleton.transform);
+        x.transform.position = pos;
+        x.Nodes = owner.Nodes;
+        x.currentNode = owner.currentNode;
+        Waves[WaveCounter].AddEnemyLate(x);
     }
 
     void Addwave(Wave wav)
@@ -252,6 +262,11 @@ public class GameManager : MonoBehaviour
         public void Finish()
         {
             IsFinished = true;
+        }
+
+        public void AddEnemyLate(PhysicsEnemy enemy)
+        {
+            Enemies.Add(enemy);
         }
 
         void SpawnNext()
