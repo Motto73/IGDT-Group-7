@@ -18,6 +18,7 @@ public class UpgradeableStatGUI : MonoBehaviour
     [SerializeField] private Sprite star_none;
     private List<Button> buttons = new List<Button>();
     private UpgradeableStat theStat;
+    public UpgradeGUI OwnerGUI;
 
     public void LoadStats(UpgradeableStat stat, string name)
     {
@@ -61,6 +62,7 @@ public class UpgradeableStatGUI : MonoBehaviour
 
     public void UpgradePressed()
     {
+        if (OwnerGUI) OwnerGUI.RefreshPrice();
         if(theStat.CanUpgrade() && GameManager.Singleton.GetCash() >= theStat.GetCurrentPrice())
         {
             GameManager.Singleton.AddCash(-(int)theStat.GetCurrentPrice());

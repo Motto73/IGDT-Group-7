@@ -30,7 +30,7 @@ public class MovementAudioControl : MonoBehaviour
     float stepDelay = 0;
     bool playing;
     int flip = 0;
-    double nextStepTime = 0;
+    float nextStepTime = 0;
     bool waitingForSound = false;
     Vector3 lastPos;
 
@@ -83,6 +83,37 @@ public class MovementAudioControl : MonoBehaviour
         
     }
 
+    /// <summary>
+    /// Clip length divided by speed
+    /// </summary>
+    /// <param name="speed"></param>
+    async Awaitable PlayTimed(float speed)
+    {
+        if (playerController.IsPlayerMoving(tolerance) == false && stepAudioSource.isPlaying)
+        {
+            //Debug.Log("Stop step sound");
+            stepAudioSource.Stop();
+            playing = false;
+            return;
+        }
+        
+
+        stepAudioSource.pitch = Random.Range(1 - pitchRange, 1 + pitchRange);
+        stepAudioSource.volume = Random.Range(stepVolume - volumeRange, stepVolume + volumeRange);
+
+        float length = stepAudioSource.clip.length / speed;
+        float currentTime = Time.time;
+        
+        if (playerController.IsPlayerMoving(tolerance) && currentTime > nextStepTime && playerController.Grounded)
+        {
+            playing = true;
+            stepAudioSource.PlayOneShot(hardStep);
+            
+            nextStepTime = Time.time + length;
+            //Debug.Log($"Player step sound");
+        }
+    }
+
     private void DetectSurface(bool useDefaultSound)
     {
         if (!playerController.IsPlayerMoving(tolerance))
@@ -122,12 +153,14 @@ public class MovementAudioControl : MonoBehaviour
         
     }
 
-    void Update()
+    async Awaitable Update()
     {
         //CheckMovement();
         //DetectSurface(true);
-        
-        PlayMovementSound();
+
+        //PlayMovementSound();
+        float mod = playerController.ChecVelocity();
+        await PlayTimed(mod);
         
     }
     

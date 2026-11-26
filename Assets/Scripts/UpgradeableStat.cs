@@ -34,6 +34,14 @@ public class UpgradeableStat
         return BaseValue + AddPerUpgrade * GetTotalUpgrades();
     }
 
+    public float GetSellValue()
+    {
+        float value = 0;
+        for (int i = 0; i < Upgrades + Stars; i++)
+            value += UpgradePrice + PriceIncrease * i;
+        return value * 0.5f;
+    }
+
     public float GetCurrentPrice()
     {
         return UpgradePrice + GetTotalUpgrades() * PriceIncrease;

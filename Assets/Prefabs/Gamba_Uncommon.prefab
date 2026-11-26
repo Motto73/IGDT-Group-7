@@ -848,6 +848,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8195936222290696400}
   - component: {fileID: 5960332926721151380}
+  - component: {fileID: 7297169373556440044}
+  - component: {fileID: 2758619115930395821}
+  - component: {fileID: 1739160123752995736}
   m_Layer: 0
   m_Name: Gamba_Uncommon
   m_TagString: Untagged
@@ -863,7 +866,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7280506873588835055}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.7599945, y: 0.08072233, z: -7.5599976}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 1
@@ -893,6 +896,275 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &7297169373556440044
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7280506873588835055}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1946295, y: 2.2786558, z: 1}
+  m_Center: {x: -0.008502552, y: 1.0584316, z: 3.432975e-11}
+--- !u!114 &2758619115930395821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7280506873588835055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67e3b2b864ce114480bfd9255fb0ed0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+--- !u!114 &1739160123752995736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7280506873588835055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e358c19dc7cc2f42a47f232aa727a5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  rarity: 1
+  anim_unc:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.88630235
+      outSlope: 0.88630235
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.1070563
+      value: 0.09488425
+      inSlope: 0.0044985344
+      outSlope: 0.0044985344
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.50610024
+    - serializedVersion: 3
+      time: 0.19979534
+      value: 0.00285473
+      inSlope: -0.035219092
+      outSlope: -0.035219092
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.8902283
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0.0014057755
+      inSlope: -0.0018107299
+      outSlope: -0.0018107299
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  anim_rare:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 23.525505
+      outSlope: 23.525505
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.14896752
+      value: 3.5045362
+      inSlope: -20.198849
+      outSlope: -20.198849
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.022908743
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -4.1179814
+      outSlope: -4.1179814
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  anim_epic:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 194.37202
+      outSlope: 194.37202
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.025754627
+      value: 5.005979
+      inSlope: -4.4376273
+      outSlope: -4.4376273
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.035350814
+    - serializedVersion: 3
+      time: 0.09592252
+      value: 0.029668491
+      inSlope: -1.8224292
+      outSlope: -1.8224292
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.110322915
+      value: 6.032735
+      inSlope: -25.813972
+      outSlope: -25.813972
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.02856756
+    - serializedVersion: 3
+      time: 0.998291
+      value: 0
+      inSlope: -1.1010578
+      outSlope: -1.1010578
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.19157842
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  anim_leg:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 6333.6235
+      outSlope: 6333.6235
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.00068221986
+      value: 4.320924
+      inSlope: 0.014024437
+      outSlope: 0.014024437
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0.08475598
+    - serializedVersion: 3
+      time: 0.0698018
+      value: -0.5987035
+      inSlope: -0.3082229
+      outSlope: -0.3082229
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.07660359
+      value: 9.0359335
+      inSlope: 0.22961341
+      outSlope: 0.22961341
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.124557614
+      value: -2.0765328
+      inSlope: -1.7921896
+      outSlope: -1.7921896
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.17704803
+      value: 14.509577
+      inSlope: 0.12292463
+      outSlope: 0.12292463
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.29882044
+      value: -5.3056707
+      inSlope: -1.0908566
+      outSlope: -1.0908566
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.3852055
+      value: 18.343634
+      inSlope: -1.2924912
+      outSlope: -1.2924912
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.8079381
+      value: 1.289978
+      inSlope: -8.537947
+      outSlope: -8.537947
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -6.7164702
+      outSlope: -6.7164702
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  flashThis: {fileID: 2792181481165788829}
 --- !u!1 &7362693362698047023
 GameObject:
   m_ObjectHideFlags: 0

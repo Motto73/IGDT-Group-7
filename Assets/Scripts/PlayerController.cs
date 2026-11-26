@@ -31,7 +31,9 @@ public class PlayerController : MonoBehaviour
     Camera cam;
     float fov;
     float fovtimer;
+    float aimfovtimer;
     bool isSprinting;
+    public bool isAiming;
 
     Vector2 moveInput;
     bool jumpPressed;
@@ -103,7 +105,13 @@ public class PlayerController : MonoBehaviour
 
         fovtimer += Time.deltaTime * (isSprinting ? 4: -4);
         fovtimer = Mathf.Clamp01(fovtimer);
-        cam.fieldOfView = Mathf.Lerp(fov, fov * 1.25f, fovtimer);
+        aimfovtimer += Time.deltaTime * (isAiming ? 8 : -8);
+        aimfovtimer = Mathf.Clamp01(aimfovtimer);
+
+        if (aimfovtimer > fovtimer)
+            cam.fieldOfView = Mathf.Lerp(fov, fov * .5f, aimfovtimer);
+        else 
+            cam.fieldOfView = Mathf.Lerp(fov, fov * 1.25f, fovtimer);
     }
 
     void FixedUpdate()
@@ -313,5 +321,17 @@ public class PlayerController : MonoBehaviour
             moving = true;
         }
         return moving;
+    }
+
+    public float ChecVelocity()
+    {
+        if (isSprinting == true)
+        {
+            return 2;
+        }
+        else
+        {
+            return 1;
+        }
     }
 }

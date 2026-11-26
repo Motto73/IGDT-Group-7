@@ -34,10 +34,21 @@ public class PathnodesVisualizer : MonoBehaviour
     float doomTimer = 0;
     bool finished = false;
 
+    //Cake script
+    CakeController cakeScript;
+
     private void Start()
     {
         maxHP = ObjectiveHealth;
         scale = transform.localScale;
+
+        if (Objective != null)
+        {
+            if (Objective.TryGetComponent<CakeController>(out cakeScript))
+            {
+                cakeScript.AssignPieceHealths(maxHP);
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -124,6 +135,14 @@ public class PathnodesVisualizer : MonoBehaviour
     public void DealDamage(float dmg)
     {
         ObjectiveHealth -= dmg;
+        if (cakeScript)
+        {
+            cakeScript.UpdateState(dmg);
+        }
+        else
+        {
+            Debug.Log("Something went wrong with cake script");
+        }
         if (ShrinkObjective)
             Objective.transform.localScale = Mathf.InverseLerp(0, maxHP, ObjectiveHealth) * scale;
     }

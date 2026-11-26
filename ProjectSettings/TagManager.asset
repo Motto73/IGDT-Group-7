@@ -9,6 +9,8 @@ TagManager:
   - Hard
   - Shop
   - Bloody
+  - Trash
+  - Soundtrack
   layers:
   - Default
   - TransparentFX

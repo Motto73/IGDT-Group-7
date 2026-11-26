@@ -1679,7 +1679,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": 1.0,
-    "m_FloatType": 1,
+    "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
         "x": 0.0,
@@ -3131,7 +3131,7 @@
     "m_Title": "Flicker",
     "m_Position": {
         "x": -2960.0,
-        "y": 457.99993896484377
+        "y": 457.9999694824219
     }
 }
 
@@ -3530,7 +3530,7 @@
     "m_Title": "Screen",
     "m_Position": {
         "x": -1521.0,
-        "y": 255.0
+        "y": 254.99993896484376
     }
 }
 

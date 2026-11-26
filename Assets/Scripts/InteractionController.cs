@@ -142,7 +142,13 @@ public class InteractionController : MonoBehaviour
                     SoundManager.playSound = true;
                     ShowMenu(shopMenu);
                 }
-                if(hit.collider.TryGetComponent<GambaMachine>(out GambaMachine gambaMachineScript) && interactButton.WasPressedThisFrame())
+                if (hit.collider.CompareTag("Trash") && interactButton.WasPressedThisFrame())
+                {
+                    GameManager.Singleton.Inventory.Sell();
+                    SoundManager.soundName = "interact";
+                    SoundManager.playSound = true;
+                }
+                if (hit.collider.TryGetComponent<GambaMachine>(out GambaMachine gambaMachineScript) && interactButton.WasPressedThisFrame())
                 {
                     SoundManager.soundName = "interact";
                     SoundManager.playSound = true;

@@ -3,6 +3,7 @@ using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
 /// GameManager ties all separate systems together. Use GameManager.Singleton for access
@@ -38,6 +39,8 @@ public class GameManager : MonoBehaviour
     public PlayerInventory Inventory;
     public BasicHud HUD;
 
+    [SerializeField] List<WaveObject> WaveObjects = new List<WaveObject>();
+
 
     void Awake()
     {
@@ -47,42 +50,13 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        //TODO -- a better way to create waves
-        var wave0 = new Wave("First");
-        wave0.AddGroup(e_Big, 3);
-        wave0.AddGroup(e_Small, 3);
-        wave0.AddGroup(e_Medium, 3);
-        Addwave(wave0);
-
-        var wave1 = new Wave("Second");
-        wave1.AddGroup(e_Medium, 10);
-        wave1.AddGroup(e_Small, 5);
-        wave1.AddGroup(e_Big, 10);
-        wave1.AddGroup(e_Small, 25);
-        Addwave(wave1);
-        
-        var wave2 = new Wave("Third");
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        wave2.AddGroup(e_Medium, 10);
-        wave2.AddGroup(e_Small, 5);
-        wave2.AddGroup(e_Big, 10);
-        wave2.AddGroup(e_Small, 25);
-        Addwave(wave2);
+        foreach(var w in WaveObjects)
+        {
+            var nw = new Wave(w.name);
+            foreach (var g in w.Groups)
+                nw.AddGroup(g.Enemy, g.Count);
+            Addwave(nw);
+        }
 
         ShowTurretPlacements(false);
     }
@@ -128,6 +102,15 @@ public class GameManager : MonoBehaviour
         //TODO make the objective roll down the path and kill all remaining mobs on it
         //TODO announce that spawn moved
         //TODO maybe custom pathfind for bosses so they cant be killed this way
+    }
+
+    public void AddEnemyLate(PhysicsEnemy e, Vector3 pos, PhysicsEnemy owner)
+    {
+        var x = Instantiate(e, Singleton.transform);
+        x.transform.position = pos;
+        x.Nodes = owner.Nodes;
+        x.currentNode = owner.currentNode;
+        Waves[WaveCounter].AddEnemyLate(x);
     }
 
     void Addwave(Wave wav)
@@ -279,6 +262,11 @@ public class GameManager : MonoBehaviour
         public void Finish()
         {
             IsFinished = true;
+        }
+
+        public void AddEnemyLate(PhysicsEnemy enemy)
+        {
+            Enemies.Add(enemy);
         }
 
         void SpawnNext()

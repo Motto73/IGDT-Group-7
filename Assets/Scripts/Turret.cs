@@ -132,9 +132,34 @@ public class Turret : MonoBehaviour
 
     void ShuffleUpgradeable(UpgradeableStat stat, GambaScene.Rarity rar)
     {
-        if(stat.MaxUpgrades > 0)
+
+        if (stat.MaxUpgrades > 0)
         {
-            stat.Stars += (int)rar;
+            float[] chances = { 100, 0, 0, 0, 0 };
+
+            if (rar == GambaScene.Rarity.Uncommon) chances = new float[] { 80, 20, 10, 5, 1 };
+            if (rar == GambaScene.Rarity.Rare) chances = new float[] { 0, 80, 20, 10, 5 };
+            if (rar == GambaScene.Rarity.Epic) chances = new float[] { 0, 0, 80, 20, 10 };
+            if (rar == GambaScene.Rarity.Legendary) chances = new float[] { 0, 0, 0, 80, 20 };
+
+            var total = 0f;
+            foreach (var chance in chances) total += chance;
+            var decider = Random.Range(0, total);
+
+            int stars = 0;
+            float sum = 0;
+            for (int i = 0; i < chances.Length; i++)
+            {
+                sum += chances[i];
+
+                if (sum > decider)
+                {
+                    stars = i;
+                    break;
+                }
+            }
+
+            stat.Stars += stars;
         }
     }
 
@@ -246,7 +271,18 @@ public class Turret : MonoBehaviour
 
     public float GetSellValue()
     {
-        return 200;
+        float value = 100;
+        value += EngageRange.GetSellValue();
+        value += DirectDamage.GetSellValue();
+        value += PierceCount.GetSellValue();
+        value += FireRate.GetSellValue();
+        return value;
+    }
+
+    public void Sell()
+    {
+        GameManager.Singleton.AddCash((int)GetSellValue());
+        Destroy(gameObject);
     }
 
     public virtual PhysicsEnemy GetCustomEnemy()
@@ -297,7 +333,6 @@ public class Turret : MonoBehaviour
     {
         return EngageRange.Stars + DirectDamage.Stars + FireRate.Stars + PierceCount.Stars;
     }
-
 
     private void OnDrawGizmosSelected()
     {
