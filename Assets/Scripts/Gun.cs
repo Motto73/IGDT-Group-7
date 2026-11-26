@@ -45,7 +45,13 @@ public class Gun : MonoBehaviour
                 spent = true;
             }
         }
+        GameManager.Singleton.LocalPlayer.isAiming = Mouse.current.rightButton.isPressed;
         OnUpdate(Time.deltaTime);
+    }
+
+    private void OnDisable()
+    {
+        GameManager.Singleton.LocalPlayer.isAiming = false;
     }
 
     public float GetSellValue()
