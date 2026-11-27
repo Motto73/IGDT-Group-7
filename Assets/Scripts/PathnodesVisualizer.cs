@@ -29,8 +29,8 @@ public class PathnodesVisualizer : MonoBehaviour
 
     private GameObject roller;
 
-    List<PhysicsEnemy> doomed = new List<PhysicsEnemy>();
-    bool killed = false;
+    [HideInInspector] public List<PhysicsEnemy> doomed = new List<PhysicsEnemy>();
+    [HideInInspector] public bool killed = false;
     float doomTimer = 0;
     bool finished = false;
 

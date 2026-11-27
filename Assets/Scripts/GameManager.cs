@@ -55,6 +55,7 @@ public class GameManager : MonoBehaviour
             var nw = new Wave(w.name);
             foreach (var g in w.Groups)
                 nw.AddGroup(g.Enemy, g.Count);
+            nw.SpeedMult = w.SpawnIntervalMultiplier;
             Addwave(nw);
         }
 
@@ -110,6 +111,8 @@ public class GameManager : MonoBehaviour
         x.transform.position = pos;
         x.Nodes = owner.Nodes;
         x.currentNode = owner.currentNode;
+        if(owner.Nodes.killed)
+            owner.Nodes.doomed.Add(x);
         Waves[WaveCounter].AddEnemyLate(x);
     }
 
@@ -194,7 +197,7 @@ public class GameManager : MonoBehaviour
 
     public float GetSpawnInterval()
     {
-        return spawnInterval;
+        return spawnInterval * Waves[WaveCounter].SpeedMult;
     }
 
     [System.Serializable]
@@ -207,6 +210,7 @@ public class GameManager : MonoBehaviour
         public bool SpawningFinished;
         public bool IsStarted;
         public int EnemyCount;
+        public float SpeedMult;
         public List<PhysicsEnemy> Enemies = new List<PhysicsEnemy>();
 
         public int counter = 0;

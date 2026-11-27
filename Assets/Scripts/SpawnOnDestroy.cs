@@ -13,9 +13,14 @@ public class SpawnOnDestroy : MonoBehaviour
 
     private void OnDestroy()
     {
-        for(int i = 0; i < Amount; i++)
+        var center = target.Physicsbody.transform.position;
+        for (int i = 0; i < Amount; i++)
         {
-            GameManager.Singleton.AddEnemyLate(SpawnThis, target.Physicsbody.transform.position, target);
+            var radius = 1f + 0.1f * Amount;
+            var angle = (float)i / Amount * Mathf.PI * 2;
+            var add = radius * new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle));
+            var pos = center + add;
+            GameManager.Singleton.AddEnemyLate(SpawnThis, pos, target);
         }
     }
 }

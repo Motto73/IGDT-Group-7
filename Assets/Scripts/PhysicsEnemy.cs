@@ -38,7 +38,7 @@ public class PhysicsEnemy : MonoBehaviour
     private int stuckFails = 0;
 
     [SerializeField] private List<DotInstance> DotEffects = new List<DotInstance>();
-    private Material mat;
+    List<Material> mats = new List<Material>();
     private float dmgFlash = 0;
     private float dmgPoison = 0;
     private float dmgBleed = 0;
@@ -56,12 +56,14 @@ public class PhysicsEnemy : MonoBehaviour
         //Look at second node
         Visual.LookAt(nodes[1]);
 
-        //Store a ref to material for later
-        mat = Visual.GetComponentInChildren<SkinnedMeshRenderer>()?.material;
-
         animator = GetComponentInChildren<Animator>();
         hpBar = GetComponentInChildren<HpBarGUI>();
         if (hpBar) hpBar.gameObject.SetActive(false);
+
+        foreach(var rend in GetComponentsInChildren<Renderer>())
+        {
+            mats.Add(rend.material);
+        }
     }
 
     private void FixedUpdate()
@@ -205,9 +207,12 @@ public class PhysicsEnemy : MonoBehaviour
         dmgFlash = Mathf.Clamp01(dmgFlash - Time.deltaTime * 3);
         dmgPoison = Mathf.Clamp01(dmgPoison + Time.deltaTime * 3 * (hasPoison ? 1 : -1));
         dmgBleed = Mathf.Clamp01(dmgBleed + Time.deltaTime * 3 * (hasBleed ? 1 : -1));
-        mat?.SetFloat("_DamageFlash", dmgFlash);
-        mat?.SetFloat("_Poison", dmgPoison);
-        mat?.SetFloat("_Bleed", dmgBleed);
+        foreach (var mat in mats)
+        {
+            mat?.SetFloat("_DamageFlash", dmgFlash);
+            mat?.SetFloat("_Poison", dmgPoison);
+            mat?.SetFloat("_Bleed", dmgBleed);
+        }
     }
 
     void Bleed(bool large = false)

@@ -5,6 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public class WaveObject : ScriptableObject
 {
+    public float SpawnIntervalMultiplier = 1;
     public List<Group> Groups = new List<Group>();
 
     [System.Serializable]
