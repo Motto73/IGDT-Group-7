@@ -137,7 +137,7 @@ public class PathnodesVisualizer : MonoBehaviour
         ObjectiveHealth -= dmg;
         if (cakeScript)
         {
-            cakeScript.UpdateState(dmg);
+            cakeScript.UpdateState(dmg, ObjectiveHealth, maxHP);
         }
         else
         {

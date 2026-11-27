@@ -10,7 +10,7 @@ public class CakeController : MonoBehaviour
     /// <summary>
     /// Children under the cake
     /// </summary>
-    private Dictionary<GameObject, float> pieces = new Dictionary<GameObject, float>();
+    private List<GameObject> pieces = new List<GameObject>();
 
     private bool tryAssignAgain = false;
 
@@ -27,7 +27,7 @@ public class CakeController : MonoBehaviour
             }
             else
             {
-                pieces.Add(child.gameObject, 0);
+                pieces.Add(child.gameObject);
             }
         }
         Debug.Log("Cake pieces count: " + pieces.Count);
@@ -45,9 +45,9 @@ public class CakeController : MonoBehaviour
                 {
                     int childCount = transform.childCount;
                     GameObject child = transform.GetChild(i).gameObject;
-                    if (pieces.ContainsKey(child))
+                    if (pieces.Contains(child))
                     {
-                        pieces[child] = maxHealth / childCount;
+                        //pieces[child] = maxHealth / childCount;
                     }
                     else
                     {
@@ -69,87 +69,91 @@ public class CakeController : MonoBehaviour
 
     private bool UpdatePieceHealth(GameObject piece, float damage)
     {
-        
-        if (pieces[piece] >= damage)
-        {
-            pieces[piece] -= damage;
-            return true;
-        }
-        else if (piece.activeInHierarchy == true)
-        {
-            pieces[piece] = 0;
-            return false;
-        }
-        else return false;
+
+        //if (pieces[piece] >= damage)
+        //{
+        //    pieces[piece] -= damage;
+        //    return true;
+        //}
+        //else if (piece.activeInHierarchy == true)
+        //{
+        //    pieces[piece] = 0;
+        //    return false;
+        //}
+        //else return false;
+        return false;
     }
 
-    private void RemovePiece(GameObject obj)
+    private void DeactivatePiece(GameObject obj)
     {
         Debug.Log("Cake piece has been eaten!");
         obj.SetActive(false);
-        pieces.Remove(obj);
+        //pieces.Remove(obj);
     }
     
 
 
-    public void UpdateState(float damage)
+    public void UpdateState(float damage, float health, float maxHealth)
     {
         bool removePiece = false;
         bool initAgain = false;
-
+        float normalizedHealth = Mathf.Clamp01(health / maxHealth);
+        float count = pieces.Count * normalizedHealth;
         GameObject objToRemove = null;
 
-        foreach (var piece in pieces)
+        for (int i = 0; i < pieces.Count; i++)
         {
-            if (piece.Value > 0)
+            if (i >= count)
             {
-                initAgain = false;
-                removePiece = !UpdatePieceHealth(piece.Key, damage);
+                DeactivatePiece(pieces[i]);
+                ////initAgain = false;
+                //removePiece = !UpdatePieceHealth(piece.Key, damage);
 
-                if (removePiece == true)
-                {
-                    objToRemove = piece.Key;
-                }
-                break;
+                //if (removePiece == true)
+                //{
+                //    objToRemove = piece.Key;
+                //}
+                
             }
-            else
-            {
-                initAgain = true;
-                Debug.Log($"Piece {piece.Key.name} for some reason has {piece.Value} health");
-                continue;
-            }
+            //else
+            //{
+            //    initAgain = true;
+            //    Debug.Log($"Piece {piece.Key.name} for some reason has {piece.Value} health");
+            //    continue;
+            //}
         }
 
-        if (initAgain == true)
-        {
-            AssignPieceHealths(maxObjHP);
-        }
+        //if (initAgain == true)
+        //{
+        //    AssignPieceHealths(maxObjHP);
+        //}
 
-        if (objToRemove != null)
-        {
-            RemovePiece(objToRemove);
-        }
+        //if (objToRemove != null)
+        //{
+        //    DeactivatePiece(objToRemove);
+        //}
     }
 
     public bool EatFirstPiece(float damage)
     {
-        bool removePiece = false;
+        //bool removePiece = false;
 
-        GameObject firstChild = transform.GetChild(0).gameObject;
-        if (pieces.ContainsKey(firstChild))
-        {
-            removePiece = !UpdatePieceHealth(firstChild, damage);
-            if (removePiece == true)
-            {
-                RemovePiece(firstChild);
-                return false;
-            }
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        //GameObject firstChild = transform.GetChild(0).gameObject;
+        //if (pieces.ContainsKey(firstChild))
+        //{
+        //    removePiece = !UpdatePieceHealth(firstChild, damage);
+        //    if (removePiece == true)
+        //    {
+        //        DeactivatePiece(firstChild);
+        //        return false;
+        //    }
+        //    return true;
+        //}
+        //else
+        //{
+        //    return false;
+        //}
+        return false;
 
     }
 
