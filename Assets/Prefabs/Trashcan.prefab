@@ -251,6 +251,7 @@ GameObject:
   - component: {fileID: 2220276893536222401}
   - component: {fileID: 4918889510187793841}
   - component: {fileID: 2809463544172053983}
+  - component: {fileID: 580883224892125782}
   m_Layer: 0
   m_Name: Trashcan
   m_TagString: Trash
@@ -352,3 +353,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.156724, y: 2.1567237, z: 2.3893785}
   m_Center: {x: 0, y: 0, z: 1.1946893}
+--- !u!114 &580883224892125782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8506222991237355175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67e3b2b864ce114480bfd9255fb0ed0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable

@@ -24,6 +24,8 @@ public class Gun : MonoBehaviour
     private bool spent;
     public float recoil;
 
+    Vector3 sway;
+
     private void Start()
     {
         _timer = 1 / FireRate;
@@ -128,5 +130,12 @@ public class Gun : MonoBehaviour
     public virtual void OnFireReady()
     {
 
+    }
+
+    private void LateUpdate()
+    {
+        //TODO weapon sway
+        transform.localPosition = new Vector3(0, 0, -recoil);
+        transform.position += sway;
     }
 }
