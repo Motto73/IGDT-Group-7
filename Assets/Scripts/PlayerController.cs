@@ -189,6 +189,11 @@ public class PlayerController : MonoBehaviour
         groundNormal = Vector3.up;
     }
 
+    public void AddImpact(Vector3 vec)
+    {
+        rb.AddForce(vec);
+    }
+
     void Move()
     {
         //OOB
@@ -198,6 +203,7 @@ public class PlayerController : MonoBehaviour
             transform.position = resetPos;
         }
 
+
         Vector3 wishDir =
             pivot.forward * moveInput.y +
             pivot.right * moveInput.x;
@@ -205,18 +211,8 @@ public class PlayerController : MonoBehaviour
         if (wishDir.sqrMagnitude > 1f)
             wishDir.Normalize();
 
-        // Only follow the surface if it's actually walkable.
-        if (grounded)
-        {
-            wishDir = Vector3.ProjectOnPlane(wishDir, groundNormal);
-
-            if (wishDir.sqrMagnitude > 0.001f)
-                wishDir.Normalize();
-        }
-
         Vector3 velocity = rb.linearVelocity;
 
-        // Only accelerate horizontal movement.
         Vector3 horizontalVelocity = new Vector3(
             velocity.x,
             0f,
@@ -226,19 +222,34 @@ public class PlayerController : MonoBehaviour
         var sprint = Keyboard.current.leftShiftKey.isPressed;
         float mod = sprint ? 2f : 1f;
 
-        Vector3 targetVelocity = wishDir * moveSpeed * mod;
+        if (grounded)
+        {
+            wishDir = Vector3.ProjectOnPlane(wishDir, groundNormal);
 
-        Vector3 velocityChange =
-            targetVelocity - horizontalVelocity;
+            if (wishDir.sqrMagnitude > 0.001f)
+                wishDir.Normalize();
 
-        velocityChange = Vector3.ClampMagnitude(
-            velocityChange,
-            acceleration * Time.fixedDeltaTime * mod
-        );
+            Vector3 targetVelocity = wishDir * moveSpeed * mod;
 
-        rb.AddForce(velocityChange, ForceMode.VelocityChange);
+            Vector3 velocityChange = targetVelocity - horizontalVelocity;
 
-        isSprinting = rb.linearVelocity.magnitude > 0.1 && sprint;
+            velocityChange = Vector3.ClampMagnitude(
+                velocityChange,
+                acceleration * Time.fixedDeltaTime * mod
+            );
+
+            rb.AddForce(velocityChange, ForceMode.VelocityChange);
+        }
+        else if (wishDir.sqrMagnitude > 0.001f)
+        {
+            // Air control: only accelerate in the desired direction.
+            Vector3 velocityChange = wishDir * 10 * Time.fixedDeltaTime;
+
+            rb.AddForce(velocityChange, ForceMode.VelocityChange);
+        }
+
+        isSprinting = horizontalVelocity.magnitude > 0.1f && sprint;
+
     }
 
     public void Disable()

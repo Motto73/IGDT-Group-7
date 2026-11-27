@@ -41,6 +41,13 @@ public class GunRPG : Gun
                 {
                     enemy.DealDamage(Damage);
                 }
+                else
+                {
+                    var p = hh.GetComponentInParent<PlayerController>();
+                    if (p) p.AddImpact((hh.transform.position - hp).normalized / Mathf.Clamp(Vector3.Distance(hh.transform.position, hp), 0.2f, 10f) * 1000);
+
+                }
+                
             }
 
         }
