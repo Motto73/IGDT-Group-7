@@ -10,7 +10,7 @@ public class CakeTest : MonoBehaviour
     {
         cake = GameObject.FindAnyObjectByType<CakeController>();
         HP = maxHP;
-        cake.AssignPieceHealths(maxHP);
+        //cake.AssignPieceHealths(maxHP);
 
         InvokeRepeating("EatCake", 1, 1);
     }
@@ -18,9 +18,9 @@ public class CakeTest : MonoBehaviour
     private void EatCake()
     {
         Debug.Log("Eating cake for testing");
-        float dmg = 10;
+        float dmg = 5;
         HP -= dmg;
-        cake.UpdateState(dmg);
+        cake.UpdateState(dmg, HP, maxHP);
     }
 
 
