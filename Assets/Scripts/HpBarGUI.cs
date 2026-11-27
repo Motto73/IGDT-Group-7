@@ -3,6 +3,7 @@ using UnityEngine;
 public class HpBarGUI : MonoBehaviour
 {
     Material _mat;
+    float r = 1;
 
     void Start()
     {
@@ -13,7 +14,13 @@ public class HpBarGUI : MonoBehaviour
 
     public void SetHpRatio(float h)
     {
+        r = h;
+    }
+
+    //Didn't work same frame as enabling, so just do it in fixedupdate
+    private void FixedUpdate()
+    {
         if (_mat)
-            _mat.SetFloat("_Ratio", h);
+            _mat.SetFloat("_Ratio", r);
     }
 }
