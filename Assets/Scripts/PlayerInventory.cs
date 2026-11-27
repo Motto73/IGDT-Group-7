@@ -109,16 +109,29 @@ public class PlayerInventory : MonoBehaviour
                     Slots[i].SetGunActive(true);
                 }
             }
+            //Show sell price
+            if (selectedSlot >= 0 && !Slots[selectedSlot].IsEmpty())
+            {
+                if (Slots[selectedSlot].Item.ItemType == InventoryItemType.Turret)
+                    foreach (var t in DisplaySellRpice.Texts)
+                        t.text = $"Sell for {(int)Slots[selectedSlot].Item.Content.GetComponent<Turret>().GetSellValue()}";
+                else if (Slots[selectedSlot].Item.ItemType == InventoryItemType.Weapon)
+                    foreach (var t in DisplaySellRpice.Texts)
+                        t.text = $"Sell for {(int)Slots[selectedSlot].Item.Content.GetComponent<Gun>().GetSellValue()}";
+            }
+            else
+                foreach (var t in DisplaySellRpice.Texts)
+                    t.text = "";
         }
     }
 
     public void Sell()
     {
-        Debug.Log("Selling current slot ig");
         if(selectedSlot >= 0 && selectedSlot < 10)
         {
             if (!Slots[selectedSlot].IsEmpty())
             {
+                Debug.Log("Selling current slot ig");
                 if (Slots[selectedSlot].Item.ItemType == InventoryItemType.Turret)
                 {
                     var t = Slots[selectedSlot].Item.Content;
