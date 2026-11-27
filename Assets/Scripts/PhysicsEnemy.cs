@@ -252,6 +252,13 @@ public class PhysicsEnemy : MonoBehaviour
         }
     }
 
+    public void Scale(int wave)
+    {
+        MaxHealth *= Mathf.Pow(GameManager.Singleton.GlobalWaveScaler, wave);
+        CurrentHealth = MaxHealth;
+        Debug.Log($"Scaled to {Mathf.Pow(GameManager.Singleton.GlobalWaveScaler, wave)}, at wave {wave}");
+    }
+
     public void Kill()
     {
         if (!IsDead)

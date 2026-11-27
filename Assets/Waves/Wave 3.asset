@@ -12,16 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c866353eb56899548916f5f09c1a553a, type: 3}
   m_Name: Wave 3
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
+  SpawnIntervalMultiplier: 0.5
   Groups:
-  - Count: 3
-    Enemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
-  - Count: 25
-    Enemy: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}
-  - Count: 10
-    Enemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
+  - Count: 2
+    Enemy: {fileID: 3511626662268193531, guid: 925b1e231d1120b48a4b678f997d58ef, type: 3}
   - Count: 10
     Enemy: {fileID: 940528534650485334, guid: d2dca8477f4898f4080b115c8dc38ca8, type: 3}
-  - Count: 20
-    Enemy: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}
-  - Count: 20
+  - Count: 2
+    Enemy: {fileID: 7147405360146287053, guid: 06fe4fe4e46a63b43b94378bb469e3cf, type: 3}
+  - Count: 15
     Enemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
+  - Count: 2
+    Enemy: {fileID: 7147405360146287053, guid: 06fe4fe4e46a63b43b94378bb469e3cf, type: 3}
+  - Count: 30
+    Enemy: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}

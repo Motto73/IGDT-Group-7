@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
 
     public PathnodesVisualizer ActivePath;
 
+    public float GlobalWaveScaler = 1.1f;
+
     [Header("Enemies")]
     [SerializeField] private PhysicsEnemy PEnemy;
     [SerializeField] private PhysicsEnemy e_Small;
@@ -111,6 +113,7 @@ public class GameManager : MonoBehaviour
         x.transform.position = pos;
         x.Nodes = owner.Nodes;
         x.currentNode = owner.currentNode;
+        x.Scale(WaveCounter);
         if(owner.Nodes.killed)
             owner.Nodes.doomed.Add(x);
         Waves[WaveCounter].AddEnemyLate(x);
@@ -279,6 +282,7 @@ public class GameManager : MonoBehaviour
             enemy.transform.position = Singleton.ActivePath.GetNodes()[0];
             //Save current nodes, so even if path changes they just stay on their doomed lane
             enemy.Nodes = Singleton.ActivePath;
+            enemy.Scale(Singleton.WaveCounter);
             Enemies.Add(enemy);
             counter++;
             if (counter >= EnemyCount)
