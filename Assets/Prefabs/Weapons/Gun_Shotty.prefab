@@ -49,12 +49,14 @@ MonoBehaviour:
   GunSprite: {fileID: 3966075356156402977, guid: 5131272e8488e1042acd5953953c767d, type: 3}
   DisplayModel: {fileID: 8436145771366761381, guid: 98278260566977c4b979aef650d7a67d, type: 3}
   rarity: 3
-  SellValue: 5000
-  BuyValue: 10000
-  FireRate: 5
+  SellValue: 0
+  BuyValue: 0
+  FireRate: 1
+  Pellets: 10
+  Accuracy: 0.99
   RecoilPerShot: 2
-  Damage: 20
-  BulletThickness: 0.05
+  Damage: 10
+  BulletThickness: 0.03
   muzzle: {fileID: 9128922924332484274}
   mzlFlash: {fileID: 8135280853393628771, guid: 23ca08e807573934a936871bdc9a73b2, type: 3}
   hitSurface: {fileID: 7460874000810555393, guid: 73b1261b5e64fa64b802b4bda6220876, type: 3}

@@ -10,6 +10,8 @@ public class Gun : MonoBehaviour
     [SerializeField] private float SellValue = 100f;
     [SerializeField] private float BuyValue = 200f;
     [SerializeField] private float FireRate = 2f;
+    [SerializeField] private int Pellets = 1;
+    [SerializeField] private float Accuracy = 1;
     [SerializeField] private float RecoilPerShot = .025f;
     [SerializeField] public float Damage = 10f;
     [SerializeField] public float BulletThickness = 0.05f;
@@ -72,34 +74,42 @@ public class Gun : MonoBehaviour
 
         SoundManager.PlayGunSound();
 
-        var hp = Camera.main.transform.position + Camera.main.transform.forward * 1000;
-
-        if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit, 1000))
+        for (int i = 0; i < Pellets; i++)
         {
-            hp = hit.point;
-            var enemy = hit.collider.GetComponentInParent<PhysicsEnemy>();
-            //Hit enemy, deal damage and effects
-            if (enemy)
+
+            var hp = Camera.main.transform.position + Camera.main.transform.forward * 1000;
+            var deviate = i * (1f - Accuracy);
+            var r = Random.Range(0, deviate);
+            var d = Random.Range(0, 2 * Mathf.PI);
+            var add = Camera.main.transform.up * Mathf.Sin(d) * r + Camera.main.transform.right * Mathf.Cos(d) * r;
+
+            if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward + add, out RaycastHit hit, 1000))
             {
-                enemy.DealDamage(Damage, hit.point, hit.normal);
+                hp = hit.point;
+                var enemy = hit.collider.GetComponentInParent<PhysicsEnemy>();
+                //Hit enemy, deal damage and effects
+                if (enemy)
+                {
+                    enemy.DealDamage(Damage, hit.point, hit.normal);
+                }
+                else
+                {
+                    var splat = hit.collider.GetComponent<TerrainSplatTest>();
+                    //Hit terrain, draw a bullet splat
+                    if (splat)
+                        splat.ApplySplat(TerrainSplatTest.SplatType.Bullet, hit.point, 0.1f);
+                    var h = Instantiate(hitSurface);
+                    h.transform.SetParent(GameManager.Singleton.transform);
+                    h.transform.position = hit.point;
+                    h.transform.LookAt(h.transform.position + hit.normal);
+                }
             }
-            else
-            {
-                var splat = hit.collider.GetComponent<TerrainSplatTest>();
-                //Hit terrain, draw a bullet splat
-                if (splat)
-                    splat.ApplySplat(TerrainSplatTest.SplatType.Bullet, hit.point, 0.1f);
-                var h = Instantiate(hitSurface);
-                h.transform.SetParent(GameManager.Singleton.transform);
-                h.transform.position = hit.point;
-                h.transform.LookAt(h.transform.position + hit.normal);
-            }
+            var bc = Instantiate(bulletCube, GameManager.Singleton.transform);
+            bc.transform.position = muzzle.transform.position + (hp - muzzle.transform.position) * 0.5f;
+            bc.transform.LookAt(hp);
+            bc.transform.localScale = new Vector3(BulletThickness, BulletThickness, (hp - muzzle.transform.position).magnitude);
+            Destroy(bc, 1f / 30f);
         }
-        var bc = Instantiate(bulletCube, GameManager.Singleton.transform);
-        bc.transform.position = muzzle.transform.position + (hp - muzzle.transform.position) * 0.5f;
-        bc.transform.LookAt(hp);
-        bc.transform.localScale = new Vector3(BulletThickness, BulletThickness, (hp - muzzle.transform.position).magnitude);
-        Destroy(bc, 1f / 30f);
     }
 
     public virtual void OnRecoil()
