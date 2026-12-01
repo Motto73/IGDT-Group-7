@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   GunName: Shotgun
-  GunSprite: {fileID: 3966075356156402977, guid: 5131272e8488e1042acd5953953c767d, type: 3}
+  GunSprite: {fileID: 5032395067365248511, guid: 32c1b9361b6c0cb43ad80c2bbdd81c02, type: 3}
   DisplayModel: {fileID: 8436145771366761381, guid: 98278260566977c4b979aef650d7a67d, type: 3}
   rarity: 3
   SellValue: 0

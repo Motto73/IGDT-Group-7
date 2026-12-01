@@ -1128,10 +1128,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
+  IsActiveAndRealAndStuff: 1
   TurretName: Ballista
   Explanation: Slow firing but hard hitting, the Rat Ballista takes on the sniper
     role. Focuses on the biggest enemy.
-  TurretSprite: {fileID: 0}
+  TurretSprite: {fileID: 3284473811373165518, guid: 822809ff1e312404fb8ed9b281ac33e4, type: 3}
   EngageRange:
     BaseValue: 40
     AddPerUpgrade: 10
