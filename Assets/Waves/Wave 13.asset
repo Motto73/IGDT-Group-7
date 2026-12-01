@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wave 13
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
   SpawnIntervalMultiplier: 0.65
+  Description: Calm before the storm...
   Groups:
   - Count: 5
     Enemy: {fileID: 7147405360146287053, guid: 06fe4fe4e46a63b43b94378bb469e3cf, type: 3}

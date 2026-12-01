@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wave 12
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
   SpawnIntervalMultiplier: 0.7
+  Description: Da BIG BOSS is here!
   Groups:
   - Count: 1
     Enemy: {fileID: 3511626662268193531, guid: d3d6fb4017f495f47becd8fdb560d3b7, type: 3}

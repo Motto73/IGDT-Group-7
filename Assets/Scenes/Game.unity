@@ -603,6 +603,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ActivePath: {fileID: 1759928401}
+  GlobalWaveScaler: 1.1
   PEnemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}
   e_Small: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}
   e_Medium: {fileID: 940528534650485334, guid: d2dca8477f4898f4080b115c8dc38ca8, type: 3}
@@ -620,7 +621,7 @@ MonoBehaviour:
   - {fileID: 2024794497}
   - {fileID: 746660695}
   ShowPlacements: 0
-  WaveInterval: 1
+  WaveInterval: 5
   spawnInterval: 0.5
   LocalPlayer: {fileID: 0}
   Inventory: {fileID: 0}
@@ -5392,7 +5393,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 6.1, y: -22}
+  m_AnchoredPosition: {x: 6.1, y: -25}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &365993760
@@ -5415,7 +5416,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Next wave in s
+  m_text: 'Next wave in 0s
+
+    Wave 0: ez pz wave'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 43e1e420f06794b4e9d64c45df7bf0f0, type: 2}
   m_sharedMaterial: {fileID: 1989345471147349476, guid: 43e1e420f06794b4e9d64c45df7bf0f0, type: 2}
@@ -5450,7 +5453,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 1
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1

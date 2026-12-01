@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wave 0
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
   SpawnIntervalMultiplier: 1
+  Description: Introduction
   Groups:
   - Count: 3
     Enemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}

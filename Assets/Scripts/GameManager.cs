@@ -52,12 +52,14 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        //Collect all wave objects into real waves
         foreach(var w in WaveObjects)
         {
             var nw = new Wave(w.name);
             foreach (var g in w.Groups)
                 nw.AddGroup(g.Enemy, g.Count);
             nw.SpeedMult = w.SpawnIntervalMultiplier;
+            nw.Description = w.Description;
             Addwave(nw);
         }
 
@@ -91,7 +93,7 @@ public class GameManager : MonoBehaviour
             else
             {
                 waveAnnouncer.gameObject.SetActive(true);
-                waveAnnouncer.text = $"Next wave in {(int)(WaveInterval - waveTimer)} seconds...";
+                waveAnnouncer.text = $"Next wave in {(int)(WaveInterval - waveTimer)} seconds...\nWave {WaveCounter + 1}: {Waves[WaveCounter].Description}";
                 waveTimer += Time.deltaTime;
             }
         }
@@ -215,6 +217,7 @@ public class GameManager : MonoBehaviour
         public int EnemyCount;
         public float SpeedMult;
         public List<PhysicsEnemy> Enemies = new List<PhysicsEnemy>();
+        public string Description;
 
         public int counter = 0;
         private float timer = 0;

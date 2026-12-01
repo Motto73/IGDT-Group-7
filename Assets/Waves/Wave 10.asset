@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wave 10
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
   SpawnIntervalMultiplier: 0.75
+  Description: They really want that cake, huh.
   Groups:
   - Count: 10
     Enemy: {fileID: 3511626662268193531, guid: e156aeb29eca1ea4ab8aa19887ec887f, type: 3}

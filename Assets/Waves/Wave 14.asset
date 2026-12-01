@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wave 14
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
   SpawnIntervalMultiplier: 0.65
+  Description: ALL OUT! This is literally every orc they have left.
   Groups:
   - Count: 1
     Enemy: {fileID: 3511626662268193531, guid: d3d6fb4017f495f47becd8fdb560d3b7, type: 3}

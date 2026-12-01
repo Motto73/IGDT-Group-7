@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wave 7
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
   SpawnIntervalMultiplier: 0.33
+  Description: 'Goblin Invasion 2: Electric Boogaloo'
   Groups:
   - Count: 30
     Enemy: {fileID: 5002350468493811892, guid: 5881157cb180a9c45a3ea5e8f7c2a14a, type: 3}

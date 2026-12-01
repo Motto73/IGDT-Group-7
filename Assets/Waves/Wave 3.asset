@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Wave 3
   m_EditorClassIdentifier: Assembly-CSharp::WaveObject
   SpawnIntervalMultiplier: 0.5
+  Description: Evil Goblin Invasion
   Groups:
   - Count: 2
     Enemy: {fileID: 3511626662268193531, guid: 925b1e231d1120b48a4b678f997d58ef, type: 3}
