@@ -117,10 +117,11 @@ MonoBehaviour:
   PullStrength: 20
   MaxHealth: 33
   CurrentHealth: 33
-  DropsCash: 10
+  DropsCash: 20
   Nodes: {fileID: 0}
   Finished: 0
   IsDead: 0
+  currentNode: 0
   Target: {fileID: 3848132790029041833}
   Physicsbody: {fileID: 3524725556198352722}
   Visual: {fileID: 8025203278538388828}

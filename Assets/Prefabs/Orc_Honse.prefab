@@ -86,7 +86,7 @@ MonoBehaviour:
   PullStrength: 20
   MaxHealth: 500
   CurrentHealth: 500
-  DropsCash: 1000
+  DropsCash: 500
   Nodes: {fileID: 0}
   Finished: 0
   IsDead: 0
