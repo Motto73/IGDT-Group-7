@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Terrain3.1
+  m_Shader: {fileID: -6465566751694194690, guid: 9f70a6cc60c9fd0409e8be6ee1491329, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Damage:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Grass:
+        m_Texture: {fileID: 2800000, guid: 9aaaaff5fcaa54a449ad8308d0de9124, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 10309, guid: 0000000000000000f000000000000000, type: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Path:
+        m_Texture: {fileID: 2800000, guid: c78707d67a6abb844b0e8a807331c219, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Rock:
+        m_Texture: {fileID: 2800000, guid: 776648e42711efe4bbac1b3ba9b35ff4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Texture2DAsset_de81a03eccb048f2aaaa7ffbaebf10ea_Out_0_Texture2D:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TextureMap:
+        m_Texture: {fileID: 2800000, guid: 2a7b01241103e7745b710d38be46bfa8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _GrassCrumbs1: 0.58
+    - _GrassCrumbs2: 0.75
+    - _GrassNoiseScale: 0.61
+    - _PathCrumbs2: 0.784
+    - _PathCruumbs: 0.648
+    - _PathNoiseScale: 1.38
+    - _PxScale: 0.43
+    - _QueueControl: 0
+    - _QueueOffset: 0
+    - _RockCrumbs1: 0.8
+    - _RockCrumbs2: 0.52
+    - _RockNoiseScale: 0.94
+    m_Colors:
+    - _GrassCrumbColor1: {r: 0.25490198, g: 0.47058827, b: 0.18039216, a: 1}
+    - _GrassCrumbColor2: {r: 0.6117647, g: 0.73333335, b: 0.31764707, a: 1}
+    - _GrassDark: {r: 0.25490198, g: 0.47058827, b: 0.18039216, a: 1}
+    - _GrassLight: {r: 0.6117647, g: 0.73333335, b: 0.31764707, a: 1}
+    - _GrassMedium: {r: 0.41960788, g: 0.6, b: 0.2392157, a: 1}
+    - _PathDark: {r: 0.6313726, g: 0.43529415, b: 0.31764707, a: 1}
+    - _PathLight: {r: 0.7803922, g: 0.65882355, b: 0.5372549, a: 1}
+    - _PathMedium: {r: 0.69803923, g: 0.5372549, b: 0.4156863, a: 1}
+    - _PathRandom: {r: 0.4431373, g: 0.2627451, b: 0.23529413, a: 1}
+    - _PathRandom2: {r: 0.8431373, g: 0.77647066, b: 0.6509804, a: 1}
+    - _RockCrumbColor1: {r: 0.6117647, g: 0.65882355, b: 0.64705884, a: 1}
+    - _RockCrumbColor2: {r: 0.20784315, g: 0.27058825, b: 0.29411766, a: 1}
+    - _RockDark: {r: 0.20784315, g: 0.27058825, b: 0.29411766, a: 1}
+    - _RockLight: {r: 0.20784315, g: 0.27058825, b: 0.29411766, a: 1}
+    - _RockMedium: {r: 0.47058827, g: 0.54901963, b: 0.54509807, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!114 &6415914475081575808
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10

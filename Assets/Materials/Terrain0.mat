@@ -29,7 +29,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Grass:
-        m_Texture: {fileID: 2800000, guid: 47680db1dcbcc4a44a06bb49f4048b53, type: 3}
+        m_Texture: {fileID: 2800000, guid: 9aaaaff5fcaa54a449ad8308d0de9124, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -37,15 +37,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Path:
-        m_Texture: {fileID: 2800000, guid: e0a8f170395e1974b9ff4e04099b16f8, type: 3}
+        m_Texture: {fileID: 2800000, guid: c78707d67a6abb844b0e8a807331c219, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Rock:
-        m_Texture: {fileID: 2800000, guid: 80bc946e28a91384f84c378812ff0845, type: 3}
+        m_Texture: {fileID: 2800000, guid: 776648e42711efe4bbac1b3ba9b35ff4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TextureMap:
-        m_Texture: {fileID: 2800000, guid: dfb69a46916affc498bdba1bf8f66367, type: 3}
+        m_Texture: {fileID: 2800000, guid: 64b4652e274291c49a5bed442c2709fa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
