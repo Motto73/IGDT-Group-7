@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +11,7 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private SlotGUI GUI;
     [SerializeField] private RectTransform GUIHolder;
     [SerializeField] private int selectedSlot = 1;
+    [SerializeField] private float turretBlockPlacementRadius = 2f;
     [SerializeField] private GameObject test;
     public GameObject PlacementCube;
     public GameObject PlacementSphere;
@@ -32,6 +34,7 @@ public class PlayerInventory : MonoBehaviour
         SelectSlot();
         TurretPlacement();
     }
+    public static List<Turret> spots = new List<Turret>();
 
     private void TurretPlacement()
     {
@@ -42,6 +45,7 @@ public class PlayerInventory : MonoBehaviour
             if(slot != null && !slot.IsEmpty() && slot.Item != null && slot.Item.ItemType == InventoryItemType.Turret)
             {
                 show = true;
+                bool canPlace = false;
                 if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit0, 10, LayerMask.GetMask("TurretPlacement", "Default")))
                 {
                     PlacementCube.transform.position = hit0.point;
@@ -49,11 +53,30 @@ public class PlayerInventory : MonoBehaviour
                     var radius = slot.GetRadius() * 2;
                     PlacementSphere.transform.localScale = new Vector3(radius, radius, radius);
                     if (hit0.collider.gameObject.layer != 9)
+                    {
                         PlacementCube.GetComponent<Renderer>().material = badMaterial;
-                    else PlacementCube.GetComponent<Renderer>().material = goodMaterial;
+                        canPlace = false;
+                    }
+                    else
+                    {
+                        var isDist = true;
+                        foreach(var t in spots)
+                            if (Vector3.Distance(t.transform.position, hit0.point) < turretBlockPlacementRadius)
+                                isDist = false;
+                        if (isDist)
+                        {
+                            PlacementCube.GetComponent<Renderer>().material = goodMaterial;
+                            canPlace = true;
+                        }
+                        else
+                        {
+                            PlacementCube.GetComponent<Renderer>().material = badMaterial;
+                            canPlace = false;
+                        }
+                    }
                 }
                 //Yes, we do make 2 raycasts. This is cus I want to make sure it only places on correct spot
-                if (Mouse.current.leftButton.wasPressedThisFrame && !GameManager.Singleton.LocalPlayer.IsDisabled)
+                if (Mouse.current.leftButton.wasPressedThisFrame && !GameManager.Singleton.LocalPlayer.IsDisabled && canPlace)
                 {
                     if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out RaycastHit hit, 10, LayerMask.GetMask("TurretPlacement")))
                     {
@@ -256,12 +279,15 @@ public class PlayerInventory : MonoBehaviour
             //For now, just disable the turret
             t.gameObject.SetActive(false);
             SlotGUI.SetStuff(SlotIndex, t.TurretName);
+
+            if (spots.Contains(t)) spots.Remove(t);
         }
 
         public void RemoveTurret(Vector3 pos)
         {
             if(Item != null && Item.ItemType == InventoryItemType.Turret)
             {
+                spots.Add(Item.Content.GetComponent<Turret>());
                 Item.Content.transform.position = pos;
                 Item.Content.SetActive(true);
                 SlotGUI.SetStuff(SlotIndex, "");

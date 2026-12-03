@@ -48,7 +48,7 @@ MonoBehaviour:
   GunName: Shotgun
   GunSprite: {fileID: 5032395067365248511, guid: 32c1b9361b6c0cb43ad80c2bbdd81c02, type: 3}
   DisplayModel: {fileID: 8436145771366761381, guid: 98278260566977c4b979aef650d7a67d, type: 3}
-  rarity: 3
+  rarity: 2
   SellValue: 0
   BuyValue: 0
   FireRate: 1

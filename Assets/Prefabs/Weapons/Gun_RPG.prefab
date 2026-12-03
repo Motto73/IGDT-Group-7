@@ -48,10 +48,12 @@ MonoBehaviour:
   GunName: RPG
   GunSprite: {fileID: 2301260171902665849, guid: 5dc1c6247ed82b54ebf4bf0f569afcd8, type: 3}
   DisplayModel: {fileID: 8378731357783957093, guid: f845550ff6a556a4cad52776d0f87ebc, type: 3}
-  rarity: 0
+  rarity: 4
   SellValue: 100
   BuyValue: 200
   FireRate: 0.33
+  Pellets: 1
+  Accuracy: 1
   RecoilPerShot: 2
   Damage: 1000
   BulletThickness: 0.05
@@ -59,6 +61,7 @@ MonoBehaviour:
   mzlFlash: {fileID: 8135280853393628771, guid: 23ca08e807573934a936871bdc9a73b2, type: 3}
   hitSurface: {fileID: 7460874000810555393, guid: 73b1261b5e64fa64b802b4bda6220876, type: 3}
   bulletCube: {fileID: 7247935674447687392, guid: be922b35157efdd4895e85e66c3978e6, type: 3}
+  recoil: 0
   ExploVFX: {fileID: 8135280853393628771, guid: 6a3c3e313b2ec5e45a303c89b77a37fd, type: 3}
   ExploRadius: 4
   DisableThis: {fileID: 4444929767530016038}

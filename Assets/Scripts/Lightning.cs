@@ -50,7 +50,7 @@ public class Lightning : Projectile
         //Then, up to bounces times, hit nearby enemies
         for (int i = 0; i < bounces; i++)
         {
-            var e = closestEnemy(enemies, end, 3);
+            var e = closestEnemy(enemies, end, 6);
             if (e)
             {
                 e.DealDamage(Damage);

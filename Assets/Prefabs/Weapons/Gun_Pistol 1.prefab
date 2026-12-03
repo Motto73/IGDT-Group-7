@@ -48,7 +48,7 @@ MonoBehaviour:
   GunName: Pistol
   GunSprite: {fileID: 2412576366648251785, guid: bccfdc29a80f0c64a9667aba474af7c2, type: 3}
   DisplayModel: {fileID: 5584794740535351851, guid: 0d65b558177e3544bbe35633ed9d0630, type: 3}
-  rarity: 3
+  rarity: 0
   SellValue: 5000
   BuyValue: 10000
   FireRate: 5
