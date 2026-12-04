@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,6 +16,7 @@ public class Turret : MonoBehaviour
 
     public string TurretName = "Default";
     public string Explanation = "Empty turret explanation";
+    public int BaseValue = 300;
     public Sprite TurretSprite;
     [SerializeField] public UpgradeableStat EngageRange = new UpgradeableStat(25, 5, 3, 200, 100);
     [SerializeField] public float ProjectileSpeed = 20;
@@ -277,6 +277,11 @@ public class Turret : MonoBehaviour
         value += PierceCount.GetSellValue();
         value += FireRate.GetSellValue();
         return value;
+    }
+
+    public int GetBuyValue()
+    {
+        return BaseValue;
     }
 
     public void Sell()

@@ -49,8 +49,8 @@ MonoBehaviour:
   GunSprite: {fileID: -6838393562321763608, guid: 8ff26e8b1990d754ba0bc0a4651bf96f, type: 3}
   DisplayModel: {fileID: 1234927687617602483, guid: 3d0a2b6498076084f9a14a6e8391c1bb, type: 3}
   rarity: 1
-  SellValue: 100
-  BuyValue: 200
+  SellValue: 250
+  BuyValue: 500
   FireRate: 2
   Pellets: 1
   Accuracy: 1

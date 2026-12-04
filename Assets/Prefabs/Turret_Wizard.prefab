@@ -640,9 +640,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
+  IsActiveAndRealAndStuff: 1
   TurretName: Wizard
   Explanation: 'This gnome wizard does not even have a concept of money or wages:
     he joins the fight purely for the love of the game.'
+  BaseValue: 600
   TurretSprite: {fileID: 6108005619407617002, guid: f593ab685d3877b499506189b59d4b9e, type: 3}
   EngageRange:
     BaseValue: 25
@@ -654,12 +656,12 @@ MonoBehaviour:
     Stars: 0
   ProjectileSpeed: 20
   DirectDamage:
-    BaseValue: 10
-    AddPerUpgrade: 10
+    BaseValue: 5
+    AddPerUpgrade: 3
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
-    PriceIncrease: 100
+    PriceIncrease: 200
     Stars: 0
   FireRate:
     BaseValue: 1
@@ -667,7 +669,7 @@ MonoBehaviour:
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
-    PriceIncrease: 100
+    PriceIncrease: 200
     Stars: 0
   PierceCount:
     BaseValue: 4
@@ -675,7 +677,7 @@ MonoBehaviour:
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
-    PriceIncrease: 100
+    PriceIncrease: 200
     Stars: 0
   Effects: []
   ProjectileTemplate: {fileID: 3330398785780170128, guid: 3bf4e314926b4c24fa6d469d7609028e, type: 3}

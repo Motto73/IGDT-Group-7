@@ -34,8 +34,7 @@ public class ShopItemGUI : MonoBehaviour
     void LoadTurret(Turret t)
     {
         previewImage.sprite = t.TurretSprite;
-        Price = t.GetSellValue();
-        Price = 0; //for testing
+        Price = t.GetBuyValue();
         priceText.text = "" + Price;
         nameText.text = t.TurretName;
     }

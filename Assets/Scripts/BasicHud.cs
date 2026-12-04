@@ -16,6 +16,11 @@ public class BasicHud : MonoBehaviour
         freeCashButton.onClick.AddListener(() => { GameManager.Singleton.AddCash(1000); });
     }
 
+    private void FixedUpdate()
+    {
+        UpdateCash();
+    }
+
     public void UpdateCash()
     {
         cashDisplay.text = "" + GameManager.Singleton.GetCash();

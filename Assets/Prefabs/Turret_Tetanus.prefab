@@ -446,8 +446,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
+  IsActiveAndRealAndStuff: 1
   TurretName: Tetanus Shot
   Explanation: Inflict tetanus on those pesky orks! Poisons and slows on hit.
+  BaseValue: 300
   TurretSprite: {fileID: -2197086742130212221, guid: a8d9aeb695d8cca419ffad5950a38706, type: 3}
   EngageRange:
     BaseValue: 25
@@ -459,7 +461,7 @@ MonoBehaviour:
     Stars: 0
   ProjectileSpeed: 20
   DirectDamage:
-    BaseValue: 10
+    BaseValue: 25
     AddPerUpgrade: 10
     Upgrades: 0
     MaxUpgrades: 3

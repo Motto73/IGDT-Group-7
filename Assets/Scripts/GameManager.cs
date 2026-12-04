@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// GameManager ties all separate systems together. Use GameManager.Singleton for access
@@ -15,6 +14,9 @@ public class GameManager : MonoBehaviour
     public PathnodesVisualizer ActivePath;
 
     public float GlobalWaveScaler = 1.1f;
+    public int StartMoney = 900;
+    public int WaveClearBonus = 300;
+    public bool IsDebug = false;
 
     [Header("Enemies")]
     [SerializeField] private PhysicsEnemy PEnemy;
@@ -48,6 +50,7 @@ public class GameManager : MonoBehaviour
     {
         Singleton = this;
         Inventory = GetComponent<PlayerInventory>();
+        CurrentCash = StartMoney;
     }
 
     private void Start()
@@ -66,9 +69,14 @@ public class GameManager : MonoBehaviour
         ShowTurretPlacements(false);
     }
 
-
+    bool fast = false;
     void Update()
     {
+        if (Singleton.IsDebug && Keyboard.current.pKey.wasPressedThisFrame)
+        {
+            fast = !fast;
+            Time.timeScale = fast ? 4 : 1;
+        }
         if (HasGameStarted && !HasGameEnded)
         {
             if (waveTimer > WaveInterval)
@@ -258,6 +266,7 @@ public class GameManager : MonoBehaviour
                 if (num <= 0)
                 {
                     IsFinished = true;
+                    Singleton.CurrentCash += Singleton.WaveClearBonus;
                 }
             }
             //Update huds

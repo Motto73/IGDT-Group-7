@@ -642,9 +642,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fae33dbf485eb354dbb07953417a70db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turret
+  IsActiveAndRealAndStuff: 1
   TurretName: Dynamite Cannon
   Explanation: This cannon might have a hard time hitting fast enemies, but makes
     up for it with devastating firepower.
+  BaseValue: 600
   TurretSprite: {fileID: -7235053643175130654, guid: 6852fff472f8a6a488a86b9ac12edf30, type: 3}
   EngageRange:
     BaseValue: 25
@@ -656,26 +658,26 @@ MonoBehaviour:
     Stars: 0
   ProjectileSpeed: 20
   DirectDamage:
-    BaseValue: 10
-    AddPerUpgrade: 10
+    BaseValue: 5
+    AddPerUpgrade: 3
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
-    PriceIncrease: 100
+    PriceIncrease: 200
     Stars: 0
   FireRate:
-    BaseValue: 1
-    AddPerUpgrade: 0.5
+    BaseValue: 0.33333
+    AddPerUpgrade: 0.1
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
-    PriceIncrease: 100
+    PriceIncrease: 200
     Stars: 0
   PierceCount:
     BaseValue: 0
     AddPerUpgrade: 1
     Upgrades: 0
-    MaxUpgrades: 2
+    MaxUpgrades: 0
     UpgradePrice: 200
     PriceIncrease: 100
     Stars: 0

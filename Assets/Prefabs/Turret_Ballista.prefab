@@ -1132,10 +1132,11 @@ MonoBehaviour:
   TurretName: Ballista
   Explanation: Slow firing but hard hitting, the Rat Ballista takes on the sniper
     role. Focuses on the biggest enemy.
+  BaseValue: 300
   TurretSprite: {fileID: 3284473811373165518, guid: 822809ff1e312404fb8ed9b281ac33e4, type: 3}
   EngageRange:
-    BaseValue: 40
-    AddPerUpgrade: 10
+    BaseValue: 50
+    AddPerUpgrade: 20
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
@@ -1144,7 +1145,7 @@ MonoBehaviour:
   ProjectileSpeed: 65
   DirectDamage:
     BaseValue: 40
-    AddPerUpgrade: 10
+    AddPerUpgrade: 20
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200
@@ -1152,7 +1153,7 @@ MonoBehaviour:
     Stars: 0
   FireRate:
     BaseValue: 0.5
-    AddPerUpgrade: 0.5
+    AddPerUpgrade: 0.333333
     Upgrades: 0
     MaxUpgrades: 3
     UpgradePrice: 200

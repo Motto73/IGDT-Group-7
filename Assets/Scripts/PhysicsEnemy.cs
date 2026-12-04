@@ -1,8 +1,5 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEditor;
-using System.Linq;
 
 /// <summary>
 /// The base class for physics-controlled enemies. Can be inherited and overridden for custom behavior.
@@ -351,7 +348,7 @@ public class PhysicsEnemy : MonoBehaviour
                     enemy.CurrentHealth -= dt * Strength;
                     break;
                 case DOTEffect.Bleed:
-                    enemy.CurrentHealth -= dt * Strength;
+                    enemy.CurrentHealth -= dt * Strength * Mathf.Pow(GameManager.Singleton.GlobalWaveScaler, GameManager.Singleton.WaveCounter) * 0.5f;
                     _effectTimer += dt;
                     if (_effectTimer > 0.25)
                     {

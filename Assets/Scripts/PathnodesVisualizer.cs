@@ -1,11 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.LowLevelPhysics2D;
-using UnityEngine.UIElements;
-using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
 /// A simple script to group up nodes and visualize them in editor
@@ -49,6 +45,9 @@ public class PathnodesVisualizer : MonoBehaviour
                 cakeScript.AssignPieceHealths(maxHP);
             }
         }
+
+        foreach (var r in GetComponentsInChildren<MeshRenderer>())
+            Destroy(r);
     }
 
     private void FixedUpdate()
@@ -121,6 +120,7 @@ public class PathnodesVisualizer : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+    #if UNITY_EDITOR
         if (Selection.activeGameObject != null && (Selection.activeGameObject == gameObject || Selection.activeGameObject.transform.parent == transform))
         {
             Gizmos.color = Color.red;
@@ -130,6 +130,7 @@ public class PathnodesVisualizer : MonoBehaviour
                 Gizmos.DrawLine(vecs[i], vecs[i + 1]);
             }
         }
+    #endif
     }
 
     public void DealDamage(float dmg)

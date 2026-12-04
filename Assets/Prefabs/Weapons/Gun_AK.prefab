@@ -80,11 +80,13 @@ MonoBehaviour:
   GunSprite: {fileID: 3966075356156402977, guid: 5131272e8488e1042acd5953953c767d, type: 3}
   DisplayModel: {fileID: 9205150625696769256, guid: b2ab8fdb8051cbc4c91c2d3dc5e4f3c3, type: 3}
   rarity: 3
-  SellValue: 5000
-  BuyValue: 10000
+  SellValue: 2500
+  BuyValue: 5000
   FireRate: 5
+  Pellets: 1
+  Accuracy: 1
   RecoilPerShot: 2
-  Damage: 20
+  Damage: 60
   BulletThickness: 0.05
   muzzle: {fileID: 8010706836588159016}
   mzlFlash: {fileID: 8135280853393628771, guid: 23ca08e807573934a936871bdc9a73b2, type: 3}
