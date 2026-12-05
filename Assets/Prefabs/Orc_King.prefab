@@ -346,6 +346,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3572337436604504643}
     m_Modifications:
+    - target: {fileID: 1122235166564136131, guid: e31647a760a2c074f937242cb767716f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f80692036225f0c479d4372efd7072b7, type: 2}
     - target: {fileID: 4385934292226158369, guid: e31647a760a2c074f937242cb767716f, type: 3}
       propertyPath: m_Name
       value: Not Orc_Boss
