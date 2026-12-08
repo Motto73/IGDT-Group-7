@@ -121,6 +121,7 @@ public class SettingsMenu : MonoBehaviour
                 GameManager.Singleton.LocalPlayer.Disable();
         Cursor.lockState = CursorLockMode.Confined;
         settingsGroup.SetActive(true);
+        SoundManager.Singleton.PlaySound(SoundManager.Sound.interact);
         InteractionController.menuOpen = true;
     }
 
