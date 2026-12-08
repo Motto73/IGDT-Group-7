@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4034989005271841694}
   m_Layer: 0
   m_Name: Soundtrack
-  m_TagString: Untagged
+  m_TagString: Soundtrack
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -180,7 +180,19 @@ MonoBehaviour:
   interactSound: {fileID: 8300000, guid: cfb4574844e98554fbc645a8e22681e7, type: 3}
   exitSound: {fileID: 8300000, guid: b67989dcd08880f4dbdc3d1373b3d7b0, type: 3}
   gunSound: {fileID: 8300000, guid: 950fb6a8e38ff4542b7dd9abf023d289, type: 3}
+  coinVolume: 0.35
+  buttonVolume: 0.15
+  interactVolume: 0.15
+  exitVolume: 0.15
+  gunVolume: 0.3
+  enemyHitVolume: 1
+  projectileVolume: 0.7
   audioMixer: {fileID: 24100000, guid: e031bc138ed871e43bae6d047726291d, type: 2}
+  mixerGroups:
+  - {fileID: 2290170512040790998, guid: e031bc138ed871e43bae6d047726291d, type: 2}
+  - {fileID: 5916143143850089419, guid: e031bc138ed871e43bae6d047726291d, type: 2}
+  - {fileID: 3353219252441782061, guid: e031bc138ed871e43bae6d047726291d, type: 2}
+  - {fileID: 3477231090313953099, guid: e031bc138ed871e43bae6d047726291d, type: 2}
 --- !u!82 &6653135797063449641
 AudioSource:
   m_ObjectHideFlags: 0

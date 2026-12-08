@@ -2859,54 +2859,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7290859989212581576, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: m_TagString
-      value: Soundtrack
-      objectReference: {fileID: 0}
     - target: {fileID: 8272386590696242661, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
       propertyPath: m_Name
       value: SoundManager
       objectReference: {fileID: 0}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: gunVolume
-      value: 0.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: coinVolume
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: exitVolume
-      value: 0.15
-      objectReference: {fileID: 0}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: buttonVolume
-      value: 0.15
-      objectReference: {fileID: 0}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: interactVolume
-      value: 0.15
-      objectReference: {fileID: 0}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: mixerGroups.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: 'mixerGroups.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2290170512040790998, guid: e031bc138ed871e43bae6d047726291d, type: 2}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: 'mixerGroups.Array.data[1]'
-      value: 
-      objectReference: {fileID: 5916143143850089419, guid: e031bc138ed871e43bae6d047726291d, type: 2}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: 'mixerGroups.Array.data[2]'
-      value: 
-      objectReference: {fileID: 3353219252441782061, guid: e031bc138ed871e43bae6d047726291d, type: 2}
-    - target: {fileID: 8661319408212751018, guid: a64ba7d3f0ad38e48b297299a8f5c7e3, type: 3}
-      propertyPath: 'mixerGroups.Array.data[3]'
-      value: 
-      objectReference: {fileID: 3477231090313953099, guid: e031bc138ed871e43bae6d047726291d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

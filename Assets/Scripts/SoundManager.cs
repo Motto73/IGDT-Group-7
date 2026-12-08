@@ -41,7 +41,7 @@ public class SoundManager : MonoBehaviour
     public float enemyHitVolume = 1.0f;
     public float projectileVolume = 0.7f;
 
-    
+
 
     /// <summary>
     /// Set to 'true' to play sound
@@ -53,7 +53,7 @@ public class SoundManager : MonoBehaviour
     /// </summary>
     public static string soundName = "";
 
-    
+
 
     //private bool testSounds = false;
     public AudioMixer audioMixer;
@@ -70,6 +70,8 @@ public class SoundManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        DontDestroyOnLoad(gameObject);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -105,7 +107,7 @@ public class SoundManager : MonoBehaviour
         {
             state = State.Waiting;
         }
-        
+
         switch (sound)
         {
             case Sound.coin:
@@ -202,7 +204,7 @@ public class SoundManager : MonoBehaviour
             return false;
         }
 
-        
+
     }
     private static bool StringContains(string str, string subStr)
     {
@@ -283,11 +285,11 @@ public class SoundManager : MonoBehaviour
         audioSource.priority = priority;
 
         SetMixerGroup(clip.name, audioSource);
-        
+
         audioSource.PlayOneShot(clip, volume);
         //Destroy(obj, clip.length);
-        
-        
+
+
     }
 
     public void CleanAudioObjects()
