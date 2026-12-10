@@ -805,7 +805,7 @@ MonoBehaviour:
   - {fileID: 2024794497}
   - {fileID: 746660695}
   ShowPlacements: 0
-  WaveInterval: 5
+  WaveInterval: 10
   spawnInterval: 0.5
   LocalPlayer: {fileID: 0}
   Inventory: {fileID: 0}
