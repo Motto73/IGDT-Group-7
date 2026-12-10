@@ -3,7 +3,13 @@ guid: 68fd1d5647c5eb9438ca752c1cf03b4d
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - coinSound: {fileID: 8300000, guid: 34f659874e321af48be9888e71e1484b, type: 3}
+  - buttonSound: {fileID: 8300000, guid: 111912fb0348eab48842a915a899f188, type: 3}
+  - interactSound: {fileID: 8300000, guid: cfb4574844e98554fbc645a8e22681e7, type: 3}
+  - exitSound: {fileID: 8300000, guid: b67989dcd08880f4dbdc3d1373b3d7b0, type: 3}
+  - gunSound: {fileID: 8300000, guid: 950fb6a8e38ff4542b7dd9abf023d289, type: 3}
+  - audioMixer: {fileID: 24100000, guid: e031bc138ed871e43bae6d047726291d, type: 2}
   executionOrder: -20
   icon: {instanceID: 0}
   userData: 
